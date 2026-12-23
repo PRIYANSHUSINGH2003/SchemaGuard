@@ -1,4 +1,4 @@
-"""Optional Typer + Rich command-line interface (install schemaguard[cli])."""
+"""Optional Typer + Rich command-line interface (install schemaguard-engine[cli])."""
 
 # Typer declares CLI options through function defaults; these calls are intentional.
 # ruff: noqa: B008
@@ -9,11 +9,11 @@ import typer
 from rich.console import Console
 from rich.table import Table
 
-from schemaguard import analyze, check, clean, compare, sample_source
-from schemaguard.contract import DataContract
+from schemaguard_engine import analyze, check, clean, compare, sample_source
+from schemaguard_engine.contract import DataContract
 
 app = typer.Typer(
-    name="schemaguard",
+    name="schemaguard-engine",
     help="Profile data, generate cleaning code, and enforce data contracts in CI.",
     no_args_is_help=True,
 )
@@ -64,18 +64,26 @@ def analyze_command(
 @app.command("clean")
 def clean_command(
     source: Path = typer.Argument(..., help="CSV, Parquet, or JSON data file."),
-    engine: str = typer.Option("pandas", "--engine", case_sensitive=False, help="pandas or polars."),
-    output: Path = typer.Option(Path("clean.py"), "-o", "--output", help="Where to write the generated Python script."),
-    target: str | None = typer.Option(None, "--target", help="Target column to protect from cleaning."),
-    no_validate: bool = typer.Option(False, "--no-validate", help="Skip generated-script parity validation."),
+    engine: str = typer.Option(
+        "pandas", "--engine", case_sensitive=False, help="pandas or polars."
+    ),
+    output: Path = typer.Option(
+        Path("clean.py"), "-o", "--output", help="Where to write the generated Python script."
+    ),
+    target: str | None = typer.Option(
+        None, "--target", help="Target column to protect from cleaning."
+    ),
+    no_validate: bool = typer.Option(
+        False, "--no-validate", help="Skip generated-script parity validation."
+    ),
 ) -> None:
     """Generate a standalone cleaning script for pandas or Polars."""
-    generated = clean(
-        _source_file(source), target=target, engine=engine, validate=not no_validate
-    )
+    generated = clean(_source_file(source), target=target, engine=engine, validate=not no_validate)
     destination = generated.save(output)
     console.print(f"[green]Generated {generated.engine} script:[/green] {destination}")
-    console.print(f"Plan steps: {len(generated.plan)} | Parity validation: {generated.validation.get('passed', 'skipped')}")
+    console.print(
+        f"Plan steps: {len(generated.plan)} | Parity validation: {generated.validation.get('passed', 'skipped')}"
+    )
 
 
 @app.command("contract")
@@ -93,7 +101,9 @@ def contract_command(
 @app.command("check")
 def check_command(
     source: Path = typer.Argument(..., help="New CSV, Parquet, or JSON dataset."),
-    contract_path: Path = typer.Option(..., "--contract", help="Contract JSON created by SchemaGuard."),
+    contract_path: Path = typer.Option(
+        ..., "--contract", help="Contract JSON created by SchemaGuard."
+    ),
 ) -> None:
     """Check a dataset against a saved contract; exit 1 on violations."""
     _source_file(source)
@@ -117,7 +127,9 @@ def sample_command(
 ) -> None:
     """Print a deterministic sample and the exact source row count."""
     sample, total_rows = sample_source(_source_file(source), n=n, random_state=random_state)
-    console.print(f"Source rows: [bold]{total_rows:,}[/bold] | Sampled: [bold]{len(sample):,}[/bold]")
+    console.print(
+        f"Source rows: [bold]{total_rows:,}[/bold] | Sampled: [bold]{len(sample):,}[/bold]"
+    )
     table = Table(show_header=True, header_style="bold cyan")
     for column in sample.columns:
         table.add_column(str(column))

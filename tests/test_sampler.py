@@ -5,8 +5,8 @@ import importlib.util
 import pandas as pd
 import pytest
 
-from schemaguard import sampler
-from schemaguard.sampler import sample_source
+from schemaguard_engine import sampler
+from schemaguard_engine.sampler import sample_source
 
 
 def make_frame(rows: int = 137) -> pd.DataFrame:
@@ -74,8 +74,11 @@ def test_parquet_pandas_fallback_is_deterministic_and_counts_all_rows(
     tmp_path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     parquet_engine = next(
-        (engine for engine, module in (("pyarrow", "pyarrow"), ("fastparquet", "fastparquet"))
-         if importlib.util.find_spec(module)),
+        (
+            engine
+            for engine, module in (("pyarrow", "pyarrow"), ("fastparquet", "fastparquet"))
+            if importlib.util.find_spec(module)
+        ),
         None,
     )
     if parquet_engine is None:

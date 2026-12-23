@@ -10,8 +10,8 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from schemaguard.planner import PlanStep, create_plan
-from schemaguard.profiler import analyze
+from schemaguard_engine.planner import PlanStep, create_plan
+from schemaguard_engine.profiler import analyze
 
 
 @dataclass(slots=True)
@@ -63,7 +63,9 @@ def _fill_values(sample: pd.DataFrame, report: Any, plan: list[PlanStep]) -> dic
             if numeric.notna().any():
                 values[column] = float(numeric.median())
         else:
-            normalized = series.dropna().map(lambda value: value.strip() if isinstance(value, str) else value)
+            normalized = series.dropna().map(
+                lambda value: value.strip() if isinstance(value, str) else value
+            )
             modes = normalized.mode()
             if not modes.empty:
                 value = modes.iloc[0]
@@ -92,8 +94,12 @@ def _apply_plan_pandas(
                 df[column] = pd.to_numeric(cleaned, errors="coerce")
         elif step.operation == "normalize_text":
             for column in columns:
-                if pd.api.types.is_object_dtype(df[column].dtype) or pd.api.types.is_string_dtype(df[column].dtype):
-                    df[column] = df[column].map(lambda value: value.strip() if isinstance(value, str) else value)
+                if pd.api.types.is_object_dtype(df[column].dtype) or pd.api.types.is_string_dtype(
+                    df[column].dtype
+                ):
+                    df[column] = df[column].map(
+                        lambda value: value.strip() if isinstance(value, str) else value
+                    )
         elif step.operation == "drop_duplicates":
             df = df.drop_duplicates()
         elif step.operation == "fill_nulls":
@@ -123,7 +129,9 @@ def _pandas_script(
         "    df = df.copy()",
     ]
     if not plan:
-        lines.append("    # No changes were recommended by the profile; preserve the input rows and columns.")
+        lines.append(
+            "    # No changes were recommended by the profile; preserve the input rows and columns."
+        )
     for step in plan:
         columns = step.columns
         if step.operation in {"drop_ids", "drop_high_missing", "drop_leakage"}:
@@ -132,10 +140,14 @@ def _pandas_script(
                 "drop_high_missing": "These columns have at least 50% missing values in the profile sample.",
                 "drop_leakage": "These columns showed unusually strong single-feature target predictiveness.",
             }[step.operation]
-            lines.append(f"    # {reason} Review this decision if these columns are required downstream.")
+            lines.append(
+                f"    # {reason} Review this decision if these columns are required downstream."
+            )
             lines.append(f"    df = df.drop(columns={columns!r}, errors='ignore')")
         elif step.operation == "cast_numeric_text":
-            lines.append("    # Normalize currency marks, grouping commas, percent signs, and spaces before numeric parsing.")
+            lines.append(
+                "    # Normalize currency marks, grouping commas, percent signs, and spaces before numeric parsing."
+            )
             for column in columns:
                 lines.append(
                     f"    if {column!r} in df.columns:"
@@ -144,7 +156,9 @@ def _pandas_script(
                     f"\n        df[{column!r}] = pd.to_numeric(cleaned, errors='coerce')"
                 )
         elif step.operation == "normalize_text":
-            lines.append("    # Trim accidental surrounding whitespace without changing non-string values.")
+            lines.append(
+                "    # Trim accidental surrounding whitespace without changing non-string values."
+            )
             for column in columns:
                 lines.append(
                     f"    if {column!r} in df.columns and (pd.api.types.is_object_dtype(df[{column!r}].dtype) "
@@ -155,52 +169,56 @@ def _pandas_script(
             lines.append("    # Remove exact duplicate rows detected by the source profile.")
             lines.append("    df = df.drop_duplicates()")
         elif step.operation == "fill_nulls":
-            lines.append("    # Fill remaining nulls using sample-derived median/mode values to keep behavior reproducible.")
+            lines.append(
+                "    # Fill remaining nulls using sample-derived median/mode values to keep behavior reproducible."
+            )
             for column in columns:
                 if column in fill_values:
                     lines.append(
                         f"    if {column!r} in df.columns:\n"
                         f"        df[{column!r}] = df[{column!r}].fillna({_python_literal(fill_values[column])})"
                     )
-    lines.extend([
-        "    return df",
-        "",
-        "def read_source(path):",
-        "    suffix = Path(path).suffix.lower()",
-        "    if suffix == '.csv':",
-        "        return pd.read_csv(path)",
-        "    if suffix == '.parquet':",
-        "        return pd.read_parquet(path)",
-        "    if suffix == '.json':",
-        "        try:",
-        "            return pd.read_json(path, lines=True)",
-        "        except ValueError:",
-        "            return pd.read_json(path)",
-        "    raise ValueError(f'Unsupported input file type: {suffix}')",
-        "",
-        "def main():",
-        "    parser = argparse.ArgumentParser(description='Apply the generated SchemaGuard cleaning plan.')",
-        "    parser.add_argument('input', nargs='?', default=DEFAULT_INPUT, help='CSV, Parquet, or JSON input file')",
-        "    parser.add_argument('-o', '--output', default=DEFAULT_OUTPUT, help='Cleaned output file')",
-        "    args = parser.parse_args()",
-        "    if not args.input:",
-        "        parser.error('provide an input path (this script was generated from an in-memory DataFrame)')",
-        "    cleaned = transform(read_source(args.input))",
-        "    suffix = Path(args.output).suffix.lower()",
-        "    if suffix == '.csv':",
-        "        cleaned.to_csv(args.output, index=False)",
-        "    elif suffix == '.parquet':",
-        "        cleaned.to_parquet(args.output, index=False)",
-        "    elif suffix == '.json':",
-        "        cleaned.to_json(args.output, orient='records', lines=True)",
-        "    else:",
-        "        raise ValueError(f'Unsupported output file type: {suffix}')",
-        "    print(f'Wrote {len(cleaned):,} rows and {len(cleaned.columns):,} columns to {args.output}')",
-        "",
-        "if __name__ == '__main__':",
-        "    main()",
-        "",
-    ])
+    lines.extend(
+        [
+            "    return df",
+            "",
+            "def read_source(path):",
+            "    suffix = Path(path).suffix.lower()",
+            "    if suffix == '.csv':",
+            "        return pd.read_csv(path)",
+            "    if suffix == '.parquet':",
+            "        return pd.read_parquet(path)",
+            "    if suffix == '.json':",
+            "        try:",
+            "            return pd.read_json(path, lines=True)",
+            "        except ValueError:",
+            "            return pd.read_json(path)",
+            "    raise ValueError(f'Unsupported input file type: {suffix}')",
+            "",
+            "def main():",
+            "    parser = argparse.ArgumentParser(description='Apply the generated SchemaGuard cleaning plan.')",
+            "    parser.add_argument('input', nargs='?', default=DEFAULT_INPUT, help='CSV, Parquet, or JSON input file')",
+            "    parser.add_argument('-o', '--output', default=DEFAULT_OUTPUT, help='Cleaned output file')",
+            "    args = parser.parse_args()",
+            "    if not args.input:",
+            "        parser.error('provide an input path (this script was generated from an in-memory DataFrame)')",
+            "    cleaned = transform(read_source(args.input))",
+            "    suffix = Path(args.output).suffix.lower()",
+            "    if suffix == '.csv':",
+            "        cleaned.to_csv(args.output, index=False)",
+            "    elif suffix == '.parquet':",
+            "        cleaned.to_parquet(args.output, index=False)",
+            "    elif suffix == '.json':",
+            "        cleaned.to_json(args.output, orient='records', lines=True)",
+            "    else:",
+            "        raise ValueError(f'Unsupported output file type: {suffix}')",
+            "    print(f'Wrote {len(cleaned):,} rows and {len(cleaned.columns):,} columns to {args.output}')",
+            "",
+            "if __name__ == '__main__':",
+            "    main()",
+            "",
+        ]
+    )
     return "\n".join(lines)
 
 
@@ -224,7 +242,9 @@ def _polars_script(
         '    """Apply the generated plan to a Polars LazyFrame."""',
     ]
     if not plan:
-        lines.append("    # No changes were recommended by the profile; preserve the lazy input plan.")
+        lines.append(
+            "    # No changes were recommended by the profile; preserve the lazy input plan."
+        )
     for step in plan:
         columns = step.columns
         if step.operation in {"drop_ids", "drop_high_missing", "drop_leakage"}:
@@ -236,7 +256,9 @@ def _polars_script(
             lines.append(f"    # {reason} Review before removing business-critical identifiers.")
             lines.append(f"    lf = lf.drop({columns!r})")
         elif step.operation == "cast_numeric_text":
-            lines.append("    # Strip currency/grouping/percent formatting before casting messy numeric text.")
+            lines.append(
+                "    # Strip currency/grouping/percent formatting before casting messy numeric text."
+            )
             expressions = []
             for column in columns:
                 # Float64 preserves decimal values that may appear in future batches,
@@ -248,7 +270,9 @@ def _polars_script(
                 )
             lines.append(f"    lf = lf.with_columns([{', '.join(expressions)}])")
         elif step.operation == "normalize_text":
-            lines.append("    # Strip surrounding whitespace from textual columns before category comparisons.")
+            lines.append(
+                "    # Strip surrounding whitespace from textual columns before category comparisons."
+            )
             lines.append(
                 "    lf = lf.with_columns(["
                 + ", ".join(
@@ -258,57 +282,64 @@ def _polars_script(
                 + "])"
             )
         elif step.operation == "drop_duplicates":
-            lines.append("    # Remove duplicate rows without requiring order preservation, keeping streaming execution available.")
+            lines.append(
+                "    # Remove duplicate rows without requiring order preservation, keeping streaming execution available."
+            )
             lines.append("    lf = lf.unique(maintain_order=False)")
         elif step.operation == "fill_nulls":
             expressions = [
                 f"pl.col({column!r}).fill_null(pl.lit({_python_literal(fill_values[column])}))"
-                for column in columns if column in fill_values
+                for column in columns
+                if column in fill_values
             ]
             if expressions:
-                lines.append("    # Fill nulls with deterministic sample-derived median/mode values.")
+                lines.append(
+                    "    # Fill nulls with deterministic sample-derived median/mode values."
+                )
                 lines.append(f"    lf = lf.with_columns([{', '.join(expressions)}])")
-    lines.extend([
-        "    return lf",
-        "",
-        "def scan_source(path):",
-        "    suffix = Path(path).suffix.lower()",
-        "    if suffix == '.csv':",
-        "        return pl.scan_csv(path)",
-        "    if suffix == '.parquet':",
-        "        return pl.scan_parquet(path)",
-        "    if suffix == '.json':",
-        "        try:",
-        "            return pl.scan_ndjson(path)",
-        "        except Exception:",
-        "            # Ordinary JSON arrays are not NDJSON; this fallback reads them eagerly.",
-        "            return pl.read_json(path).lazy()",
-        "    raise ValueError(f'Unsupported input file type: {suffix}')",
-        "",
-        "def main():",
-        "    parser = argparse.ArgumentParser(description='Apply the generated SchemaGuard lazy cleaning plan.')",
-        "    parser.add_argument('input', nargs='?', default=DEFAULT_INPUT, help='CSV, Parquet, or JSON Lines input file')",
-        "    parser.add_argument('-o', '--output', default=DEFAULT_OUTPUT, help='Cleaned output file')",
-        "    args = parser.parse_args()",
-        "    if not args.input:",
-        "        parser.error('provide an input path (this script was generated from an in-memory DataFrame)')",
-        "    lf = transform(scan_source(args.input))",
-        "    suffix = Path(args.output).suffix.lower()",
-        "    if suffix == '.parquet':",
-        "        # LazyFrame.sink_parquet streams the lazy plan directly to disk.",
-        "        lf.sink_parquet(args.output)",
-        "    elif suffix == '.csv':",
-        "        lf.sink_csv(args.output)",
-        "    elif suffix == '.json':",
-        "        lf.sink_ndjson(args.output)",
-        "    else:",
-        "        raise ValueError(f'Unsupported output file type: {suffix}')",
-        "    print(f'Wrote cleaned data to {args.output}')",
-        "",
-        "if __name__ == '__main__':",
-        "    main()",
-        "",
-    ])
+    lines.extend(
+        [
+            "    return lf",
+            "",
+            "def scan_source(path):",
+            "    suffix = Path(path).suffix.lower()",
+            "    if suffix == '.csv':",
+            "        return pl.scan_csv(path)",
+            "    if suffix == '.parquet':",
+            "        return pl.scan_parquet(path)",
+            "    if suffix == '.json':",
+            "        try:",
+            "            return pl.scan_ndjson(path)",
+            "        except Exception:",
+            "            # Ordinary JSON arrays are not NDJSON; this fallback reads them eagerly.",
+            "            return pl.read_json(path).lazy()",
+            "    raise ValueError(f'Unsupported input file type: {suffix}')",
+            "",
+            "def main():",
+            "    parser = argparse.ArgumentParser(description='Apply the generated SchemaGuard lazy cleaning plan.')",
+            "    parser.add_argument('input', nargs='?', default=DEFAULT_INPUT, help='CSV, Parquet, or JSON Lines input file')",
+            "    parser.add_argument('-o', '--output', default=DEFAULT_OUTPUT, help='Cleaned output file')",
+            "    args = parser.parse_args()",
+            "    if not args.input:",
+            "        parser.error('provide an input path (this script was generated from an in-memory DataFrame)')",
+            "    lf = transform(scan_source(args.input))",
+            "    suffix = Path(args.output).suffix.lower()",
+            "    if suffix == '.parquet':",
+            "        # LazyFrame.sink_parquet streams the lazy plan directly to disk.",
+            "        lf.sink_parquet(args.output)",
+            "    elif suffix == '.csv':",
+            "        lf.sink_csv(args.output)",
+            "    elif suffix == '.json':",
+            "        lf.sink_ndjson(args.output)",
+            "    else:",
+            "        raise ValueError(f'Unsupported output file type: {suffix}')",
+            "    print(f'Wrote cleaned data to {args.output}')",
+            "",
+            "if __name__ == '__main__':",
+            "    main()",
+            "",
+        ]
+    )
     return "\n".join(lines)
 
 
@@ -327,7 +358,9 @@ def clean(
     sample = report.sample
     plan = create_plan(report)
     fill_values = _fill_values(sample, report, plan)
-    source_default = str(Path(source).expanduser().resolve()) if isinstance(source, str | os.PathLike) else None
+    source_default = (
+        str(Path(source).expanduser().resolve()) if isinstance(source, str | os.PathLike) else None
+    )
 
     pl = None
     if engine == "pandas":
@@ -339,7 +372,7 @@ def clean(
                 import polars as pl
             except ImportError as exc:
                 raise ImportError(
-                    "Polars validation requires the optional dependency: pip install 'schemaguard[fast]'"
+                    "Polars validation requires the optional dependency: pip install 'schemaguard-engine[fast]'"
                 ) from exc
 
     validation: dict[str, Any] = {"enabled": bool(validate), "passed": None}
@@ -350,7 +383,14 @@ def clean(
         if engine == "pandas":
             actual = namespace["transform"](sample.copy())
         else:
-            polars_frame = pl.DataFrame(sample.to_dict(orient="list"))
+            # Convert pandas missing values (NaN, pd.NA, NaT) into Python None.
+            # Polars uses None to represent null values.
+            polars_compatible_sample = sample.astype(object).where(
+                sample.notna(),
+                None,
+            )
+
+            polars_frame = pl.DataFrame(polars_compatible_sample.to_dict(orient="list"))
             lazy_result = namespace["transform"](polars_frame.lazy())
             result_frame = lazy_result.collect(engine="streaming")
             actual = pd.DataFrame(result_frame.to_dict(as_series=False))
@@ -360,13 +400,15 @@ def clean(
                 f"generated shape={actual.shape}, reference shape={reference.shape}; "
                 f"generated columns={list(actual.columns)!r}, reference columns={list(reference.columns)!r}"
             )
-        validation.update({
-            "passed": True,
-            "sample_rows_before": int(len(sample)),
-            "sample_rows_after": int(len(actual)),
-            "sample_columns_before": int(len(sample.columns)),
-            "sample_columns_after": int(len(actual.columns)),
-            "reference_engine": "pandas",
-        })
+        validation.update(
+            {
+                "passed": True,
+                "sample_rows_before": int(len(sample)),
+                "sample_rows_after": int(len(actual)),
+                "sample_columns_before": int(len(sample.columns)),
+                "sample_columns_after": int(len(actual.columns)),
+                "reference_engine": "pandas",
+            }
+        )
 
     return GeneratedCode(code=code, engine=engine, plan=plan, validation=validation)

@@ -91,13 +91,8 @@ def _sample_with_duckdb(
         if n == 0:
             sample_sql = f"SELECT * FROM {scan} LIMIT 0"
         else:
-            repeatable = (
-                f" REPEATABLE ({random_state})" if random_state is not None else ""
-            )
-            sample_sql = (
-                f"SELECT * FROM {scan} "
-                f"USING SAMPLE reservoir({n} ROWS){repeatable}"
-            )
+            repeatable = f" REPEATABLE ({random_state})" if random_state is not None else ""
+            sample_sql = f"SELECT * FROM {scan} USING SAMPLE reservoir({n} ROWS){repeatable}"
         sampled = connection.execute(sample_sql).fetchdf()
         return sampled, row_count
     finally:

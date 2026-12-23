@@ -39,7 +39,7 @@ class DataContract:
     metadata: dict[str, Any] = field(default_factory=dict)
 
     @classmethod
-    def from_report(cls, report: Any) -> "DataContract":
+    def from_report(cls, report: Any) -> DataContract:
         sample = report.sample
         contract_columns: dict[str, dict[str, Any]] = {}
         for name, info in report.columns.items():
@@ -55,7 +55,11 @@ class DataContract:
                 dtype_family = "boolean"
             elif pd.api.types.is_numeric_dtype(series.dtype):
                 dtype_family = "numeric"
-            elif pd.api.types.is_object_dtype(series.dtype) or pd.api.types.is_string_dtype(series.dtype) or isinstance(series.dtype, pd.CategoricalDtype):
+            elif (
+                pd.api.types.is_object_dtype(series.dtype)
+                or pd.api.types.is_string_dtype(series.dtype)
+                or isinstance(series.dtype, pd.CategoricalDtype)
+            ):
                 dtype_family = "string"
             else:
                 dtype_family = "other"
@@ -90,8 +94,7 @@ class DataContract:
                 values = series.dropna().unique().tolist()
                 if len(values) <= 500:
                     spec["allowed_values"] = [
-                        value.item() if isinstance(value, np.generic) else value
-                        for value in values
+                        value.item() if isinstance(value, np.generic) else value for value in values
                     ]
             contract_columns[name] = spec
         return cls(
@@ -111,11 +114,13 @@ class DataContract:
     def save(self, path: str | os.PathLike[str]) -> Path:
         destination = Path(path).expanduser()
         destination.parent.mkdir(parents=True, exist_ok=True)
-        destination.write_text(json.dumps(self.to_dict(), indent=2, default=_json_default), encoding="utf-8")
+        destination.write_text(
+            json.dumps(self.to_dict(), indent=2, default=_json_default), encoding="utf-8"
+        )
         return destination
 
     @classmethod
-    def load(cls, path: str | os.PathLike[str]) -> "DataContract":
+    def load(cls, path: str | os.PathLike[str]) -> DataContract:
         payload = json.loads(Path(path).expanduser().read_text(encoding="utf-8"))
         return cls(
             columns=payload["columns"],
@@ -250,7 +255,9 @@ def _quote_ident(identifier: str) -> str:
 
 
 def _duckdb_scan(path: Path) -> str:
-    reader = {".csv": "read_csv_auto", ".parquet": "read_parquet", ".json": "read_json_auto"}.get(path.suffix.lower())
+    reader = {".csv": "read_csv_auto", ".parquet": "read_parquet", ".json": "read_json_auto"}.get(
+        path.suffix.lower()
+    )
     if reader is None:
         raise ValueError(f"Unsupported source type: {path.suffix.lower()}")
     escaped = str(path.resolve()).replace("'", "''")
@@ -260,7 +267,11 @@ def _duckdb_scan(path: Path) -> str:
 def _pandas_type_matches(series: pd.Series, spec: dict[str, Any]) -> bool:
     semantic = spec.get("type")
     if spec.get("numeric_text"):
-        cleaned = series.astype("string").str.replace(r"[₹$€,%\s]", "", regex=True).str.replace(",", "", regex=False)
+        cleaned = (
+            series.astype("string")
+            .str.replace(r"[₹$€,%\s]", "", regex=True)
+            .str.replace(",", "", regex=False)
+        )
         parsed = pd.to_numeric(cleaned, errors="coerce")
         return int(parsed.notna().sum()) >= int(series.notna().sum() * 0.95)
     if semantic == "integer":
@@ -294,7 +305,9 @@ def _check_frame(frame: pd.DataFrame, contract: DataContract) -> CheckResult:
             continue
         series = frame[name]
         if not _pandas_type_matches(series, spec):
-            failures.append(f"Column {name!r} has type {series.dtype}; expected {spec.get('type')}.")
+            failures.append(
+                f"Column {name!r} has type {series.dtype}; expected {spec.get('type')}."
+            )
         null_pct = float(series.isna().mean() * 100) if len(frame) else 0.0
         maximum = float(spec.get("max_null_percentage", 100.0))
         if null_pct > maximum + 1e-9:
@@ -302,7 +315,9 @@ def _check_frame(frame: pd.DataFrame, contract: DataContract) -> CheckResult:
 
         if spec.get("numeric_text"):
             numeric = pd.to_numeric(
-                series.astype("string").str.replace(r"[₹$€,%\s]", "", regex=True).str.replace(",", "", regex=False),
+                series.astype("string")
+                .str.replace(r"[₹$€,%\s]", "", regex=True)
+                .str.replace(",", "", regex=False),
                 errors="coerce",
             )
         else:
@@ -316,9 +331,13 @@ def _check_frame(frame: pd.DataFrame, contract: DataContract) -> CheckResult:
             allowed_low = float(spec.get("numeric_lower_tail_percentage", 0.0))
             allowed_high = float(spec.get("numeric_upper_tail_percentage", 0.0))
             if low_pct > allowed_low + 1e-9:
-                failures.append(f"Column {name!r} lower bound violation rate {low_pct:.2f}% exceeds reference {allowed_low:.2f}%.")
+                failures.append(
+                    f"Column {name!r} lower bound violation rate {low_pct:.2f}% exceeds reference {allowed_low:.2f}%."
+                )
             if high_pct > allowed_high + 1e-9:
-                failures.append(f"Column {name!r} upper bound violation rate {high_pct:.2f}% exceeds reference {allowed_high:.2f}%.")
+                failures.append(
+                    f"Column {name!r} upper bound violation rate {high_pct:.2f}% exceeds reference {allowed_high:.2f}%."
+                )
         if spec.get("non_negative"):
             negative_count = int((numeric < 0).sum())
             if negative_count:
@@ -327,7 +346,9 @@ def _check_frame(frame: pd.DataFrame, contract: DataContract) -> CheckResult:
         if allowed is not None:
             invalid_count = int((series.notna() & ~series.isin(allowed)).sum())
             if invalid_count:
-                failures.append(f"Column {name!r} has {invalid_count} values outside the allowed category set.")
+                failures.append(
+                    f"Column {name!r} has {invalid_count} values outside the allowed category set."
+                )
     return CheckResult(ok=not failures, failures=failures, rows_checked=int(len(frame)))
 
 
@@ -335,7 +356,10 @@ def _duckdb_type_matches(actual_type: str, spec: dict[str, Any]) -> bool:
     actual = actual_type.upper()
     expected = spec.get("type")
     if spec.get("numeric_text"):
-        return any(token in actual for token in ("VARCHAR", "STRING", "CHAR", "INT", "DECIMAL", "DOUBLE", "FLOAT"))
+        return any(
+            token in actual
+            for token in ("VARCHAR", "STRING", "CHAR", "INT", "DECIMAL", "DOUBLE", "FLOAT")
+        )
     if expected == "integer":
         return any(token in actual for token in ("INT",)) and "INTERVAL" not in actual
     if expected == "float":
@@ -362,7 +386,10 @@ def _duckdb_check(path: Path, contract: DataContract, duckdb: Any) -> CheckResul
         actual_columns = {str(row[0]): str(row[1]) for row in description}
         failures: list[str] = []
         expected_columns = set(contract.columns)
-        missing, extra = sorted(expected_columns - set(actual_columns)), sorted(set(actual_columns) - expected_columns)
+        missing, extra = (
+            sorted(expected_columns - set(actual_columns)),
+            sorted(set(actual_columns) - expected_columns),
+        )
         if missing:
             failures.append(f"Missing columns: {', '.join(missing)}")
         if extra:
@@ -375,7 +402,9 @@ def _duckdb_check(path: Path, contract: DataContract, duckdb: Any) -> CheckResul
             if name not in actual_columns:
                 continue
             if not _duckdb_type_matches(actual_columns[name], spec):
-                failures.append(f"Column {name!r} has type {actual_columns[name]}; expected {spec.get('type')}.")
+                failures.append(
+                    f"Column {name!r} has type {actual_columns[name]}; expected {spec.get('type')}."
+                )
             column = _quote_ident(name)
             null_alias = f"v{index}"
             expressions.append(f"COUNT(*) FILTER (WHERE {column} IS NULL) AS {null_alias}")
@@ -388,15 +417,21 @@ def _duckdb_check(path: Path, contract: DataContract, duckdb: Any) -> CheckResul
             bounds = spec.get("numeric_bounds")
             if bounds is not None:
                 low_alias, high_alias = f"v{index}", f"v{index + 1}"
-                expressions.extend([
-                    f"COUNT(*) FILTER (WHERE {column} IS NOT NULL AND {numeric_expr} < {float(bounds[0])}) AS {low_alias}",
-                    f"COUNT(*) FILTER (WHERE {column} IS NOT NULL AND {numeric_expr} > {float(bounds[1])}) AS {high_alias}",
-                ])
-                checks.extend([(low_alias, "low", (name, spec)), (high_alias, "high", (name, spec))])
+                expressions.extend(
+                    [
+                        f"COUNT(*) FILTER (WHERE {column} IS NOT NULL AND {numeric_expr} < {float(bounds[0])}) AS {low_alias}",
+                        f"COUNT(*) FILTER (WHERE {column} IS NOT NULL AND {numeric_expr} > {float(bounds[1])}) AS {high_alias}",
+                    ]
+                )
+                checks.extend(
+                    [(low_alias, "low", (name, spec)), (high_alias, "high", (name, spec))]
+                )
                 index += 2
             if spec.get("non_negative"):
                 negative_alias = f"v{index}"
-                expressions.append(f"COUNT(*) FILTER (WHERE {numeric_expr} < 0) AS {negative_alias}")
+                expressions.append(
+                    f"COUNT(*) FILTER (WHERE {numeric_expr} < 0) AS {negative_alias}"
+                )
                 checks.append((negative_alias, "negative", name))
                 index += 1
             allowed = spec.get("allowed_values")
@@ -405,7 +440,8 @@ def _duckdb_check(path: Path, contract: DataContract, duckdb: Any) -> CheckResul
                 category_alias = f"v{index}"
                 category_condition = (
                     f"{column} IS NOT NULL AND CAST({column} AS VARCHAR) NOT IN ({values})"
-                    if values else f"{column} IS NOT NULL"
+                    if values
+                    else f"{column} IS NOT NULL"
                 )
                 expressions.append(
                     f"COUNT(*) FILTER (WHERE {category_condition}) AS {category_alias}"
@@ -425,23 +461,31 @@ def _duckdb_check(path: Path, contract: DataContract, duckdb: Any) -> CheckResul
                 percentage = count / rows_checked * 100 if rows_checked else 0.0
                 maximum = float(spec.get("max_null_percentage", 100.0))
                 if percentage > maximum + 1e-9:
-                    failures.append(f"Column {name!r} null rate {percentage:.2f}% exceeds {maximum:.2f}%.")
+                    failures.append(
+                        f"Column {name!r} null rate {percentage:.2f}% exceeds {maximum:.2f}%."
+                    )
             elif kind == "low":
                 name, spec = detail
                 percentage = count / rows_checked * 100 if rows_checked else 0.0
                 allowed = float(spec.get("numeric_lower_tail_percentage", 0.0))
                 if percentage > allowed + 1e-9:
-                    failures.append(f"Column {name!r} lower bound violation rate {percentage:.2f}% exceeds reference {allowed:.2f}%.")
+                    failures.append(
+                        f"Column {name!r} lower bound violation rate {percentage:.2f}% exceeds reference {allowed:.2f}%."
+                    )
             elif kind == "high":
                 name, spec = detail
                 percentage = count / rows_checked * 100 if rows_checked else 0.0
                 allowed = float(spec.get("numeric_upper_tail_percentage", 0.0))
                 if percentage > allowed + 1e-9:
-                    failures.append(f"Column {name!r} upper bound violation rate {percentage:.2f}% exceeds reference {allowed:.2f}%.")
+                    failures.append(
+                        f"Column {name!r} upper bound violation rate {percentage:.2f}% exceeds reference {allowed:.2f}%."
+                    )
             elif kind == "negative":
                 failures.append(f"Column {detail!r} has {count} negative values.")
             elif kind == "category":
-                failures.append(f"Column {detail!r} has {count} values outside the allowed category set.")
+                failures.append(
+                    f"Column {detail!r} has {count} values outside the allowed category set."
+                )
         return CheckResult(ok=not failures, failures=failures, rows_checked=rows_checked)
     finally:
         connection.close()
