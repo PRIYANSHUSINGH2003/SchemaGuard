@@ -8,7 +8,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from schemaguard.profiler import ProfileReport, analyze
+from schemaguard_engine.profiler import ProfileReport, analyze
 
 
 @dataclass(slots=True)
@@ -29,7 +29,9 @@ class DriftReport:
             self.added_columns
             or self.removed_columns
             or self.type_changes
-            or any(item["delta_percentage_points"] >= 5.0 for item in self.null_rate_changes.values())
+            or any(
+                item["delta_percentage_points"] >= 5.0 for item in self.null_rate_changes.values()
+            )
             or any(value >= 0.10 for value in self.psi.values())
         )
 
@@ -152,7 +154,9 @@ def compare(reference: Any, current: Any) -> DriftReport:
         psi_values[name] = value
         psi_status[name] = status
         if status != "stable":
-            warnings.append(f"{status.capitalize()} distribution drift in {name!r} (PSI={value:.3f}).")
+            warnings.append(
+                f"{status.capitalize()} distribution drift in {name!r} (PSI={value:.3f})."
+            )
 
     return DriftReport(
         added_columns=added,

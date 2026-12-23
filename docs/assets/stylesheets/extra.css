@@ -1,0 +1,43 @@
+/* SchemaGuard documentation identity */
+:root {
+  --md-primary-fg-color: #0f2744;
+  --md-primary-fg-color--light: #163b66;
+  --md-primary-fg-color--dark: #08182a;
+  --md-accent-fg-color: #0ea5e9;
+  --md-typeset-a-color: #0284c7;
+}
+[data-md-color-scheme="slate"] {
+  --md-hue: 213;
+  --md-default-bg-color: #0b1220;
+  --md-default-bg-color--light: #111c2d;
+  --md-code-bg-color: #111c2d;
+  --md-typeset-a-color: #7dd3fc;
+}
+.md-header { box-shadow: 0 4px 24px rgba(2, 8, 23, .18); }
+.md-tabs { background: #102a48; }
+.md-typeset h1 { font-weight: 760; letter-spacing: -.035em; }
+.md-typeset h2 { font-weight: 690; letter-spacing: -.02em; }
+.md-typeset .hero-panel {
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 1.25rem;
+  background: linear-gradient(135deg, rgba(14,165,233,.12), rgba(37,99,235,.04));
+  margin: 1rem 0 2rem;
+}
+.md-typeset .hero-panel h1 { margin-top: 0; font-size: clamp(2.2rem, 5vw, 3.6rem); }
+.md-typeset .hero-kicker { color: var(--md-accent-fg-color); font-weight: 750; text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; }
+.md-typeset .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .85rem; margin: 1.2rem 0; }
+.md-typeset .feature-card {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: .9rem;
+  padding: 1rem 1.1rem;
+  background: var(--md-default-bg-color--light);
+}
+.md-typeset .feature-card h3 { margin: 0 0 .45rem; }
+.md-typeset .cta-row { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.2rem; }
+.md-typeset .cta-row a { border-radius: .55rem; }
+.md-typeset .muted { color: var(--md-default-fg-color--light); }
+.md-typeset table:not([class]) th { background: rgba(14,165,233,.09); }
+@media (max-width: 600px) {
+  .md-typeset .hero-panel { padding: 1.25rem; }
+}

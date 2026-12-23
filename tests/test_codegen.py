@@ -3,7 +3,7 @@ from __future__ import annotations
 import pandas as pd
 import pytest
 
-from schemaguard.codegen import clean
+from schemaguard_engine.codegen import clean
 
 
 def sample_frame() -> pd.DataFrame:
@@ -28,7 +28,7 @@ def test_generated_pandas_script_compiles_and_passes_parity_validation(tmp_path)
     assert all(step.risk in {"low", "medium", "high"} for step in generated.plan)
     assert all(0.0 <= step.confidence <= 1.0 for step in generated.plan)
     assert "def transform(df):" in generated.code
-    assert "import schemaguard" not in generated.code
+    assert "import schemaguard_engine" not in generated.code
     script_path = generated.save(tmp_path / "clean_data.py")
     assert script_path.read_text(encoding="utf-8") == generated.code
 

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from schemaguard.profiler import analyze
+from schemaguard_engine.profiler import analyze
 
 
 def test_detects_currency_and_messy_numeric_text() -> None:
@@ -55,4 +55,7 @@ def test_warns_when_single_feature_predicts_target() -> None:
     report = analyze(frame, target="target")
 
     assert report.columns["target_copy"]["target_predictive_score"] >= 0.80
-    assert any("Likely target leakage" in warning and "target_copy" in warning for warning in report.warnings)
+    assert any(
+        "Likely target leakage" in warning and "target_copy" in warning
+        for warning in report.warnings
+    )

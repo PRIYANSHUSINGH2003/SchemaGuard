@@ -5,9 +5,9 @@ import sys
 
 import pandas as pd
 
-from schemaguard.contract import DataContract, check
-from schemaguard.drift import compare
-from schemaguard.profiler import analyze
+from schemaguard_engine.contract import DataContract, check
+from schemaguard_engine.drift import compare
+from schemaguard_engine.profiler import analyze
 
 
 def reference_frame() -> pd.DataFrame:
@@ -90,7 +90,9 @@ def test_detects_large_distribution_drift_and_schema_changes() -> None:
 
 def test_detects_type_change_and_null_rate_spike() -> None:
     reference = pd.DataFrame({"amount": [1, 2, 3, 4, 5], "region": ["A", "B", "A", "B", "A"]})
-    current = pd.DataFrame({"amount": ["unknown", None, None, None, None], "region": ["A", "B", None, None, None]})
+    current = pd.DataFrame(
+        {"amount": ["unknown", None, None, None, None], "region": ["A", "B", None, None, None]}
+    )
 
     report = compare(reference, current)
 

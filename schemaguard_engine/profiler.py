@@ -12,7 +12,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from schemaguard.sampler import sample_source
+from schemaguard_engine.sampler import sample_source
 
 _EMAIL_RE = re.compile(r"(?i)\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b")
 _PHONE_RE = re.compile(r"(?<!\w)(?:\+?\d[\d\s().-]{8,}\d)(?!\w)")
@@ -73,7 +73,9 @@ def _pii_kinds(series: pd.Series) -> list[str]:
 def _is_datetime_like(series: pd.Series) -> bool:
     if pd.api.types.is_datetime64_any_dtype(series.dtype):
         return True
-    if not (pd.api.types.is_object_dtype(series.dtype) or pd.api.types.is_string_dtype(series.dtype)):
+    if not (
+        pd.api.types.is_object_dtype(series.dtype) or pd.api.types.is_string_dtype(series.dtype)
+    ):
         return False
     values = series.dropna()
     if values.empty:
@@ -93,7 +95,9 @@ def _semantic_type(name: str, series: pd.Series) -> tuple[str, bool, pd.Series |
     name_normalized = re.sub(r"[^a-z0-9]+", "_", str(name).lower()).strip("_")
     uniqueness = cardinality / max(len(non_null), 1)
 
-    if name_normalized in {"id", "uuid", "guid", "key"} or name_normalized.endswith(("_id", "_uuid", "_key")):
+    if name_normalized in {"id", "uuid", "guid", "key"} or name_normalized.endswith(
+        ("_id", "_uuid", "_key")
+    ):
         return "id", False, None
     if pd.api.types.is_bool_dtype(series.dtype):
         return "boolean", False, None
@@ -112,10 +116,16 @@ def _semantic_type(name: str, series: pd.Series) -> tuple[str, bool, pd.Series |
         if parse_rate >= 0.95:
             numeric = _clean_numeric_text(series)
             finite = numeric.dropna()
-            semantic = "integer" if finite.empty or np.allclose(finite, np.round(finite)) else "float"
+            semantic = (
+                "integer" if finite.empty or np.allclose(finite, np.round(finite)) else "float"
+            )
             return semantic, True, numeric
 
-    if uniqueness >= 0.995 and len(non_null) >= 30 and ("id" in name_normalized or "uuid" in name_normalized):
+    if (
+        uniqueness >= 0.995
+        and len(non_null) >= 30
+        and ("id" in name_normalized or "uuid" in name_normalized)
+    ):
         return "id", False, None
 
     avg_length = float(non_null.astype(str).str.len().mean()) if not non_null.empty else 0.0
@@ -143,7 +153,9 @@ def _predictive_score(feature: pd.Series, target: pd.Series) -> float | None:
         x = aligned["feature"]
         if pd.api.types.is_numeric_dtype(x.dtype):
             x_num = pd.to_numeric(x, errors="coerce")
-            bins = pd.qcut(x_num.rank(method="first"), q=min(10, x_num.nunique()), duplicates="drop")
+            bins = pd.qcut(
+                x_num.rank(method="first"), q=min(10, x_num.nunique()), duplicates="drop"
+            )
             groups = pd.Series(y_numeric, index=aligned.index).groupby(bins, observed=False).mean()
             predictions = pd.Series(bins, index=aligned.index).map(groups).astype(float).to_numpy()
         else:
@@ -195,7 +207,7 @@ class ProfileReport:
 
     def contract(self):
         """Build a DataContract from the profiled sample."""
-        from schemaguard.contract import DataContract
+        from schemaguard_engine.contract import DataContract
 
         return DataContract.from_report(self)
 
@@ -256,8 +268,14 @@ def analyze(
         null_count = int(series.isna().sum())
         null_pct = float(series.isna().mean() * 100) if len(series) else 0.0
         distinct = int(series.nunique(dropna=True))
-        analysis_values = numeric_values if numeric_values is not None else (
-            pd.to_numeric(series, errors="coerce") if pd.api.types.is_numeric_dtype(series.dtype) else None
+        analysis_values = (
+            numeric_values
+            if numeric_values is not None
+            else (
+                pd.to_numeric(series, errors="coerce")
+                if pd.api.types.is_numeric_dtype(series.dtype)
+                else None
+            )
         )
         skewness: float | None = None
         outlier_pct: float | None = None

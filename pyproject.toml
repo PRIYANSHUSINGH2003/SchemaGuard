@@ -3,9 +3,9 @@ requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "schemaguard"
+name = "schemaguard-engine"
 version = "0.1.0"
-description = "A data reliability and CI contract engine."
+description = "A data reliability, profiling, and CI contract engine for Python data pipelines."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
@@ -13,7 +13,10 @@ license-files = ["LICENSE"]
 authors = [
   { name = "SchemaGuard contributors" },
 ]
-keywords = ["data-quality", "data-validation", "schema", "pandas", "ci"]
+keywords = [
+  "data-quality", "data-reliability", "data-contracts", "schema-validation",
+  "data-drift", "pandas", "polars", "duckdb", "ci-cd",
+]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Intended Audience :: Developers",
@@ -26,9 +29,7 @@ classifiers = [
   "Topic :: Software Development :: Quality Assurance",
   "Topic :: Scientific/Engineering :: Information Analysis",
 ]
-dependencies = [
-  "pandas>=2.0",
-]
+dependencies = ["pandas>=2.0"]
 
 [project.optional-dependencies]
 fast = [
@@ -46,13 +47,23 @@ dev = [
   "build>=1",
   "twine>=5",
 ]
+docs = ["zensical>=0.1.0"]
 
 [project.scripts]
-schemaguard = "schemaguard.cli:app"
+schemaguard-engine = "schemaguard_engine.cli:app"
+sguard = "schemaguard_engine.cli:app"
+
+[project.urls]
+Homepage = "https://priyanshusingh2003.github.io/schemaguard/"
+Documentation = "https://priyanshusingh2003.github.io/schemaguard/"
+Repository = "https://github.com/PRIYANSHUSINGH2003/schemaguard"
+Issues = "https://github.com/PRIYANSHUSINGH2003/schemaguard/issues"
+Changelog = "https://github.com/PRIYANSHUSINGH2003/schemaguard/blob/main/CHANGELOG.md"
+PyPI = "https://pypi.org/project/schemaguard-engine/"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["schemaguard*"]
+include = ["schemaguard_engine*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
