@@ -39,7 +39,7 @@ class DataContract:
     metadata: dict[str, Any] = field(default_factory=dict)
 
     @classmethod
-    def from_report(cls, report: Any) -> "DataContract":
+    def from_report(cls, report: Any) -> DataContract:
         sample = report.sample
         contract_columns: dict[str, dict[str, Any]] = {}
         for name, info in report.columns.items():
@@ -115,7 +115,7 @@ class DataContract:
         return destination
 
     @classmethod
-    def load(cls, path: str | os.PathLike[str]) -> "DataContract":
+    def load(cls, path: str | os.PathLike[str]) -> DataContract:
         payload = json.loads(Path(path).expanduser().read_text(encoding="utf-8"))
         return cls(
             columns=payload["columns"],

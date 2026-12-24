@@ -350,7 +350,16 @@ def clean(
         if engine == "pandas":
             actual = namespace["transform"](sample.copy())
         else:
-            polars_frame = pl.DataFrame(sample.to_dict(orient="list"))
+            polars_data = sample.to_dict(orient="list")
+
+            for column in sample.columns:
+                null_mask = sample[column].isna().tolist()
+                polars_data[column] = [
+                    None if is_null else value
+                    for value, is_null in zip(polars_data[column], null_mask, strict=True)
+                ]
+
+            polars_frame = pl.DataFrame(polars_data)
             lazy_result = namespace["transform"](polars_frame.lazy())
             result_frame = lazy_result.collect(engine="streaming")
             actual = pd.DataFrame(result_frame.to_dict(as_series=False))
