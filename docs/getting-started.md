@@ -1,26 +1,50 @@
-# Getting started
+---
+title: Get started with SchemaGuard
+description: Install schemaguard-engine, profile a CSV or Parquet dataset, generate cleaning code, and create your first JSON data contract.
+tags:
+  - Installation
+  - Quickstart
+  - schemaguard-engine
+  - Python
+  - CLI
+---
+
+# Get started
+
+SchemaGuard is a Python data-reliability toolkit for profiling tabular datasets, producing reviewable cleaning scripts, creating JSON data contracts, and comparing datasets for drift.
 
 ## Requirements
 
-- Python 3.10 or newer
-- Pandas 2.0 or newer
-- Optional: DuckDB, Polars, and PyArrow for faster file scanning and additional formats
-- Optional: Typer and Rich for the command-line interface
+- Python 3.10 or newer.
+- Pandas 2.0 or newer (installed with the core package).
+- Optional DuckDB for supported fast file scans.
+- Optional Polars and PyArrow for Polars code generation and additional file support.
+- Optional Typer and Rich for the command-line interface.
 
 ## Install
 
+Install the core Python API:
+
 ```bash
-# Core Python API
 python -m pip install schemaguard-engine
+```
 
-# Fast file scans and Polars code generation
+Install the optional fast readers and Polars integration:
+
+```bash
 python -m pip install "schemaguard-engine[fast]"
+```
 
-# Terminal interface
+Install the terminal interface:
+
+```bash
 python -m pip install "schemaguard-engine[cli]"
+```
 
-# All developer and documentation tools
-python -m pip install "schemaguard-engine[dev,fast,cli,docs]"
+For local development, install the project from its repository with the development, fast, CLI, and documentation extras:
+
+```bash
+python -m pip install -e ".[dev,fast,cli,docs]"
 ```
 
 ## Profile your first dataset
@@ -29,21 +53,22 @@ python -m pip install "schemaguard-engine[dev,fast,cli,docs]"
 from schemaguard_engine import analyze
 
 report = analyze("orders.csv", n=5_000, random_state=42)
+
 print(report.overview)
 print(report.warnings)
 print(report.to_json())
 ```
 
-The report separates source-level overview information from sampled column statistics. Check the `sampled_rows` field and any warnings before making policy decisions from the profile.
+`analyze()` returns a `ProfileReport`. The overview contains source and sample information; per-column statistics, semantic types, and heuristic signals are available through the report. Statistics derived from a sample are not exhaustive checks of every source row.
 
-## Create a cleaning script
+## Generate a cleaning script
 
 ```python
 from schemaguard_engine import clean
 
 artifact = clean(
     "orders.csv",
-    engine="pandas",  # or "polars" when installed
+    engine="pandas",  # or "polars" when Polars is installed
     output="orders_clean.parquet",
     validate=True,
 )
@@ -51,32 +76,51 @@ artifact.save("clean_orders.py")
 print(artifact.validation)
 ```
 
-Generated code is intentionally reviewable. Inspect the plan, comments, source path, output path, and any destructive operations before running it against production data.
+The generated script is standalone with respect to SchemaGuard, but it still requires its selected dataframe engine and the appropriate file reader. Inspect the plan and test the script against a controlled copy before using it on important data.
 
-## Enforce a contract
+## Create and check a data contract
 
 ```python
 from schemaguard_engine import analyze, check
 from schemaguard_engine.contract import DataContract
 
-observed = analyze("reference.csv")
+observed = analyze("reference.csv", random_state=42)
 contract = observed.contract()
 contract.save("schema.json")
 
-loaded = DataContract.load("schema.json")
-result = check("daily_batch.csv", loaded)
+expected = DataContract.load("schema.json")
+result = check("daily_batch.csv", expected)
+
 if not result.ok:
     raise SystemExit("Contract failed: " + "; ".join(result.failures))
 ```
 
+An inferred contract is a starting point. Review column types, null-rate tolerances, bounds, and allowed categories with the data owner before enforcing it.
+
 ## Use the CLI
 
+Install `schemaguard-engine[cli]` to use either the full command name or its shorter alias, `sguard`.
+
 ```bash
-schemaguard-engine analyze orders.csv
-schemaguard-engine clean orders.csv --engine pandas -o clean_orders.py
-schemaguard-engine contract orders.csv -o schema.json
-schemaguard-engine check daily_batch.csv --contract schema.json
-schemaguard-engine drift baseline.csv current.csv
+# Profile a dataset
+sguard analyze orders.csv --sample 5000
+
+# Generate a cleaning script
+sguard clean orders.csv --engine pandas -o clean_orders.py
+
+# Create and check a JSON contract
+sguard contract orders.csv -o schema.json
+sguard check daily_batch.csv --contract schema.json
+
+# Compare a reference and a current dataset
+sguard drift baseline.csv current.csv
 ```
 
-The `check` command returns exit code `1` when validation fails, making it suitable for a CI job. Run `schemaguard-engine --help` or `schemaguard-engine <command> --help` for the installed command's options.
+The `check` command exits with status `1` when a contract check fails, making it suitable for a CI job. Use `sguard --help` or `schemaguard-engine --help` for the available command options.
+
+## Next steps
+
+- [Profile data](guides/profiling.md) and understand the meaning of each signal.
+- [Review cleaning plans](guides/cleaning.md) before applying generated transformations.
+- [Create data contracts](guides/contracts.md) and version the JSON with your pipeline.
+- [Compare schema and population drift](guides/drift.md) across batches.
