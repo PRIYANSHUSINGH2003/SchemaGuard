@@ -10,7 +10,7 @@
 
 > **Project status:** early alpha (`0.1.0`). PII and leakage detection are heuristic signals. Inferred contracts and generated cleaning operations require human review before production use.
 
-**[Documentation website](https://priyanshusingh2003.github.io/schemaguard/) · [Source code](https://github.com/PRIYANSHUSINGH2003/schemaguard) · [Issues](https://github.com/PRIYANSHUSINGH2003/schemaguard/issues) · [PyPI](https://pypi.org/project/schemaguard-engine/)**
+**[Documentation website](https://priyanshusingh2003.github.io/SchemaGuard/) · [Source code](https://github.com/PRIYANSHUSINGH2003/schemaguard) · [Issues](https://github.com/PRIYANSHUSINGH2003/SchemaGuard/issues) · [PyPI](https://pypi.org/project/schemaguard-engine/)**
 
 ## Why this package name?
 
