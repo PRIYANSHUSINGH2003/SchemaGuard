@@ -54,11 +54,11 @@ schemaguard-engine = "schemaguard_engine.cli:app"
 sguard = "schemaguard_engine.cli:app"
 
 [project.urls]
-Homepage = "https://priyanshusingh2003.github.io/schemaguard/"
-Documentation = "https://priyanshusingh2003.github.io/schemaguard/"
-Repository = "https://github.com/PRIYANSHUSINGH2003/schemaguard"
-Issues = "https://github.com/PRIYANSHUSINGH2003/schemaguard/issues"
-Changelog = "https://github.com/PRIYANSHUSINGH2003/schemaguard/blob/main/CHANGELOG.md"
+Homepage = "https://priyanshusingh2003.github.io/SchemaGuard/"
+Documentation = "https://priyanshusingh2003.github.io/SchemaGuard/"
+Repository = "https://github.com/PRIYANSHUSINGH2003/SchemaGuard"
+Issues = "https://github.com/PRIYANSHUSINGH2003/SchemaGuard/issues"
+Changelog = "https://github.com/PRIYANSHUSINGH2003/SchemaGuard/blob/main/CHANGELOG.md"
 PyPI = "https://pypi.org/project/schemaguard-engine/"
 
 [tool.setuptools.packages.find]

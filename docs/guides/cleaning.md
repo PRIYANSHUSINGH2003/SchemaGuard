@@ -1,41 +1,77 @@
+---
+title: Cleaning plans and Pandas or Polars code generation
+description: Understand SchemaGuard clean(), risk-tagged cleaning plan steps, generated standalone Python scripts, validation scope, and Pandas or Polars engine selection.
+tags:
+  - Cleaning
+  - clean
+  - Pandas
+  - Polars
+  - Code generation
+  - GeneratedCode
+---
+
 # Cleaning plans and generated code
 
-`clean()` creates a plan from the profile and generates a standalone script for Pandas or Polars.
+`clean()` profiles a source, creates an ordered cleaning plan, and generates a standalone Python script for Pandas or Polars.
 
 ```python
 from schemaguard_engine import clean
 
-script = clean(
+artifact = clean(
     "transactions.csv",
     target="chargeback",
     engine="polars",
     output="transactions_clean.parquet",
     validate=True,
 )
-script.save("clean_transactions.py")
+
+artifact.save("clean_transactions.py")
+print(artifact.validation)
 ```
 
-## Plan steps
+The returned `GeneratedCode` includes the generated source, selected engine, plan steps, and validation metadata.
 
-The engine can propose the following ordered operations:
+## Plan operations
 
-- `drop_ids` — remove columns inferred to be identifiers when appropriate.
-- `drop_high_missing` — remove columns above the configured missingness threshold.
-- `drop_leakage` — remove columns flagged by the target leakage screen.
-- `cast_numeric_text` — convert text columns that appear to contain numeric values.
-- `normalize_text` — normalize whitespace in eligible text columns.
-- `drop_duplicates` — remove duplicate rows.
-- `fill_nulls` — fill remaining nulls using the selected strategy.
+The engine can propose these ordered operations based on profile evidence:
 
-Every step includes a risk level, confidence score, and reason. The plan is a review artifact, not permission to delete or mutate production data.
+| Operation | Purpose | Review before applying |
+|---|---|---|
+| `drop_ids` | Remove identifier-like columns | Confirm the field is not needed for joins, auditing, or downstream logic. |
+| `drop_high_missing` | Remove columns with at least 50% sampled missingness | Confirm missingness is not meaningful or expected. |
+| `drop_leakage` | Flag columns with high single-feature target predictiveness | Investigate temporal meaning and data lineage before dropping. |
+| `cast_numeric_text` | Convert text columns that appear numeric | Confirm currency, separators, and locale conventions. |
+| `normalize_text` | Trim leading and trailing whitespace in eligible text columns | Confirm whitespace is not significant in the domain. |
+| `drop_duplicates` | Remove duplicate rows found by the plan | Confirm the chosen row identity and deduplication semantics. |
+| `fill_nulls` | Fill remaining nulls using sample-derived median or mode | Confirm imputation strategy and its effect on distributions. |
+
+Every plan step includes a risk level, confidence score, reason, and parameters. A plan is a review artifact, not permission to mutate production data.
 
 ## Validation scope
 
-With `validate=True`, generated code is executed in an isolated namespace against the sample and compared with a Pandas reference result for row/column shape parity. This does not prove value-level equivalence for every possible dataset, full-file correctness, or semantic correctness. Test the generated script on a controlled copy before scheduling it.
+With `validate=True`, generated code runs in an isolated namespace against the profile sample and compares the result with a Pandas reference for row and column shape parity. This is not a proof of value-level equivalence, full-file correctness, or business-rule correctness.
 
-## Engine selection
+Generated scripts do not import SchemaGuard at runtime, but they still require the selected engine (`pandas` or `polars`) and an appropriate reader/writer for the file format. Test generated scripts on a controlled copy and inspect destructive steps before production use.
 
-| Engine | Execution model | Use when |
+## Choose an engine
+
+| Engine | Execution model | Typical use |
 |---|---|---|
-| Pandas | Eager DataFrame operations | Small to medium datasets and broad ecosystem support |
-| Polars | Lazy scan and streaming sink where supported | Larger file workloads and Polars-based pipelines |
+| Pandas | Eager DataFrame operations | Small to medium datasets and broad ecosystem compatibility. |
+| Polars | Lazy transformations and streaming sink where supported | Workloads that already use Polars or need its lazy execution model. |
+
+Polars support is optional. Install the `fast` extra to add Polars, DuckDB, and PyArrow integrations:
+
+```bash
+python -m pip install "schemaguard-engine[fast]"
+```
+
+## CLI
+
+The CLI supports `schemaguard-engine clean` and its shorter alias `sguard clean`:
+
+```bash
+sguard clean transactions.csv --engine polars -o clean_transactions.py
+```
+
+Use `--no-validate` to skip sample-level parity validation. Run `sguard clean --help` for the current options.
