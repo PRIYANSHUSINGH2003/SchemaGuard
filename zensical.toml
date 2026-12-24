@@ -1,45 +1,50 @@
 [project]
 site_name = "SchemaGuard"
 site_url = "https://priyanshusingh2003.github.io/schemaguard/"
-site_description = "Profile tabular data, generate auditable cleaning plans, enforce JSON contracts, and detect population drift in Python pipelines."
+site_description = "Profile tabular datasets, review cleaning proposals, enforce JSON data contracts, and detect schema and population drift in Python pipelines."
 site_author = "SchemaGuard contributors"
 copyright = "Copyright © 2026 SchemaGuard contributors. Released under the MIT License."
 docs_dir = "docs"
-repo_url = "https://github.com/PRIYANSHUSINGH2003/schemaguard"
-repo_name = "PRIYANSHUSINGH2003/schemaguard"
+repo_url = "https://github.com/PRIYANSHUSINGH2003/SchemaGuard"
+repo_name = "PRIYANSHUSINGH2003/SchemaGuard"
 edit_uri = "edit/main/docs/"
+extra_css = ["assets/stylesheets/extra.css"]
+
 nav = [
-  { "Overview" = "index.md" },
+  { "Home" = "index.md" },
   { "Get started" = "getting-started.md" },
   { "Guides" = [
-    "guides/profiling.md",
-    "guides/cleaning.md",
-    "guides/contracts.md",
-    "guides/drift.md",
+      { "Profiling data" = "guides/profiling.md" },
+      { "Cleaning plans" = "guides/cleaning.md" },
+      { "Data contracts" = "guides/contracts.md" },
+      { "Schema and drift" = "guides/drift.md" },
   ] },
   { "API reference" = "api.md" },
-  { "Limitations" = "limitations.md" },
-  { "Contributing" = "contributing.md" },
-  { "Maintainers" = [
-    "maintainers/releasing.md",
-    "maintainers/operations.md",
+  { "Project" = [
+      { "Limitations and safe use" = "limitations.md" },
+      { "Contributing" = "contributing.md" },
+      { "Maintainers" = [
+          { "Release guide" = "maintainers/releasing.md" },
+          { "Repository operations" = "maintainers/operations.md" },
+      ] },
   ] },
-  { "GitHub" = "https://github.com/PRIYANSHUSINGH2003/schemaguard" },
-  { "PyPI" = "https://pypi.org/project/schemaguard-engine/" },
 ]
-extra_css = ["assets/stylesheets/extra.css"]
 
 [project.theme]
 logo = "assets/images/schemaguard-mark.svg"
 favicon = "assets/images/schemaguard-mark.svg"
 features = [
-  "content.action.view",
   "navigation.instant",
+  "navigation.tabs",
+  "navigation.tabs.sticky",
   "navigation.sections",
+  "navigation.expand",
   "navigation.footer",
   "navigation.top",
-  "content.code.copy",
+  "toc.follow",
+  "content.action.view",
   "content.action.edit",
+  "content.code.copy",
   "search.suggest",
   "search.highlight",
 ]
@@ -47,16 +52,16 @@ features = [
 [[project.theme.palette]]
 media = "(prefers-color-scheme: light)"
 scheme = "default"
-primary = "blue"
-accent = "cyan"
+primary = "custom"
+accent = "custom"
 toggle.icon = "lucide/sun"
 toggle.name = "Switch to dark mode"
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme: dark)"
 scheme = "slate"
-primary = "blue"
-accent = "cyan"
+primary = "custom"
+accent = "custom"
 toggle.icon = "lucide/moon"
 toggle.name = "Switch to light mode"
 
