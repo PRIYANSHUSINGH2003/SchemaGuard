@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SchemaGuard mark">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+  <path d="M32 4 55 13v17c0 14-9 24-23 30C18 54 9 44 9 30V13L32 4Z" fill="#0f172a"/>
+  <path d="M32 10 49 17v13c0 10-6 18-17 23-11-5-17-13-17-23V17l17-7Z" fill="url(#g)"/>
+  <path d="m23 31 6 6 13-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
