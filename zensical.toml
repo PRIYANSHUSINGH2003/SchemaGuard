@@ -62,6 +62,7 @@ pymdownx.tasklist = {}
 pymdownx.tilde = {}
 
 [project.theme]
+custom_dir = "overrides"
 language = "en"
 logo = "assets/images/schemaguard-mark.svg"
 favicon = "assets/images/schemaguard-mark.svg"
