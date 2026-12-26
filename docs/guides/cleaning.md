@@ -1,77 +1,41 @@
----
-title: Cleaning plans and Pandas or Polars code generation
-description: Understand SchemaGuard clean(), risk-tagged cleaning plan steps, generated standalone Python scripts, validation scope, and Pandas or Polars engine selection.
-tags:
-  - Cleaning
-  - clean
-  - Pandas
-  - Polars
-  - Code generation
-  - GeneratedCode
----
-
 # Cleaning plans and generated code
 
-`clean()` profiles a source, creates an ordered cleaning plan, and generates a standalone Python script for Pandas or Polars.
+`clean()` creates a plan from the profile and generates a standalone script for Pandas or Polars.
 
 ```python
 from schemaguard_engine import clean
 
-artifact = clean(
+script = clean(
     "transactions.csv",
     target="chargeback",
     engine="polars",
     output="transactions_clean.parquet",
     validate=True,
 )
-
-artifact.save("clean_transactions.py")
-print(artifact.validation)
+script.save("clean_transactions.py")
 ```
 
-The returned `GeneratedCode` includes the generated source, selected engine, plan steps, and validation metadata.
+## Plan steps
 
-## Plan operations
+The engine can propose the following ordered operations:
 
-The engine can propose these ordered operations based on profile evidence:
+- `drop_ids` — remove columns inferred to be identifiers when appropriate.
+- `drop_high_missing` — remove columns above the configured missingness threshold.
+- `drop_leakage` — remove columns flagged by the target leakage screen.
+- `cast_numeric_text` — convert text columns that appear to contain numeric values.
+- `normalize_text` — normalize whitespace in eligible text columns.
+- `drop_duplicates` — remove duplicate rows.
+- `fill_nulls` — fill remaining nulls using the selected strategy.
 
-| Operation | Purpose | Review before applying |
-|---|---|---|
-| `drop_ids` | Remove identifier-like columns | Confirm the field is not needed for joins, auditing, or downstream logic. |
-| `drop_high_missing` | Remove columns with at least 50% sampled missingness | Confirm missingness is not meaningful or expected. |
-| `drop_leakage` | Flag columns with high single-feature target predictiveness | Investigate temporal meaning and data lineage before dropping. |
-| `cast_numeric_text` | Convert text columns that appear numeric | Confirm currency, separators, and locale conventions. |
-| `normalize_text` | Trim leading and trailing whitespace in eligible text columns | Confirm whitespace is not significant in the domain. |
-| `drop_duplicates` | Remove duplicate rows found by the plan | Confirm the chosen row identity and deduplication semantics. |
-| `fill_nulls` | Fill remaining nulls using sample-derived median or mode | Confirm imputation strategy and its effect on distributions. |
-
-Every plan step includes a risk level, confidence score, reason, and parameters. A plan is a review artifact, not permission to mutate production data.
+Every step includes a risk level, confidence score, and reason. The plan is a review artifact, not permission to delete or mutate production data.
 
 ## Validation scope
 
-With `validate=True`, generated code runs in an isolated namespace against the profile sample and compares the result with a Pandas reference for row and column shape parity. This is not a proof of value-level equivalence, full-file correctness, or business-rule correctness.
+With `validate=True`, SchemaGuard compiles the generated script and executes its transform in a short-lived child process with a timeout. The result is compared with a Pandas reference for row/column shape and cell-value parity, with backend dtype differences tolerated. This is process isolation, not an OS sandbox. Unsupported object-valued fill values and arbitrary Python objects in DataFrame object columns are rejected rather than interpolated or stringified. PII-flagged columns are excluded from inferred column-level cleaning operations where detection succeeds. Sample-level value parity is not proof of full-file or business-rule correctness. Test the generated script on a controlled copy before scheduling it.
 
-Generated scripts do not import SchemaGuard at runtime, but they still require the selected engine (`pandas` or `polars`) and an appropriate reader/writer for the file format. Test generated scripts on a controlled copy and inspect destructive steps before production use.
+## Engine selection
 
-## Choose an engine
-
-| Engine | Execution model | Typical use |
+| Engine | Execution model | Use when |
 |---|---|---|
-| Pandas | Eager DataFrame operations | Small to medium datasets and broad ecosystem compatibility. |
-| Polars | Lazy transformations and streaming sink where supported | Workloads that already use Polars or need its lazy execution model. |
-
-Polars support is optional. Install the `fast` extra to add Polars, DuckDB, and PyArrow integrations:
-
-```bash
-python -m pip install "schemaguard-engine[fast]"
-```
-
-## CLI
-
-The CLI supports `schemaguard-engine clean` and its shorter alias `sguard clean`:
-
-```bash
-sguard clean transactions.csv --engine polars -o clean_transactions.py
-```
-
-Use `--no-validate` to skip sample-level parity validation. Run `sguard clean --help` for the current options.
+| Pandas | Eager DataFrame operations | Small to medium datasets and broad ecosystem support |
+| Polars | Lazy scan and streaming sink where supported | Larger file workloads and Polars-based pipelines |

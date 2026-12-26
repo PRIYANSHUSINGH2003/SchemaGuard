@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Understand the sampling, heuristic PII and leakage detection, inferred data contracts, generated transformations, and file-reader limitations in SchemaGuard.">
+        <meta name="description" content="Profile tabular data, generate auditable cleaning plans, enforce JSON contracts, and detect population drift in Python pipelines.">
       
       
         <meta name="author" content="SchemaGuard contributors">
@@ -33,7 +33,7 @@
     
     
       
-        <title>Limitations and safe use - SchemaGuard</title>
+        <title>Limitations - SchemaGuard</title>
       
     
     
@@ -73,6 +73,9 @@
 
     
     
+  
+  <meta name="google-site-verification" content="CYmGvgKETd2pcq0COkf9kRjk8ZHEHX4Fr28DCnqmiNA" />
+
   </head>
   
   
@@ -83,7 +86,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="cyan">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -103,7 +106,7 @@
 
   
 
-<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+<header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="./.." title="SchemaGuard" class="md-header__button md-logo" aria-label="SchemaGuard" data-md-component="logo">
       
@@ -125,7 +128,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Limitations and safe use
+              Limitations
             
           </span>
         </div>
@@ -138,20 +141,20 @@
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="cyan"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
     
       <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </label>
     
   
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="cyan"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
     
       <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
       </label>
     
   
@@ -185,123 +188,20 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
   </div>
   <div class="md-source__repository">
-    PRIYANSHUSINGH2003/SchemaGuard
+    PRIYANSHUSINGH2003/schemaguard
   </div>
 </a>
       
     </div>
   </nav>
   
-    
-      
-<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
-  <div class="md-grid">
-    <ul class="md-tabs__list">
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="./.." class="md-tabs__link">
-        
-  
-  Home
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../getting-started/" class="md-tabs__link">
-        
-  
-  Get started
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../guides/profiling/" class="md-tabs__link">
-          
-  
-  Guides
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../api/" class="md-tabs__link">
-        
-  
-  API reference
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-    
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="././" class="md-tabs__link">
-          
-  
-  Project
-
-        </a>
-      </li>
-    
-  
-
-      
-    </ul>
-  </div>
-</nav>
-    
-  
 </header>
     
     <div class="md-container" data-md-component="container">
       
       
+        
+          
         
       
       <main class="md-main" data-md-component="main">
@@ -315,10 +215,8 @@
                     
 
 
-  
 
-
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="./.." title="SchemaGuard" class="md-nav__button md-logo" aria-label="SchemaGuard" data-md-component="logo">
       
@@ -335,7 +233,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
   </div>
   <div class="md-source__repository">
-    PRIYANSHUSINGH2003/SchemaGuard
+    PRIYANSHUSINGH2003/schemaguard
   </div>
 </a>
     </div>
@@ -356,7 +254,7 @@
   <span class="md-ellipsis">
     
   
-  Home
+  Overview
 
     
   </span>
@@ -405,21 +303,19 @@
     
     
       
-      
+        
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
         
           
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
             
   
   
@@ -488,7 +384,7 @@
   <span class="md-ellipsis">
     
   
-  Cleaning plans
+  Cleaning plans and generated code
 
     
   </span>
@@ -542,7 +438,7 @@
   <span class="md-ellipsis">
     
   
-  Schema and drift
+  Schema and population drift
 
     
   </span>
@@ -597,62 +493,6 @@
   
   
   
-    
-    
-    
-    
-      
-        
-        
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
-        
-          
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Project
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
-            <label class="md-nav__title" for="__nav_5">
-              <span class="md-nav__icon md-icon"></span>
-              
-  
-  Project
-
-            </label>
-            <ul class="md-nav__list" data-md-scrollfix>
-              
-                
-                  
-  
-  
-    
-  
-  
-  
     <li class="md-nav__item md-nav__item--active">
       
       
@@ -668,7 +508,7 @@
   <span class="md-ellipsis">
     
   
-  Limitations and safe use
+  Limitations
 
     
   </span>
@@ -685,7 +525,7 @@
   <span class="md-ellipsis">
     
   
-  Limitations and safe use
+  Limitations
 
     
   </span>
@@ -766,10 +606,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#benchmarks-and-production-readiness" class="md-nav__link">
+  <a href="#sensitive-values-in-generated-artifacts" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Benchmarks and production readiness
+        Sensitive values in generated artifacts
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dataframe-input-types-and-generated-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        DataFrame input types and generated validation
       </span>
     </span>
   </a>
@@ -783,10 +634,9 @@
     </li>
   
 
-                
-              
-                
-                  
+    
+      
+      
   
   
   
@@ -810,23 +660,19 @@
     </li>
   
 
-                
-              
-                
-                  
-  
-  
-  
-  
-    
-    
-    
     
       
+      
+  
+  
+  
+  
+    
+    
+    
+    
       
         
-          
-          
         
       
     
@@ -835,12 +681,10 @@
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
             
   
   
@@ -858,8 +702,8 @@
           </label>
         
         
-          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_5_3">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -882,7 +726,7 @@
   <span class="md-ellipsis">
     
   
-  Release guide
+  Release and PyPI publishing
 
     
   </span>
@@ -929,12 +773,55 @@
     </li>
   
 
-                
-              
-            </ul>
-          </nav>
-        
+    
       
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/PRIYANSHUSINGH2003/SchemaGuard" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GitHub
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://pypi.org/project/schemaguard-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PyPI
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1035,10 +922,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#benchmarks-and-production-readiness" class="md-nav__link">
+  <a href="#sensitive-values-in-generated-artifacts" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Benchmarks and production readiness
+        Sensitive values in generated artifacts
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dataframe-input-types-and-generated-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        DataFrame input types and generated validation
       </span>
     </span>
   </a>
@@ -1085,62 +983,24 @@
 
 
 <h1 id="limitations-and-safe-use">Limitations and safe use<a class="headerlink" href="#limitations-and-safe-use" title="Permanent link">&para;</a></h1>
-<p>SchemaGuard is an early-stage data-reliability aid. It is not a security boundary, compliance certification, DLP control, or automatic approval system for data changes.</p>
+<p>SchemaGuard is an early-stage reliability aid. It is not a security boundary, compliance certification, or automatic approval system for data changes.</p>
 <h2 id="heuristic-detection">Heuristic detection<a class="headerlink" href="#heuristic-detection" title="Permanent link">&para;</a></h2>
-<p>PII detection uses patterns and checksums on sampled values. It can miss sensitive values and flag non-sensitive values. Never rely on it as the only DLP control, and do not upload regulated data to an external service merely to profile it.</p>
+<p>PII detection uses patterns and checksums on sampled values. It can miss sensitive values and can flag non-sensitive values. Never rely on it as the only DLP control, and do not upload regulated data to a service merely to profile it.</p>
 <p>Target leakage detection uses single-feature predictive strength. Correlation, post-event fields, and direct leakage can look similar. Validate suspicious columns with domain knowledge, temporal splits, and model evaluation.</p>
 <p>Semantic types and IDs are inferred. A numeric identifier may look like a measurement, while a low-cardinality integer may be an enum.</p>
 <h2 id="sample-based-statistics">Sample-based statistics<a class="headerlink" href="#sample-based-statistics" title="Permanent link">&para;</a></h2>
-<p>Column statistics, PII observations, categorical values, quantiles, and leakage scores are sample-based. Rare values can be missed. An exact source row count on a supported reader path does not make sample statistics exhaustive.</p>
+<p>Column statistics, PII observations, categorical values, quantiles, and leakage scores are sample-based. Rare values can be missed. The true row count may be exact on supported file-reader paths, but this does not make sample statistics exhaustive.</p>
 <h2 id="generated-transformations">Generated transformations<a class="headerlink" href="#generated-transformations" title="Permanent link">&para;</a></h2>
-<p>Generated cleaning code can drop columns or rows and can change data types. Review every operation, test on a copy, and compare output values with business rules before production use. Sample-level shape parity is not proof of full-data or semantic correctness.</p>
-<p>Generated scripts do not require SchemaGuard at runtime, but they do require their selected dataframe engine and appropriate file readers.</p>
+<p>Generated cleaning code can drop columns or rows and can change data types. Review each operation, test on a copy, and compare output values with business rules before production use. Sample-level value parity is not proof of full-data or semantic correctness.</p>
 <h2 id="contract-inference">Contract inference<a class="headerlink" href="#contract-inference" title="Permanent link">&para;</a></h2>
-<p>A contract derived from a sample encodes observed behavior, not necessarily intended business policy. Have an owner approve thresholds, categories, bounds, requiredness, and ID treatment before enforcing it as a CI gate.</p>
+<p>A contract derived from a sample encodes observed behavior, not necessarily intended business policy. Have an owner approve thresholds, categories, bounds, and requiredness before enforcing it as a CI gate.</p>
 <h2 id="file-and-engine-behavior">File and engine behavior<a class="headerlink" href="#file-and-engine-behavior" title="Permanent link">&para;</a></h2>
-<p>Performance and memory behavior depend on input format and optional engines. With DuckDB installed, supported file paths can use DuckDB scans. Without DuckDB, the pandas fallback streams CSV and JSON Lines, while Parquet and regular JSON may be materialized in memory.</p>
-<h2 id="benchmarks-and-production-readiness">Benchmarks and production readiness<a class="headerlink" href="#benchmarks-and-production-readiness" title="Permanent link">&para;</a></h2>
-<p>No benchmark results are published yet. Do not infer throughput or memory guarantees from the presence of optional engines. Validate SchemaGuard on representative data, with recorded dependency versions and measured workloads, before adopting it in a production pipeline.</p>
-
-
-  <nav class="md-tags" >
-    
-      
-      
-      
-      
-        <span class="md-tag">Alpha</span>
-      
-    
-      
-      
-      
-      
-        <span class="md-tag">Limitations</span>
-      
-    
-      
-      
-      
-      
-        <span class="md-tag">PII</span>
-      
-    
-      
-      
-      
-      
-        <span class="md-tag">Safe use</span>
-      
-    
-      
-      
-      
-      
-        <span class="md-tag">Sampling</span>
-      
-    
-  </nav>
+<p>Performance and memory behavior depend on input format and optional engines. The pandas fallback may materialize Parquet and standard JSON documents. Install DuckDB for supported file scans and install the corresponding Parquet engine when needed.</p>
+<h2 id="sensitive-values-in-generated-artifacts">Sensitive values in generated artifacts<a class="headerlink" href="#sensitive-values-in-generated-artifacts" title="Permanent link">&para;</a></h2>
+<p>Columns that SchemaGuard flags as potentially containing PII are excluded from sample-derived null imputation and categorical contract allow-lists. This reduces accidental copying of detected sensitive values into generated scripts or JSON contracts, but detection is heuristic and can miss sensitive data. Review generated artifacts before committing or sharing them.</p>
+<h2 id="dataframe-input-types-and-generated-validation">DataFrame input types and generated validation<a class="headerlink" href="#dataframe-input-types-and-generated-validation" title="Permanent link">&para;</a></h2>
+<p>DataFrame column names must be unique strings. Arbitrary Python objects in object-dtype columns are rejected before profiling because stringification, hashing, and representation methods can execute user-defined code. Convert those values to supported scalar values before profiling. Generated-script validation runs the generated transform in a short-lived child process with a timeout. This reduces effects on the caller's Python interpreter, but it is not an operating-system sandbox; inspect generated scripts before running them on real data.</p>
+<p>Columns flagged as potentially containing PII are excluded from inferred column-level transformations and sample-derived numeric bounds or category allow-lists where detection succeeds. False negatives remain possible.</p>
 
 
 
@@ -1149,8 +1009,6 @@
 
 
 
-  
-  
 
 
 
@@ -1162,8 +1020,6 @@
             </div>
           
           
-  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
-
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -1250,7 +1106,7 @@
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.instant","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.expand","navigation.footer","navigation.top","toc.follow","content.action.view","content.action.edit","content.code.copy","content.tabs.link","search.suggest","search.highlight"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.action.view","navigation.instant","navigation.sections","navigation.footer","navigation.top","content.code.copy","content.action.edit","search.suggest","search.highlight"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
       <script src="../assets/javascripts/bundle.40ef154a.min.js"></script>

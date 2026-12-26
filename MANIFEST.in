@@ -9,3 +9,4 @@ recursive-include schemaguard_engine *.py
 recursive-include tests *.py
 recursive-include docs *.md *.css *.svg
 recursive-include .github/workflows *.yml
+recursive-include overrides *.html

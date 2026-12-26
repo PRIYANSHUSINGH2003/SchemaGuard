@@ -74,11 +74,8 @@ def test_parquet_pandas_fallback_is_deterministic_and_counts_all_rows(
     tmp_path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     parquet_engine = next(
-        (
-            engine
-            for engine, module in (("pyarrow", "pyarrow"), ("fastparquet", "fastparquet"))
-            if importlib.util.find_spec(module)
-        ),
+        (engine for engine, module in (("pyarrow", "pyarrow"), ("fastparquet", "fastparquet"))
+         if importlib.util.find_spec(module)),
         None,
     )
     if parquet_engine is None:

@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Understand SchemaGuard clean(), risk-tagged cleaning plan steps, generated standalone Python scripts, validation scope, and Pandas or Polars engine selection.">
+        <meta name="description" content="Profile tabular data, generate auditable cleaning plans, enforce JSON contracts, and detect population drift in Python pipelines.">
       
       
         <meta name="author" content="SchemaGuard contributors">
@@ -33,7 +33,7 @@
     
     
       
-        <title>Cleaning plans and Pandas or Polars code generation - SchemaGuard</title>
+        <title>Cleaning plans and generated code - SchemaGuard</title>
       
     
     
@@ -73,6 +73,9 @@
 
     
     
+  
+  <meta name="google-site-verification" content="CYmGvgKETd2pcq0COkf9kRjk8ZHEHX4Fr28DCnqmiNA" />
+
   </head>
   
   
@@ -83,7 +86,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="cyan">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -103,7 +106,7 @@
 
   
 
-<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+<header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="SchemaGuard" class="md-header__button md-logo" aria-label="SchemaGuard" data-md-component="logo">
       
@@ -125,7 +128,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Cleaning plans and Pandas or Polars code generation
+              Cleaning plans and generated code
             
           </span>
         </div>
@@ -138,20 +141,20 @@
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="cyan"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
     
       <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </label>
     
   
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="cyan"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
     
       <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
       </label>
     
   
@@ -185,123 +188,20 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
   </div>
   <div class="md-source__repository">
-    PRIYANSHUSINGH2003/SchemaGuard
+    PRIYANSHUSINGH2003/schemaguard
   </div>
 </a>
       
     </div>
   </nav>
   
-    
-      
-<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
-  <div class="md-grid">
-    <ul class="md-tabs__list">
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../.." class="md-tabs__link">
-        
-  
-  Home
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../../getting-started/" class="md-tabs__link">
-        
-  
-  Get started
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-    
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="../profiling/" class="md-tabs__link">
-          
-  
-  Guides
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../../api/" class="md-tabs__link">
-        
-  
-  API reference
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../limitations/" class="md-tabs__link">
-          
-  
-  Project
-
-        </a>
-      </li>
-    
-  
-
-      
-    </ul>
-  </div>
-</nav>
-    
-  
 </header>
     
     <div class="md-container" data-md-component="container">
       
       
+        
+          
         
       
       <main class="md-main" data-md-component="main">
@@ -315,10 +215,8 @@
                     
 
 
-  
 
-
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="SchemaGuard" class="md-nav__button md-logo" aria-label="SchemaGuard" data-md-component="logo">
       
@@ -335,7 +233,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
   </div>
   <div class="md-source__repository">
-    PRIYANSHUSINGH2003/SchemaGuard
+    PRIYANSHUSINGH2003/schemaguard
   </div>
 </a>
     </div>
@@ -356,7 +254,7 @@
   <span class="md-ellipsis">
     
   
-  Home
+  Overview
 
     
   </span>
@@ -408,9 +306,6 @@
     
       
         
-        
-      
-      
         
       
     
@@ -500,7 +395,7 @@
   <span class="md-ellipsis">
     
   
-  Cleaning plans
+  Cleaning plans and generated code
 
     
   </span>
@@ -517,7 +412,7 @@
   <span class="md-ellipsis">
     
   
-  Cleaning plans
+  Cleaning plans and generated code
 
     
   </span>
@@ -543,10 +438,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#plan-operations" class="md-nav__link">
+  <a href="#plan-steps" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Plan operations
+        Plan steps
       </span>
     </span>
   </a>
@@ -565,21 +460,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#choose-an-engine" class="md-nav__link">
+  <a href="#engine-selection" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Choose an engine
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#cli" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        CLI
+        Engine selection
       </span>
     </span>
   </a>
@@ -636,7 +520,7 @@
   <span class="md-ellipsis">
     
   
-  Schema and drift
+  Schema and population drift
 
     
   </span>
@@ -689,59 +573,6 @@
   
   
   
-    
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
-        
-          
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Project
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_5">
-              <span class="md-nav__icon md-icon"></span>
-              
-  
-  Project
-
-            </label>
-            <ul class="md-nav__list" data-md-scrollfix>
-              
-                
-                  
-  
-  
-  
-  
     <li class="md-nav__item">
       <a href="../../limitations/" class="md-nav__link">
         
@@ -750,7 +581,7 @@
   <span class="md-ellipsis">
     
   
-  Limitations and safe use
+  Limitations
 
     
   </span>
@@ -761,10 +592,9 @@
     </li>
   
 
-                
-              
-                
-                  
+    
+      
+      
   
   
   
@@ -788,10 +618,9 @@
     </li>
   
 
-                
-              
-                
-                  
+    
+      
+      
   
   
   
@@ -801,21 +630,19 @@
     
     
       
-      
+        
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
             
   
   
@@ -833,8 +660,8 @@
           </label>
         
         
-          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_5_3">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -857,7 +684,7 @@
   <span class="md-ellipsis">
     
   
-  Release guide
+  Release and PyPI publishing
 
     
   </span>
@@ -904,12 +731,55 @@
     </li>
   
 
-                
-              
-            </ul>
-          </nav>
-        
+    
       
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/PRIYANSHUSINGH2003/SchemaGuard" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GitHub
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://pypi.org/project/schemaguard-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PyPI
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -955,10 +825,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#plan-operations" class="md-nav__link">
+  <a href="#plan-steps" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Plan operations
+        Plan steps
       </span>
     </span>
   </a>
@@ -977,21 +847,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#choose-an-engine" class="md-nav__link">
+  <a href="#engine-selection" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Choose an engine
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#cli" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        CLI
+        Engine selection
       </span>
     </span>
   </a>
@@ -1038,150 +897,54 @@
 
 
 <h1 id="cleaning-plans-and-generated-code">Cleaning plans and generated code<a class="headerlink" href="#cleaning-plans-and-generated-code" title="Permanent link">&para;</a></h1>
-<p><code>clean()</code> profiles a source, creates an ordered cleaning plan, and generates a standalone Python script for Pandas or Polars.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">schemaguard_engine</span><span class="w"> </span><span class="kn">import</span> <span class="n">clean</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">artifact</span> <span class="o">=</span> <span class="n">clean</span><span class="p">(</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="s2">"transactions.csv"</span><span class="p">,</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">target</span><span class="o">=</span><span class="s2">"chargeback"</span><span class="p">,</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">engine</span><span class="o">=</span><span class="s2">"polars"</span><span class="p">,</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">output</span><span class="o">=</span><span class="s2">"transactions_clean.parquet"</span><span class="p">,</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">validate</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">)</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">artifact</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"clean_transactions.py"</span><span class="p">)</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="nb">print</span><span class="p">(</span><span class="n">artifact</span><span class="o">.</span><span class="n">validation</span><span class="p">)</span>
-</code></pre></div>
-<p>The returned <code>GeneratedCode</code> includes the generated source, selected engine, plan steps, and validation metadata.</p>
-<h2 id="plan-operations">Plan operations<a class="headerlink" href="#plan-operations" title="Permanent link">&para;</a></h2>
-<p>The engine can propose these ordered operations based on profile evidence:</p>
-<table>
-<thead>
-<tr>
-<th>Operation</th>
-<th>Purpose</th>
-<th>Review before applying</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>drop_ids</code></td>
-<td>Remove identifier-like columns</td>
-<td>Confirm the field is not needed for joins, auditing, or downstream logic.</td>
-</tr>
-<tr>
-<td><code>drop_high_missing</code></td>
-<td>Remove columns with at least 50% sampled missingness</td>
-<td>Confirm missingness is not meaningful or expected.</td>
-</tr>
-<tr>
-<td><code>drop_leakage</code></td>
-<td>Flag columns with high single-feature target predictiveness</td>
-<td>Investigate temporal meaning and data lineage before dropping.</td>
-</tr>
-<tr>
-<td><code>cast_numeric_text</code></td>
-<td>Convert text columns that appear numeric</td>
-<td>Confirm currency, separators, and locale conventions.</td>
-</tr>
-<tr>
-<td><code>normalize_text</code></td>
-<td>Trim leading and trailing whitespace in eligible text columns</td>
-<td>Confirm whitespace is not significant in the domain.</td>
-</tr>
-<tr>
-<td><code>drop_duplicates</code></td>
-<td>Remove duplicate rows found by the plan</td>
-<td>Confirm the chosen row identity and deduplication semantics.</td>
-</tr>
-<tr>
-<td><code>fill_nulls</code></td>
-<td>Fill remaining nulls using sample-derived median or mode</td>
-<td>Confirm imputation strategy and its effect on distributions.</td>
-</tr>
-</tbody>
-</table>
-<p>Every plan step includes a risk level, confidence score, reason, and parameters. A plan is a review artifact, not permission to mutate production data.</p>
+<p><code>clean()</code> creates a plan from the profile and generates a standalone script for Pandas or Polars.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">schemaguard_engine</span><span class="w"> </span><span class="kn">import</span> <span class="n">clean</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">script</span> <span class="o">=</span> <span class="n">clean</span><span class="p">(</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="s2">"transactions.csv"</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">target</span><span class="o">=</span><span class="s2">"chargeback"</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">engine</span><span class="o">=</span><span class="s2">"polars"</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">output</span><span class="o">=</span><span class="s2">"transactions_clean.parquet"</span><span class="p">,</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">validate</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">)</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">script</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"clean_transactions.py"</span><span class="p">)</span>
+</span></code></pre></div>
+<h2 id="plan-steps">Plan steps<a class="headerlink" href="#plan-steps" title="Permanent link">&para;</a></h2>
+<p>The engine can propose the following ordered operations:</p>
+<ul>
+<li><code>drop_ids</code> — remove columns inferred to be identifiers when appropriate.</li>
+<li><code>drop_high_missing</code> — remove columns above the configured missingness threshold.</li>
+<li><code>drop_leakage</code> — remove columns flagged by the target leakage screen.</li>
+<li><code>cast_numeric_text</code> — convert text columns that appear to contain numeric values.</li>
+<li><code>normalize_text</code> — normalize whitespace in eligible text columns.</li>
+<li><code>drop_duplicates</code> — remove duplicate rows.</li>
+<li><code>fill_nulls</code> — fill remaining nulls using the selected strategy.</li>
+</ul>
+<p>Every step includes a risk level, confidence score, and reason. The plan is a review artifact, not permission to delete or mutate production data.</p>
 <h2 id="validation-scope">Validation scope<a class="headerlink" href="#validation-scope" title="Permanent link">&para;</a></h2>
-<p>With <code>validate=True</code>, generated code runs in an isolated namespace against the profile sample and compares the result with a Pandas reference for row and column shape parity. This is not a proof of value-level equivalence, full-file correctness, or business-rule correctness.</p>
-<p>Generated scripts do not import SchemaGuard at runtime, but they still require the selected engine (<code>pandas</code> or <code>polars</code>) and an appropriate reader/writer for the file format. Test generated scripts on a controlled copy and inspect destructive steps before production use.</p>
-<h2 id="choose-an-engine">Choose an engine<a class="headerlink" href="#choose-an-engine" title="Permanent link">&para;</a></h2>
+<p>With <code>validate=True</code>, SchemaGuard compiles the generated script and executes its transform in a short-lived child process with a timeout. The result is compared with a Pandas reference for row/column shape and cell-value parity, with backend dtype differences tolerated. This is process isolation, not an OS sandbox. Unsupported object-valued fill values and arbitrary Python objects in DataFrame object columns are rejected rather than interpolated or stringified. PII-flagged columns are excluded from inferred column-level cleaning operations where detection succeeds. Sample-level value parity is not proof of full-file or business-rule correctness. Test the generated script on a controlled copy before scheduling it.</p>
+<h2 id="engine-selection">Engine selection<a class="headerlink" href="#engine-selection" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
 <th>Engine</th>
 <th>Execution model</th>
-<th>Typical use</th>
+<th>Use when</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Pandas</td>
 <td>Eager DataFrame operations</td>
-<td>Small to medium datasets and broad ecosystem compatibility.</td>
+<td>Small to medium datasets and broad ecosystem support</td>
 </tr>
 <tr>
 <td>Polars</td>
-<td>Lazy transformations and streaming sink where supported</td>
-<td>Workloads that already use Polars or need its lazy execution model.</td>
+<td>Lazy scan and streaming sink where supported</td>
+<td>Larger file workloads and Polars-based pipelines</td>
 </tr>
 </tbody>
 </table>
-<p>Polars support is optional. Install the <code>fast</code> extra to add Polars, DuckDB, and PyArrow integrations:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"schemaguard-engine[fast]"</span>
-</code></pre></div>
-<h2 id="cli">CLI<a class="headerlink" href="#cli" title="Permanent link">&para;</a></h2>
-<p>The CLI supports <code>schemaguard-engine clean</code> and its shorter alias <code>sguard clean</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sguard<span class="w"> </span>clean<span class="w"> </span>transactions.csv<span class="w"> </span>--engine<span class="w"> </span>polars<span class="w"> </span>-o<span class="w"> </span>clean_transactions.py
-</code></pre></div>
-<p>Use <code>--no-validate</code> to skip sample-level parity validation. Run <code>sguard clean --help</code> for the current options.</p>
-
-
-  <nav class="md-tags" >
-    
-      
-      
-      
-      
-        <span class="md-tag">Cleaning</span>
-      
-    
-      
-      
-      
-      
-        <span class="md-tag">Code generation</span>
-      
-    
-      
-      
-      
-      
-        <span class="md-tag">GeneratedCode</span>
-      
-    
-      
-      
-      
-      
-        <span class="md-tag">Pandas</span>
-      
-    
-      
-      
-      
-      
-        <span class="md-tag">Polars</span>
-      
-    
-      
-      
-      
-      
-        <span class="md-tag">clean</span>
-      
-    
-  </nav>
 
 
 
@@ -1190,8 +953,6 @@
 
 
 
-  
-  
 
 
 
@@ -1203,8 +964,6 @@
             </div>
           
           
-  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
-
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -1291,7 +1050,7 @@
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.instant","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.expand","navigation.footer","navigation.top","toc.follow","content.action.view","content.action.edit","content.code.copy","content.tabs.link","search.suggest","search.highlight"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.view","navigation.instant","navigation.sections","navigation.footer","navigation.top","content.code.copy","content.action.edit","search.suggest","search.highlight"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
       <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>

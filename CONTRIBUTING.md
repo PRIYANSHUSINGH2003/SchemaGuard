@@ -5,7 +5,7 @@ Thank you for considering a contribution.
 ## Set up a development environment
 
 ```bash
-git clone https://github.com/PRIYANSHUSINGH2003/schemaguard.git
+git clone https://github.com/PRIYANSHUSINGH2003/SchemaGuard.git
 cd schemaguard
 python -m venv .venv
 # Activate the virtual environment, then:

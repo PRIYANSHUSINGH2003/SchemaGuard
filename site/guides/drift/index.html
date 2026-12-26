@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Compare reference and current datasets with SchemaGuard compare(), inspect added or removed columns, type changes, null-rate shifts, and Population Stability Index (PSI).">
+        <meta name="description" content="Profile tabular data, generate auditable cleaning plans, enforce JSON contracts, and detect population drift in Python pipelines.">
       
       
         <meta name="author" content="SchemaGuard contributors">
@@ -33,7 +33,7 @@
     
     
       
-        <title>Schema and population drift detection with PSI - SchemaGuard</title>
+        <title>Schema and population drift - SchemaGuard</title>
       
     
     
@@ -73,6 +73,9 @@
 
     
     
+  
+  <meta name="google-site-verification" content="CYmGvgKETd2pcq0COkf9kRjk8ZHEHX4Fr28DCnqmiNA" />
+
   </head>
   
   
@@ -83,7 +86,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="cyan">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -103,7 +106,7 @@
 
   
 
-<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+<header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="SchemaGuard" class="md-header__button md-logo" aria-label="SchemaGuard" data-md-component="logo">
       
@@ -125,7 +128,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Schema and population drift detection with PSI
+              Schema and population drift
             
           </span>
         </div>
@@ -138,20 +141,20 @@
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="cyan"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
     
       <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </label>
     
   
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="cyan"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
     
       <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
       </label>
     
   
@@ -185,123 +188,20 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
   </div>
   <div class="md-source__repository">
-    PRIYANSHUSINGH2003/SchemaGuard
+    PRIYANSHUSINGH2003/schemaguard
   </div>
 </a>
       
     </div>
   </nav>
   
-    
-      
-<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
-  <div class="md-grid">
-    <ul class="md-tabs__list">
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../.." class="md-tabs__link">
-        
-  
-  Home
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../../getting-started/" class="md-tabs__link">
-        
-  
-  Get started
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-    
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="../profiling/" class="md-tabs__link">
-          
-  
-  Guides
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../../api/" class="md-tabs__link">
-        
-  
-  API reference
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../limitations/" class="md-tabs__link">
-          
-  
-  Project
-
-        </a>
-      </li>
-    
-  
-
-      
-    </ul>
-  </div>
-</nav>
-    
-  
 </header>
     
     <div class="md-container" data-md-component="container">
       
       
+        
+          
         
       
       <main class="md-main" data-md-component="main">
@@ -315,10 +215,8 @@
                     
 
 
-  
 
-
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="SchemaGuard" class="md-nav__button md-logo" aria-label="SchemaGuard" data-md-component="logo">
       
@@ -335,7 +233,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
   </div>
   <div class="md-source__repository">
-    PRIYANSHUSINGH2003/SchemaGuard
+    PRIYANSHUSINGH2003/schemaguard
   </div>
 </a>
     </div>
@@ -356,7 +254,7 @@
   <span class="md-ellipsis">
     
   
-  Home
+  Overview
 
     
   </span>
@@ -408,9 +306,6 @@
     
       
         
-        
-      
-      
         
       
     
@@ -491,7 +386,7 @@
   <span class="md-ellipsis">
     
   
-  Cleaning plans
+  Cleaning plans and generated code
 
     
   </span>
@@ -554,7 +449,7 @@
   <span class="md-ellipsis">
     
   
-  Schema and drift
+  Schema and population drift
 
     
   </span>
@@ -571,7 +466,7 @@
   <span class="md-ellipsis">
     
   
-  Schema and drift
+  Schema and population drift
 
     
   </span>
@@ -597,17 +492,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#changes-reported" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Changes reported
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#psi-interpretation" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -619,21 +503,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#cli-comparison" class="md-nav__link">
+  <a href="#changes-detected" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        CLI comparison
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#choose-a-stable-reference" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Choose a stable reference
+        Changes detected
       </span>
     </span>
   </a>
@@ -689,59 +562,6 @@
   
   
   
-    
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
-        
-          
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Project
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_5">
-              <span class="md-nav__icon md-icon"></span>
-              
-  
-  Project
-
-            </label>
-            <ul class="md-nav__list" data-md-scrollfix>
-              
-                
-                  
-  
-  
-  
-  
     <li class="md-nav__item">
       <a href="../../limitations/" class="md-nav__link">
         
@@ -750,7 +570,7 @@
   <span class="md-ellipsis">
     
   
-  Limitations and safe use
+  Limitations
 
     
   </span>
@@ -761,10 +581,9 @@
     </li>
   
 
-                
-              
-                
-                  
+    
+      
+      
   
   
   
@@ -788,10 +607,9 @@
     </li>
   
 
-                
-              
-                
-                  
+    
+      
+      
   
   
   
@@ -801,21 +619,19 @@
     
     
       
-      
+        
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
             
   
   
@@ -833,8 +649,8 @@
           </label>
         
         
-          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_5_3">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -857,7 +673,7 @@
   <span class="md-ellipsis">
     
   
-  Release guide
+  Release and PyPI publishing
 
     
   </span>
@@ -904,12 +720,55 @@
     </li>
   
 
-                
-              
-            </ul>
-          </nav>
-        
+    
       
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/PRIYANSHUSINGH2003/SchemaGuard" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GitHub
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://pypi.org/project/schemaguard-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PyPI
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -955,17 +814,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#changes-reported" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Changes reported
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#psi-interpretation" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -977,21 +825,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#cli-comparison" class="md-nav__link">
+  <a href="#changes-detected" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        CLI comparison
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#choose-a-stable-reference" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Choose a stable reference
+        Changes detected
       </span>
     </span>
   </a>
@@ -1038,21 +875,13 @@
 
 
 <h1 id="schema-and-population-drift">Schema and population drift<a class="headerlink" href="#schema-and-population-drift" title="Permanent link">&para;</a></h1>
-<p><code>compare(reference, current)</code> returns a <code>DriftReport</code> containing schema changes, type changes, null-rate changes, and population stability summaries.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">schemaguard_engine</span><span class="w"> </span><span class="kn">import</span> <span class="n">compare</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">report</span> <span class="o">=</span> <span class="n">compare</span><span class="p">(</span><span class="s2">"baseline.csv"</span><span class="p">,</span> <span class="s2">"current.csv"</span><span class="p">)</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
-</code></pre></div>
-<h2 id="changes-reported">Changes reported<a class="headerlink" href="#changes-reported" title="Permanent link">&para;</a></h2>
-<ul>
-<li>Added columns and removed columns.</li>
-<li>Inferred type changes.</li>
-<li>Increases in null percentages.</li>
-<li>Numeric and categorical distribution changes where comparable values can be profiled.</li>
-</ul>
+<p><code>compare(reference, current)</code> returns a <code>DriftReport</code> with schema changes, type changes, null-rate changes, and PSI summaries.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">schemaguard_engine</span><span class="w"> </span><span class="kn">import</span> <span class="n">compare</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">report</span> <span class="o">=</span> <span class="n">compare</span><span class="p">(</span><span class="s2">"reference.csv"</span><span class="p">,</span> <span class="s2">"current.csv"</span><span class="p">)</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+</span></code></pre></div>
 <h2 id="psi-interpretation">PSI interpretation<a class="headerlink" href="#psi-interpretation" title="Permanent link">&para;</a></h2>
-<p>Population Stability Index (PSI) is a screening measure used to compare distributions.</p>
 <table>
 <thead>
 <tr>
@@ -1075,61 +904,15 @@
 </tr>
 </tbody>
 </table>
-<p>PSI depends on binning, population size, data distribution, and the compared time windows. These default bands are not universal alert thresholds. Calibrate them to column meaning, sample sizes, and expected seasonality.</p>
-<h2 id="cli-comparison">CLI comparison<a class="headerlink" href="#cli-comparison" title="Permanent link">&para;</a></h2>
-<p>Use the baseline first and the current dataset second:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sguard<span class="w"> </span>drift<span class="w"> </span>baseline.csv<span class="w"> </span>current.csv
-</code></pre></div>
-<p>The command reports added and removed columns and prints PSI values and status for comparable columns.</p>
-<h2 id="choose-a-stable-reference">Choose a stable reference<a class="headerlink" href="#choose-a-stable-reference" title="Permanent link">&para;</a></h2>
-<p>Run comparisons against a known and versioned baseline. Record the baseline date and data window. A baseline that changes continuously can hide slow-moving drift. Investigate meaningful signals with domain owners before treating them as incidents.</p>
-
-
-  <nav class="md-tags" >
-    
-      
-      
-      
-      
-        <span class="md-tag">Drift</span>
-      
-    
-      
-      
-      
-      
-        <span class="md-tag">DriftReport</span>
-      
-    
-      
-      
-      
-      
-        <span class="md-tag">PSI</span>
-      
-    
-      
-      
-      
-      
-        <span class="md-tag">Population stability</span>
-      
-    
-      
-      
-      
-      
-        <span class="md-tag">Schema changes</span>
-      
-    
-      
-      
-      
-      
-        <span class="md-tag">compare</span>
-      
-    
-  </nav>
+<p>PSI depends on binning, population size, and data distribution. It is a screening measure, not a universal alert threshold. Calibrate bins and alert levels to the column's business meaning and expected seasonality.</p>
+<h2 id="changes-detected">Changes detected<a class="headerlink" href="#changes-detected" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Added or removed columns</li>
+<li>Inferred type changes</li>
+<li>Increases in null percentages</li>
+<li>Numeric and categorical distribution changes where comparable values can be profiled</li>
+</ul>
+<p>Run drift comparisons on stable baselines and record the baseline date and data window. A changing reference population can hide slow-moving drift.</p>
 
 
 
@@ -1138,8 +921,6 @@
 
 
 
-  
-  
 
 
 
@@ -1151,8 +932,6 @@
             </div>
           
           
-  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
-
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -1239,7 +1018,7 @@
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.instant","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.expand","navigation.footer","navigation.top","toc.follow","content.action.view","content.action.edit","content.code.copy","content.tabs.link","search.suggest","search.highlight"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.action.view","navigation.instant","navigation.sections","navigation.footer","navigation.top","content.code.copy","content.action.edit","search.suggest","search.highlight"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
       <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
