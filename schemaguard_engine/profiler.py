@@ -7,7 +7,10 @@ import json
 import math
 import re
 from dataclasses import dataclass, field
+from datetime import date, datetime, time, timedelta
+from decimal import Decimal
 from typing import Any
+from uuid import UUID
 
 import numpy as np
 import pandas as pd
@@ -19,6 +22,80 @@ _PHONE_RE = re.compile(r"(?<!\w)(?:\+?\d[\d\s().-]{8,}\d)(?!\w)")
 _IP_RE = re.compile(r"(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?![\w.])")
 _IPV6_RE = re.compile(r"(?i)(?<![\w:])(?:[0-9a-f]{0,4}:){2,}[0-9a-f:]{0,4}(?![\w:])")
 _CURRENCY_RE = re.compile(r"[₹$€,%\s]")
+
+_SAFE_OBJECT_SCALAR_TYPES = {
+    str,
+    int,
+    float,
+    bool,
+    bytes,
+    date,
+    datetime,
+    time,
+    timedelta,
+    Decimal,
+    UUID,
+    pd.Timestamp,
+    pd.Timedelta,
+}
+_SAFE_NUMPY_SCALAR_TYPES = {
+    np.bool_,
+    np.byte,
+    np.ubyte,
+    np.short,
+    np.ushort,
+    np.intc,
+    np.uintc,
+    np.int_,
+    np.uint,
+    np.longlong,
+    np.ulonglong,
+    np.half,
+    np.single,
+    np.double,
+    np.longdouble,
+    np.str_,
+    np.bytes_,
+    np.datetime64,
+    np.timedelta64,
+}
+
+
+def _validate_profile_frame(frame: pd.DataFrame) -> None:
+    """Reject ambiguous schemas and arbitrary Python objects before profiling.
+
+    Profiling operations stringify and hash object-column values. Calling those
+    protocols on arbitrary instances can execute user-defined methods. Tabular
+    inputs therefore use unique string column names and inert scalar values.
+    """
+    if not frame.columns.is_unique:
+        raise ValueError("DataFrame column names must be unique")
+    invalid_names = [name for name in frame.columns if type(name) is not str]
+    if invalid_names:
+        raise TypeError("DataFrame column names must be strings")
+
+    for name in frame.columns:
+        series = frame[name]
+        if pd.api.types.is_complex_dtype(series.dtype):
+            raise TypeError(f"Complex-valued column {name!r} is not supported for profiling")
+        if pd.api.types.is_object_dtype(series.dtype):
+            values = series.array
+        elif isinstance(series.dtype, pd.CategoricalDtype):
+            # Categorical arrays can also carry arbitrary Python instances.
+            values = series.cat.categories
+        else:
+            continue
+        for position, value in enumerate(values):
+            if value is None or value is pd.NA or value is pd.NaT:
+                continue
+            value_type = type(value)
+            if value_type in _SAFE_OBJECT_SCALAR_TYPES or value_type in _SAFE_NUMPY_SCALAR_TYPES:
+                continue
+            raise TypeError(
+                f"Unsupported object value in column {name!r} at sampled position {position}: "
+                f"{value_type.__name__}. Convert object values to supported scalar types "
+                "before profiling."
+            )
 
 
 def _clean_numeric_text(values: pd.Series) -> pd.Series:
@@ -46,7 +123,7 @@ def _luhn_valid(value: str) -> bool:
 def _pii_kinds(series: pd.Series) -> list[str]:
     kinds: set[str] = set()
     non_null = series.dropna()
-    for raw in non_null.astype(str).head(10_000):
+    for raw in non_null.head(10_000).astype(str):
         value = raw.strip()
         if not value:
             continue
@@ -73,9 +150,7 @@ def _pii_kinds(series: pd.Series) -> list[str]:
 def _is_datetime_like(series: pd.Series) -> bool:
     if pd.api.types.is_datetime64_any_dtype(series.dtype):
         return True
-    if not (
-        pd.api.types.is_object_dtype(series.dtype) or pd.api.types.is_string_dtype(series.dtype)
-    ):
+    if not (pd.api.types.is_object_dtype(series.dtype) or pd.api.types.is_string_dtype(series.dtype)):
         return False
     values = series.dropna()
     if values.empty:
@@ -95,9 +170,7 @@ def _semantic_type(name: str, series: pd.Series) -> tuple[str, bool, pd.Series |
     name_normalized = re.sub(r"[^a-z0-9]+", "_", str(name).lower()).strip("_")
     uniqueness = cardinality / max(len(non_null), 1)
 
-    if name_normalized in {"id", "uuid", "guid", "key"} or name_normalized.endswith(
-        ("_id", "_uuid", "_key")
-    ):
+    if name_normalized in {"id", "uuid", "guid", "key"} or name_normalized.endswith(("_id", "_uuid", "_key")):
         return "id", False, None
     if pd.api.types.is_bool_dtype(series.dtype):
         return "boolean", False, None
@@ -116,16 +189,10 @@ def _semantic_type(name: str, series: pd.Series) -> tuple[str, bool, pd.Series |
         if parse_rate >= 0.95:
             numeric = _clean_numeric_text(series)
             finite = numeric.dropna()
-            semantic = (
-                "integer" if finite.empty or np.allclose(finite, np.round(finite)) else "float"
-            )
+            semantic = "integer" if finite.empty or np.allclose(finite, np.round(finite)) else "float"
             return semantic, True, numeric
 
-    if (
-        uniqueness >= 0.995
-        and len(non_null) >= 30
-        and ("id" in name_normalized or "uuid" in name_normalized)
-    ):
+    if uniqueness >= 0.995 and len(non_null) >= 30 and ("id" in name_normalized or "uuid" in name_normalized):
         return "id", False, None
 
     avg_length = float(non_null.astype(str).str.len().mean()) if not non_null.empty else 0.0
@@ -153,9 +220,7 @@ def _predictive_score(feature: pd.Series, target: pd.Series) -> float | None:
         x = aligned["feature"]
         if pd.api.types.is_numeric_dtype(x.dtype):
             x_num = pd.to_numeric(x, errors="coerce")
-            bins = pd.qcut(
-                x_num.rank(method="first"), q=min(10, x_num.nunique()), duplicates="drop"
-            )
+            bins = pd.qcut(x_num.rank(method="first"), q=min(10, x_num.nunique()), duplicates="drop")
             groups = pd.Series(y_numeric, index=aligned.index).groupby(bins, observed=False).mean()
             predictions = pd.Series(bins, index=aligned.index).map(groups).astype(float).to_numpy()
         else:
@@ -243,6 +308,7 @@ def analyze(
     from the deterministic sample returned by :func:`sample_source`.
     """
     sample, true_row_count = sample_source(source, n=n, random_state=random_state)
+    _validate_profile_frame(sample)
     if target is not None and target not in sample.columns:
         raise ValueError(f"target column {target!r} was not found in the sampled data")
 
@@ -268,14 +334,8 @@ def analyze(
         null_count = int(series.isna().sum())
         null_pct = float(series.isna().mean() * 100) if len(series) else 0.0
         distinct = int(series.nunique(dropna=True))
-        analysis_values = (
-            numeric_values
-            if numeric_values is not None
-            else (
-                pd.to_numeric(series, errors="coerce")
-                if pd.api.types.is_numeric_dtype(series.dtype)
-                else None
-            )
+        analysis_values = numeric_values if numeric_values is not None else (
+            pd.to_numeric(series, errors="coerce") if pd.api.types.is_numeric_dtype(series.dtype) else None
         )
         skewness: float | None = None
         outlier_pct: float | None = None

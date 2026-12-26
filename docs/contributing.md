@@ -5,7 +5,7 @@ Contributions are welcome. Please open an issue before a large behavior change s
 ## Development setup
 
 ```bash
-git clone https://github.com/PRIYANSHUSINGH2003/schemaguard.git
+git clone https://github.com/PRIYANSHUSINGH2003/SchemaGuard.git
 cd schemaguard
 python -m venv .venv
 # Activate the environment, then:

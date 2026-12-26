@@ -29,9 +29,7 @@ class DriftReport:
             self.added_columns
             or self.removed_columns
             or self.type_changes
-            or any(
-                item["delta_percentage_points"] >= 5.0 for item in self.null_rate_changes.values()
-            )
+            or any(item["delta_percentage_points"] >= 5.0 for item in self.null_rate_changes.values())
             or any(value >= 0.10 for value in self.psi.values())
         )
 
@@ -71,8 +69,14 @@ def _psi_numeric(reference: pd.Series, current: pd.Series) -> float:
 
 
 def _psi_categorical(reference: pd.Series, current: pd.Series) -> float:
-    ref = reference.astype("string").fillna("<SCHEMAGUARD_NULL>")
-    cur = current.astype("string").fillna("<SCHEMAGUARD_NULL>")
+    ref = reference.astype("string")
+    cur = current.astype("string")
+    observed = set(ref.dropna().unique()) | set(cur.dropna().unique())
+    null_token = "<SCHEMAGUARD_NULL>"
+    while null_token in observed:
+        null_token += "_"
+    ref = ref.fillna(null_token)
+    cur = cur.fillna(null_token)
     categories = sorted(set(ref.unique()) | set(cur.unique()))
     expected = ref.value_counts().reindex(categories, fill_value=0).to_numpy(dtype=float)
     actual = cur.value_counts().reindex(categories, fill_value=0).to_numpy(dtype=float)
@@ -154,9 +158,7 @@ def compare(reference: Any, current: Any) -> DriftReport:
         psi_values[name] = value
         psi_status[name] = status
         if status != "stable":
-            warnings.append(
-                f"{status.capitalize()} distribution drift in {name!r} (PSI={value:.3f})."
-            )
+            warnings.append(f"{status.capitalize()} distribution drift in {name!r} (PSI={value:.3f}).")
 
     return DriftReport(
         added_columns=added,

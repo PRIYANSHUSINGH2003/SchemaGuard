@@ -64,26 +64,18 @@ def analyze_command(
 @app.command("clean")
 def clean_command(
     source: Path = typer.Argument(..., help="CSV, Parquet, or JSON data file."),
-    engine: str = typer.Option(
-        "pandas", "--engine", case_sensitive=False, help="pandas or polars."
-    ),
-    output: Path = typer.Option(
-        Path("clean.py"), "-o", "--output", help="Where to write the generated Python script."
-    ),
-    target: str | None = typer.Option(
-        None, "--target", help="Target column to protect from cleaning."
-    ),
-    no_validate: bool = typer.Option(
-        False, "--no-validate", help="Skip generated-script parity validation."
-    ),
+    engine: str = typer.Option("pandas", "--engine", case_sensitive=False, help="pandas or polars."),
+    output: Path = typer.Option(Path("clean.py"), "-o", "--output", help="Where to write the generated Python script."),
+    target: str | None = typer.Option(None, "--target", help="Target column to protect from cleaning."),
+    no_validate: bool = typer.Option(False, "--no-validate", help="Skip generated-script parity validation."),
 ) -> None:
     """Generate a standalone cleaning script for pandas or Polars."""
-    generated = clean(_source_file(source), target=target, engine=engine, validate=not no_validate)
+    generated = clean(
+        _source_file(source), target=target, engine=engine, validate=not no_validate
+    )
     destination = generated.save(output)
     console.print(f"[green]Generated {generated.engine} script:[/green] {destination}")
-    console.print(
-        f"Plan steps: {len(generated.plan)} | Parity validation: {generated.validation.get('passed', 'skipped')}"
-    )
+    console.print(f"Plan steps: {len(generated.plan)} | Parity validation: {generated.validation.get('passed', 'skipped')}")
 
 
 @app.command("contract")
@@ -101,9 +93,7 @@ def contract_command(
 @app.command("check")
 def check_command(
     source: Path = typer.Argument(..., help="New CSV, Parquet, or JSON dataset."),
-    contract_path: Path = typer.Option(
-        ..., "--contract", help="Contract JSON created by SchemaGuard."
-    ),
+    contract_path: Path = typer.Option(..., "--contract", help="Contract JSON created by SchemaGuard."),
 ) -> None:
     """Check a dataset against a saved contract; exit 1 on violations."""
     _source_file(source)
@@ -127,9 +117,7 @@ def sample_command(
 ) -> None:
     """Print a deterministic sample and the exact source row count."""
     sample, total_rows = sample_source(_source_file(source), n=n, random_state=random_state)
-    console.print(
-        f"Source rows: [bold]{total_rows:,}[/bold] | Sampled: [bold]{len(sample):,}[/bold]"
-    )
+    console.print(f"Source rows: [bold]{total_rows:,}[/bold] | Sampled: [bold]{len(sample):,}[/bold]")
     table = Table(show_header=True, header_style="bold cyan")
     for column in sample.columns:
         table.add_column(str(column))

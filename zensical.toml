@@ -1,84 +1,46 @@
 [project]
 site_name = "SchemaGuard"
 site_url = "https://priyanshusingh2003.github.io/SchemaGuard/"
-site_description = "Make every data change visible. Profile tabular datasets, review cleaning plans, enforce JSON contracts in CI, and detect schema and population drift."
+site_description = "Profile tabular data, generate auditable cleaning plans, enforce JSON contracts, and detect population drift in Python pipelines."
 site_author = "SchemaGuard contributors"
 copyright = "Copyright © 2026 SchemaGuard contributors. Released under the MIT License."
 docs_dir = "docs"
 repo_url = "https://github.com/PRIYANSHUSINGH2003/SchemaGuard"
-repo_name = "PRIYANSHUSINGH2003/SchemaGuard"
+repo_name = "PRIYANSHUSINGH2003/schemaguard"
 edit_uri = "edit/main/docs/"
-extra_css = ["assets/stylesheets/extra.css"]
-
 nav = [
-  { "Home" = "index.md" },
+  { "Overview" = "index.md" },
   { "Get started" = "getting-started.md" },
   { "Guides" = [
-      { "Profiling data" = "guides/profiling.md" },
-      { "Cleaning plans" = "guides/cleaning.md" },
-      { "Data contracts" = "guides/contracts.md" },
-      { "Schema and drift" = "guides/drift.md" },
+    "guides/profiling.md",
+    "guides/cleaning.md",
+    "guides/contracts.md",
+    "guides/drift.md",
   ] },
   { "API reference" = "api.md" },
-  { "Project" = [
-      { "Limitations and safe use" = "limitations.md" },
-      { "Contributing" = "contributing.md" },
-      { "Maintainers" = [
-          { "Release guide" = "maintainers/releasing.md" },
-          { "Repository operations" = "maintainers/operations.md" },
-      ] },
+  { "Limitations" = "limitations.md" },
+  { "Contributing" = "contributing.md" },
+  { "Maintainers" = [
+    "maintainers/releasing.md",
+    "maintainers/operations.md",
   ] },
+  { "GitHub" = "https://github.com/PRIYANSHUSINGH2003/SchemaGuard" },
+  { "PyPI" = "https://pypi.org/project/schemaguard-engine/" },
 ]
-
-[project.plugins.tags]
-
-[project.markdown_extensions]
-abbr = {}
-admonition = {}
-attr_list = {}
-def_list = {}
-footnotes = {}
-md_in_html = {}
-tables = {}
-toc.permalink = true
-pymdownx.arithmatex.generic = true
-pymdownx.blocks.caption = {}
-pymdownx.betterem = {}
-pymdownx.caret = {}
-pymdownx.details = {}
-pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
-pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
-pymdownx.highlight.anchor_linenums = true
-pymdownx.inlinehilite = {}
-pymdownx.keys = {}
-pymdownx.magiclink = {}
-pymdownx.mark = {}
-pymdownx.smartsymbols = {}
-pymdownx.snippets = {}
-pymdownx.superfences = {}
-pymdownx.tabbed.alternate_style = true
-pymdownx.tabbed.combine_header_slug = true
-pymdownx.tasklist = {}
-pymdownx.tilde = {}
+extra_css = ["assets/stylesheets/extra.css"]
 
 [project.theme]
 custom_dir = "overrides"
-language = "en"
 logo = "assets/images/schemaguard-mark.svg"
 favicon = "assets/images/schemaguard-mark.svg"
 features = [
+  "content.action.view",
   "navigation.instant",
-  "navigation.tabs",
-  "navigation.tabs.sticky",
   "navigation.sections",
-  "navigation.expand",
   "navigation.footer",
   "navigation.top",
-  "toc.follow",
-  "content.action.view",
-  "content.action.edit",
   "content.code.copy",
-  "content.tabs.link",
+  "content.action.edit",
   "search.suggest",
   "search.highlight",
 ]
@@ -86,17 +48,17 @@ features = [
 [[project.theme.palette]]
 media = "(prefers-color-scheme: light)"
 scheme = "default"
-primary = "custom"
-accent = "custom"
-toggle.icon = "lucide/moon"
+primary = "blue"
+accent = "cyan"
+toggle.icon = "lucide/sun"
 toggle.name = "Switch to dark mode"
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme: dark)"
 scheme = "slate"
-primary = "custom"
-accent = "custom"
-toggle.icon = "lucide/sun"
+primary = "blue"
+accent = "cyan"
+toggle.icon = "lucide/moon"
 toggle.name = "Switch to light mode"
 
 [project.theme.icon]

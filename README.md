@@ -2,15 +2,15 @@
 
 [![PyPI](https://img.shields.io/pypi/v/schemaguard-engine)](https://pypi.org/project/schemaguard-engine/)
 [![Python](https://img.shields.io/pypi/pyversions/schemaguard-engine)](https://pypi.org/project/schemaguard-engine/)
-[![Tests](https://github.com/PRIYANSHUSINGH2003/schemaguard/actions/workflows/tests.yml/badge.svg)](https://github.com/PRIYANSHUSINGH2003/schemaguard/actions/workflows/tests.yml)
-[![Docs](https://github.com/PRIYANSHUSINGH2003/schemaguard/actions/workflows/docs.yml/badge.svg)](https://github.com/PRIYANSHUSINGH2003/schemaguard/actions/workflows/docs.yml)
+[![Tests](https://github.com/PRIYANSHUSINGH2003/SchemaGuard/actions/workflows/tests.yml/badge.svg)](https://github.com/PRIYANSHUSINGH2003/SchemaGuard/actions/workflows/tests.yml)
+[![Docs](https://github.com/PRIYANSHUSINGH2003/SchemaGuard/actions/workflows/docs.yml/badge.svg)](https://github.com/PRIYANSHUSINGH2003/SchemaGuard/actions/workflows/docs.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **Data reliability and CI contract engine for Python pipelines.** SchemaGuard profiles tabular datasets, surfaces data-quality and privacy signals, generates reviewable cleaning scripts, creates JSON data contracts, and detects schema and population drift.
 
 > **Project status:** early alpha (`0.1.0`). PII and leakage detection are heuristic signals. Inferred contracts and generated cleaning operations require human review before production use.
 
-**[Documentation website](https://priyanshusingh2003.github.io/SchemaGuard/) · [Source code](https://github.com/PRIYANSHUSINGH2003/schemaguard) · [Issues](https://github.com/PRIYANSHUSINGH2003/SchemaGuard/issues) · [PyPI](https://pypi.org/project/schemaguard-engine/)**
+**[Documentation website](https://priyanshusingh2003.github.io/SchemaGuard/) · [Source code](https://github.com/PRIYANSHUSINGH2003/SchemaGuard) · [Issues](https://github.com/PRIYANSHUSINGH2003/SchemaGuard/issues) · [PyPI](https://pypi.org/project/schemaguard-engine/)**
 
 ## Why this package name?
 
@@ -129,7 +129,7 @@ from schemaguard_engine import clean
 artifact = clean(
     "transactions.csv",
     target="fraud",
-    engine="polars",  # or "pandas"
+    engine="polars",       # or "pandas"
     output="cleaned.parquet",
     validate=True,
 )
@@ -137,7 +137,7 @@ artifact.save("clean_transactions.py")
 print(artifact.validation)
 ```
 
-The generated script does not import SchemaGuard, but it does require its selected dataframe engine. Parity validation checks sample-level row and column shape against a Pandas reference; it is not a proof of full-file or business-rule correctness.
+The generated script does not import SchemaGuard, but it does require its selected dataframe engine. Parity validation compiles the script and executes its transform in a short-lived child process with a timeout, then checks sample-level row/column shape and cell values against a Pandas reference while allowing backend dtype differences. This process boundary is not an OS sandbox and does not prove full-file or business-rule correctness. DataFrame inputs must use unique string column names and supported scalar object values; arbitrary Python objects are rejected before profiling.
 
 ### Create and check a data contract
 
@@ -194,12 +194,12 @@ No benchmark numbers are published yet. We prefer reproducible measurements with
 
 ## Documentation
 
-The full documentation site includes [getting started](https://priyanshusingh2003.github.io/schemaguard/getting-started/), [profiling](https://priyanshusingh2003.github.io/schemaguard/guides/profiling/), [cleaning](https://priyanshusingh2003.github.io/schemaguard/guides/cleaning/), [contracts](https://priyanshusingh2003.github.io/schemaguard/guides/contracts/), [drift](https://priyanshusingh2003.github.io/schemaguard/guides/drift/), and [release instructions](https://priyanshusingh2003.github.io/schemaguard/maintainers/releasing/).
+The full documentation site includes [getting started](https://priyanshusingh2003.github.io/SchemaGuard/getting-started/), [profiling](https://priyanshusingh2003.github.io/SchemaGuard/guides/profiling/), [cleaning](https://priyanshusingh2003.github.io/SchemaGuard/guides/cleaning/), [contracts](https://priyanshusingh2003.github.io/SchemaGuard/guides/contracts/), [drift](https://priyanshusingh2003.github.io/SchemaGuard/guides/drift/), and [release instructions](https://priyanshusingh2003.github.io/SchemaGuard/maintainers/releasing/).
 
 ## Development
 
 ```bash
-git clone https://github.com/PRIYANSHUSINGH2003/schemaguard.git
+git clone https://github.com/PRIYANSHUSINGH2003/SchemaGuard.git
 cd schemaguard
 python -m venv .venv
 # Activate your virtual environment, then:
@@ -215,13 +215,13 @@ GitHub Actions runs the Python test matrix, linting, package build checks, and d
 
 ## Important limitations
 
-- PII detection is heuristic and sample-based; it is not a DLP or compliance control.
+- PII detection is heuristic and sample-based; it is not a DLP or compliance control. Columns flagged as potentially sensitive are excluded from inferred column-level cleaning operations and sample-derived contract bounds/allow-lists, where detection succeeds.
 - Leakage scoring is a single-feature screen, not causal analysis or cross-validated model evaluation.
 - Inferred contracts are starting points, not automatically approved business policy.
 - Generated cleaning operations may drop data or change types; inspect and test them before production use.
 - Without DuckDB, Parquet and regular JSON fallback paths may materialize data in memory. CSV and JSON Lines support chunked fallback sampling.
 
-See the [documentation website](https://priyanshusingh2003.github.io/schemaguard/) for detailed limitations and examples.
+See the [documentation website](https://priyanshusingh2003.github.io/SchemaGuard/) for detailed limitations and examples.
 
 ## Contributing
 
