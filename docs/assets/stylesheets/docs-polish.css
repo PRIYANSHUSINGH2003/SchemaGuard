@@ -1,0 +1,281 @@
+/* SchemaGuard documentation reading system v2.0 */
+
+/* ========================================================================
+   SchemaGuard docs v2.0 — inner-page reading system
+   ======================================================================== */
+
+:root {
+  --sg-reading-measure: 76ch;
+  --sg-code-rim: rgba(56, 189, 248, .22);
+  --sg-code-glass: rgba(255, 255, 255, .025);
+  --sg-row-hover: rgba(14, 165, 233, .075);
+  --sg-nav-active-bg: rgba(56, 189, 248, .10);
+}
+
+[data-md-color-scheme="slate"] {
+  --sg-code-rim: rgba(56, 189, 248, .24);
+  --sg-code-glass: rgba(255, 255, 255, .025);
+  --sg-row-hover: rgba(56, 189, 248, .09);
+  --sg-nav-active-bg: rgba(56, 189, 248, .11);
+}
+
+[data-md-color-scheme="default"] {
+  --sg-code-rim: rgba(3, 105, 161, .20);
+  --sg-code-glass: rgba(255, 255, 255, .72);
+  --sg-row-hover: rgba(14, 165, 233, .07);
+  --sg-nav-active-bg: rgba(14, 165, 233, .09);
+}
+
+/* Reading measure and hierarchy: leave the custom homepage composition alone. */
+body:not(:has(.sg-hero)) .md-content__inner,
+body:not(:has(.sg-hero)) article.md-content__inner {
+  min-width: 0;
+}
+
+body:not(:has(.sg-hero)) .md-typeset {
+  font-size: .91rem;
+  line-height: 1.78;
+  letter-spacing: -.006em;
+}
+
+body:not(:has(.sg-hero)) .md-typeset > :where(p, ul, ol, blockquote, table, .admonition, .tabbed-set) {
+  max-width: var(--sg-reading-measure);
+}
+
+body:not(:has(.sg-hero)) .md-typeset h1 {
+  margin: .35rem 0 1.15rem;
+  font-size: clamp(2.15rem, 4.2vw, 3.15rem);
+  font-weight: 780;
+  letter-spacing: -.052em;
+  line-height: 1.08;
+}
+
+body:not(:has(.sg-hero)) .md-typeset h2 {
+  margin: 2.8rem 0 .95rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--sg-border);
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  font-weight: 740;
+  letter-spacing: -.035em;
+  line-height: 1.25;
+}
+
+body:not(:has(.sg-hero)) .md-typeset h3 {
+  margin-top: 1.9rem;
+  font-size: 1.08rem;
+  font-weight: 720;
+  letter-spacing: -.02em;
+}
+
+body:not(:has(.sg-hero)) .md-typeset p,
+body:not(:has(.sg-hero)) .md-typeset li {
+  color: var(--sg-ink);
+}
+
+body:not(:has(.sg-hero)) .md-typeset .sg-eyebrow {
+  margin: .2rem 0 .7rem;
+  color: var(--sg-link);
+}
+
+body:not(:has(.sg-hero)) .md-typeset .sg-page-lede {
+  max-width: 68ch;
+  margin: 0 0 1.15rem;
+  color: var(--sg-muted);
+  font-size: 1.04rem;
+  line-height: 1.75;
+}
+
+body:not(:has(.sg-hero)) .md-typeset .sg-inline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 1rem 0 2rem;
+}
+
+body:not(:has(.sg-hero)) .md-typeset .sg-pill {
+  border-color: var(--sg-border-strong);
+  background: var(--sg-panel-high);
+  color: var(--sg-muted);
+}
+
+/* Blockquotes and admonitions read as deliberate documentation callouts. */
+body:not(:has(.sg-hero)) .md-typeset blockquote {
+  margin: 1.4rem 0;
+  padding: .9rem 1.1rem;
+  border: 1px solid var(--sg-border);
+  border-left: 3px solid var(--sg-cyan);
+  border-radius: 0 .85rem .85rem 0;
+  background: var(--sg-panel);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
+}
+
+body:not(:has(.sg-hero)) .md-typeset blockquote > :last-child { margin-bottom: 0; }
+
+body:not(:has(.sg-hero)) .md-typeset .admonition,
+body:not(:has(.sg-hero)) .md-typeset details.admonition {
+  overflow: hidden;
+  margin: 1.5rem 0;
+  border: 1px solid var(--sg-border-strong);
+  border-radius: .9rem;
+  background: var(--sg-panel);
+  box-shadow: 0 10px 28px rgba(2, 8, 23, .045), inset 0 1px 0 rgba(255,255,255,.035);
+}
+
+body:not(:has(.sg-hero)) .md-typeset .admonition-title {
+  padding: .72rem 1rem;
+  border-bottom: 1px solid var(--sg-border);
+  background: var(--sg-panel-high);
+  font-size: .78rem;
+  font-weight: 740;
+}
+
+body:not(:has(.sg-hero)) .md-typeset .admonition > :not(.admonition-title),
+body:not(:has(.sg-hero)) .md-typeset details.admonition > :not(summary) {
+  margin-right: 1rem;
+  margin-left: 1rem;
+}
+
+/* Data tables: quiet header, legible density, no theme-specific hard-coded ink. */
+.md-typeset table:not([class]) {
+  display: table;
+  width: 100%;
+  max-width: 100%;
+  margin: 1.35rem 0 1.8rem;
+  overflow: hidden;
+  border: 1px solid var(--sg-border-strong);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: .85rem;
+  background: var(--sg-panel);
+  box-shadow: 0 8px 24px rgba(2, 8, 23, .035);
+  font-size: .82rem;
+}
+
+.md-typeset table:not([class]) thead { background: var(--sg-panel-high); }
+.md-typeset table:not([class]) th {
+  padding: .78rem .9rem;
+  border-bottom: 1px solid var(--sg-border-strong);
+  color: var(--sg-ink);
+  font-size: .72rem;
+  font-weight: 760;
+  letter-spacing: .025em;
+  text-align: left;
+  white-space: nowrap;
+}
+.md-typeset table:not([class]) td {
+  padding: .72rem .9rem;
+  border-top: 1px solid var(--sg-border);
+  color: var(--sg-ink);
+  vertical-align: top;
+}
+.md-typeset table:not([class]) tbody tr { transition: background-color 150ms ease; }
+.md-typeset table:not([class]) tbody tr:hover { background: var(--sg-row-hover); }
+.md-typeset table:not([class]) td code,
+.md-typeset table:not([class]) th code {
+  display: inline-block;
+  padding: .13rem .36rem;
+  border: 1px solid var(--sg-border);
+  border-radius: .35rem;
+  background: var(--sg-panel-high);
+  color: var(--sg-link);
+  font-size: .88em;
+  white-space: nowrap;
+}
+.md-typeset__scrollwrap { overflow-x: auto; border-radius: .85rem; }
+
+/* Fenced code and tabbed installers share one restrained glass surface. */
+.md-typeset .highlight,
+.md-typeset pre:not(.sg-terminal pre):not(.highlight pre),
+.md-typeset .tabbed-set {
+  border: 1px solid var(--sg-border-strong);
+  border-radius: .9rem;
+  background: var(--sg-panel);
+  box-shadow: inset 0 1px 0 var(--sg-code-glass), 0 10px 26px rgba(2, 8, 23, .045);
+}
+.md-typeset .highlight,
+.md-typeset pre:not(.sg-terminal pre):not(.highlight pre),
+.md-typeset .tabbed-set { position: relative; }
+.md-typeset .highlight::before,
+.md-typeset pre:not(.sg-terminal pre):not(.highlight pre)::before,
+.md-typeset .tabbed-set::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent, var(--sg-code-rim), transparent);
+  content: "";
+  pointer-events: none;
+}
+.md-typeset .highlight pre,
+.md-typeset pre:not(.sg-terminal pre):not(.highlight pre) {
+  margin: 0;
+  border: 0;
+  border-radius: inherit;
+  box-shadow: none;
+}
+.md-typeset .tabbed-set { overflow: hidden; margin: 1.4rem 0 1.8rem; }
+.md-typeset .tabbed-set > .tabbed-content { padding: .2rem .9rem .85rem; }
+.md-typeset .tabbed-labels { border-bottom: 1px solid var(--sg-border); }
+.md-typeset .tabbed-labels > label {
+  color: var(--sg-muted);
+  font-size: .75rem;
+  font-weight: 680;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+.md-typeset .tabbed-labels > label:hover { color: var(--sg-link); }
+.md-typeset .tabbed-set input:checked + label { color: var(--sg-link); }
+.md-typeset .md-clipboard,
+.md-typeset .md-code__copy,
+.md-typeset [data-md-component="code-copy"] {
+  border: 1px solid transparent;
+  border-radius: .45rem;
+  color: var(--sg-muted);
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+.md-typeset .md-clipboard:hover,
+.md-typeset .md-code__copy:hover,
+.md-typeset [data-md-component="code-copy"]:hover {
+  border-color: rgba(34, 211, 238, .32);
+  background: rgba(34, 211, 238, .11);
+  color: #22d3ee;
+  box-shadow: 0 0 18px rgba(34, 211, 238, .14);
+}
+
+/* Navigation focus: clear active state without changing Zensical's layout. */
+.md-nav__link { border-radius: .5rem; transition: color 140ms ease, background-color 140ms ease; }
+.md-nav__link:hover { color: var(--sg-link); }
+.md-nav__link--active {
+  border-left: 2px solid #38bdf8;
+  border-radius: 0 .5rem .5rem 0;
+  background: var(--sg-nav-active-bg);
+  color: var(--sg-link) !important;
+  font-weight: 720;
+}
+.md-nav--secondary .md-nav__link--active {
+  border-left-width: 2px;
+  background: var(--sg-nav-active-bg);
+  color: var(--sg-link) !important;
+}
+
+.md-nav--secondary .md-nav__link { padding-top: .28rem; padding-bottom: .28rem; }
+.md-nav__link:focus-visible,
+.md-typeset a:focus-visible,
+.md-typeset button:focus-visible {
+  outline: 2px solid var(--sg-cyan-bright);
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  body:not(:has(.sg-hero)) .md-typeset { font-size: .88rem; }
+  body:not(:has(.sg-hero)) .md-typeset h2 { margin-top: 2.2rem; }
+  .md-typeset table:not([class]) { font-size: .76rem; }
+  .md-typeset table:not([class]) th,
+  .md-typeset table:not([class]) td { padding: .62rem .7rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset tbody tr,
+  .md-typeset .tabbed-labels > label,
+  .md-typeset .md-clipboard,
+  .md-nav__link { transition: none !important; }
+}
