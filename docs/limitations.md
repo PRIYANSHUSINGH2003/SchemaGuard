@@ -16,7 +16,7 @@ Column statistics, PII observations, categorical values, quantiles, and leakage 
 
 ## Generated transformations
 
-Generated cleaning code can drop columns or rows and can change data types. Review each operation, test on a copy, and compare output values with business rules before production use. Sample-level value parity is not proof of full-data or semantic correctness.
+Generated cleaning code can drop columns or rows and can change data types. Review each operation, test on a copy, and compare output values with business rules before production use. Sample parity is not proof of full-data or semantic correctness.
 
 ## Contract inference
 
@@ -25,15 +25,3 @@ A contract derived from a sample encodes observed behavior, not necessarily inte
 ## File and engine behavior
 
 Performance and memory behavior depend on input format and optional engines. The pandas fallback may materialize Parquet and standard JSON documents. Install DuckDB for supported file scans and install the corresponding Parquet engine when needed.
-
-
-## Sensitive values in generated artifacts
-
-Columns that SchemaGuard flags as potentially containing PII are excluded from sample-derived null imputation and categorical contract allow-lists. This reduces accidental copying of detected sensitive values into generated scripts or JSON contracts, but detection is heuristic and can miss sensitive data. Review generated artifacts before committing or sharing them.
-
-
-## DataFrame input types and generated validation
-
-DataFrame column names must be unique strings. Arbitrary Python objects in object-dtype columns are rejected before profiling because stringification, hashing, and representation methods can execute user-defined code. Convert those values to supported scalar values before profiling. Generated-script validation runs the generated transform in a short-lived child process with a timeout. This reduces effects on the caller's Python interpreter, but it is not an operating-system sandbox; inspect generated scripts before running them on real data.
-
-Columns flagged as potentially containing PII are excluded from inferred column-level transformations and sample-derived numeric bounds or category allow-lists where detection succeeds. False negatives remain possible.

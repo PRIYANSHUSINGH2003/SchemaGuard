@@ -1,6 +1,12 @@
 # Cleaning plans and generated code
 
+<p class="sg-eyebrow">02 / REMEDIATE · GENERATE</p>
+
+<div class="sg-pill"><span class="sg-pill__dot"></span> Reviewable plans · Pandas / Polars · Sample validation</div>
+
 `clean()` creates a plan from the profile and generates a standalone script for Pandas or Polars.
+
+<h2 class="sg-step-heading"><span class="sg-step-badge">01</span> Generate a cleaning script</h2>
 
 ```python
 from schemaguard_engine import clean
@@ -15,7 +21,7 @@ script = clean(
 script.save("clean_transactions.py")
 ```
 
-## Plan steps
+<h2 class="sg-step-heading"><span class="sg-step-badge">02</span> Review the proposed plan</h2>
 
 The engine can propose the following ordered operations:
 
@@ -29,13 +35,24 @@ The engine can propose the following ordered operations:
 
 Every step includes a risk level, confidence score, and reason. The plan is a review artifact, not permission to delete or mutate production data.
 
-## Validation scope
+<div class="sg-guide-callout sg-guide-callout--caution">
+  <p class="sg-guide-callout__label">Human review required</p>
+  <p>Inspect the ordered operations, risk, confidence, and rationale before running a generated script against business data. Keep the original source immutable and test against a controlled copy first.</p>
+</div>
 
-With `validate=True`, SchemaGuard compiles the generated script and executes its transform in a short-lived child process with a timeout. The result is compared with a Pandas reference for row/column shape and cell-value parity, with backend dtype differences tolerated. This is process isolation, not an OS sandbox. Unsupported object-valued fill values and arbitrary Python objects in DataFrame object columns are rejected rather than interpolated or stringified. PII-flagged columns are excluded from inferred column-level cleaning operations where detection succeeds. Sample-level value parity is not proof of full-file or business-rule correctness. Test the generated script on a controlled copy before scheduling it.
+<h2 class="sg-step-heading"><span class="sg-step-badge">03</span> Understand validation scope</h2>
 
-## Engine selection
+With `validate=True`, generated code is executed in an isolated namespace against the sample and compared with a Pandas reference result for row/column shape parity. This does not prove value-level equivalence for every possible dataset, full-file correctness, or semantic correctness. Test the generated script on a controlled copy before scheduling it.
+
+<h2 class="sg-step-heading"><span class="sg-step-badge">04</span> Choose an execution engine</h2>
 
 | Engine | Execution model | Use when |
 |---|---|---|
 | Pandas | Eager DataFrame operations | Small to medium datasets and broad ecosystem support |
 | Polars | Lazy scan and streaming sink where supported | Larger file workloads and Polars-based pipelines |
+
+## Related guides
+
+- [Profile a dataset](profiling.md) to inspect signals before proposing changes.
+- [Create a JSON contract](contracts.md) to enforce reviewed expectations.
+- [Detect schema and population drift](drift.md) to compare incoming batches.
