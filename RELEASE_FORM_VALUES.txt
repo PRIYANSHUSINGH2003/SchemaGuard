@@ -1,0 +1,13 @@
+GitHub New Release — recommended first PyPI alpha
+
+Tag: v0.1.0a1 (create new tag on publish)
+Target: main
+Release title: SchemaGuard Engine v0.1.0a1 — Initial Alpha Release
+Pre-release: CHECKED
+Release label: None
+Set as latest release: leave GitHub default; do not force alpha to be stable latest
+Release description: paste GITHUB_RELEASE_v0.1.0a1.md
+Attachments: none required by the current publish workflow
+
+IMPORTANT:
+Before creating this release, update BOTH pyproject.toml [project].version and schemaguard_engine/__init__.py __version__ to 0.1.0a1, update README version text and move CHANGELOG.md Unreleased notes into the 0.1.0a1 entry, then commit and push to main.
