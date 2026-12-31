@@ -258,6 +258,17 @@ def test_header_uses_theme_scoped_chrome_tokens() -> None:
     assert "--sg-chrome-bg:" in css and "--sg-chrome-fg:" in css
     assert "background: var(--sg-chrome-bg)" in css
     assert "color: var(--sg-chrome-fg)" in css
+    assert ".md-header .md-search__button" in css
+    assert ".md-header .md-search__button::after" in css
+    assert "background: rgba(243, 247, 251, 0.12)" in css
+    assert ".md-header .md-search__button:focus-visible" in css
+
+
+def test_pypi_readme_shows_project_logo_and_test_status() -> None:
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert 'alt="SchemaGuard logo"' in readme
+    assert "assets/images/schemaguard-mark.svg" in readme
+    assert "actions/workflows/tests.yml/badge.svg" in readme
 
 
 def test_design_tokens_cover_both_theme_schemes() -> None:
