@@ -8,7 +8,7 @@
 
 **Data reliability and CI contract engine for Python pipelines.** SchemaGuard profiles tabular datasets, surfaces data-quality and privacy signals, generates reviewable cleaning scripts, creates JSON data contracts, and detects schema and population drift.
 
-> **Project status:** early alpha (`0.1.0`). PII and leakage detection are heuristic signals. Inferred contracts and generated cleaning operations require human review before production use.
+> **Project status:** early alpha (`0.1.0a1`). PII and leakage detection are heuristic signals. Inferred contracts and generated cleaning operations require human review before production use.
 
 **[Documentation website](https://priyanshusingh2003.github.io/SchemaGuard/) · [Source code](https://github.com/PRIYANSHUSINGH2003/SchemaGuard) · [Issues](https://github.com/PRIYANSHUSINGH2003/SchemaGuard/issues) · [PyPI](https://pypi.org/project/schemaguard-engine/)**
 
