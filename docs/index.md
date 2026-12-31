@@ -1,195 +1,87 @@
 ---
 hide:
   - toc
-  - footer
 ---
 
 <div class="sg-hero" role="region" aria-labelledby="sg-home-title">
   <div class="sg-hero__copy">
-    <span class="sg-pill"><span class="sg-pill__dot"></span> v0.1.0 Alpha <span aria-hidden="true">·</span> Python 3.10+ <span aria-hidden="true">·</span> MIT License</span>
-    <p class="sg-eyebrow">Data contracts · Pipeline reliability · Python</p>
-    <h1 id="sg-home-title">Trust the data contract.<br><span class="sg-gradient-text">Catch drift before production.</span></h1>
-    <p class="sg-hero__lede">Profile tabular data with deterministic sampling and optional DuckDB acceleration. Generate reviewable Pandas or Polars cleaning code, turn observed schemas into portable JSON contracts, and make data checks part of CI.</p>
-    <div class="sg-button-row">
+    <span class="sg-pill"><span class="sg-pill__dot" aria-hidden="true"></span> v0.1.0 Alpha <span aria-hidden="true">·</span> Python 3.10+ <span aria-hidden="true">·</span> MIT</span>
+    <p class="sg-eyebrow">Data reliability engine for Python</p>
+    <h1 id="sg-home-title">Make Data Quality <span class="sg-gradient-text">Observable, Testable, and Reliable.</span></h1>
+    <p class="sg-hero__lede">Profile tabular datasets, generate reviewable cleaning code, validate portable JSON data contracts, and detect schema and population drift — from a Python-first workflow that fits the tools you already use.</p>
+    <div class="sg-button-row" aria-label="Primary actions">
       <a class="sg-button sg-button--primary" href="getting-started/">Get Started <span aria-hidden="true">→</span></a>
-      <a class="sg-button sg-button--glass" href="#quickstart">30-Second Quickstart</a>
-      <a class="sg-button sg-button--glass" href="https://github.com/PRIYANSHUSINGH2003/SchemaGuard" target="_blank" rel="noopener">GitHub Source <span aria-hidden="true">↗</span></a>
+      <a class="sg-button sg-button--secondary" href="getting-started/">Documentation</a>
+      <a class="sg-button sg-button--text" href="https://github.com/PRIYANSHUSINGH2003/SchemaGuard" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
     </div>
-    <div class="sg-hero__meta">
-      <span>Local-first workflow</span>
-      <span>Portable JSON contracts</span>
-      <span>No hosted service required</span>
+    <div class="sg-hero__meta" aria-label="Project characteristics">
+      <span>Local-first execution</span>
+      <span>Reviewable artifacts</span>
+      <span>Python 3.10+</span>
     </div>
   </div>
 
-  <div class="sg-hero__showcase" aria-label="SchemaGuard contract check example">
-    <div class="sg-terminal">
-      <div class="sg-terminal__topbar">
-        <span class="sg-terminal__chrome" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="sg-terminal__title">pipeline / illustrative CLI session</span>
-        <span class="sg-terminal__title">zsh</span>
+  <div class="sg-hero__showcase" aria-label="Illustrative SchemaGuard profiling interface">
+    <section class="sg-product-panel" aria-label="Illustrative data profile">
+      <header class="sg-product-panel__header">
+        <div>
+          <span class="sg-product-panel__kicker">PROFILE REPORT</span>
+          <strong>orders.csv</strong>
+        </div>
+        <span class="sg-product-panel__status"><i aria-hidden="true"></i> Example</span>
+      </header>
+      <div class="sg-product-panel__metrics" aria-label="Illustrative profile metadata">
+        <div><span>ROWS</span><strong>125,000</strong></div>
+        <div><span>COLUMNS</span><strong>18</strong></div>
+        <div><span>NULLS</span><strong>2.4%</strong></div>
       </div>
-      <div class="sg-terminal__body">
-        <div class="sg-terminal__status"><span class="sg-status-dot"></span> CI GATE ACTIVE</div>
-        <div class="sg-terminal__line"><span class="sg-terminal__prompt">$</span><span class="sg-terminal__command">sguard check reference.csv --contract schema.json</span></div>
-        <div class="sg-terminal__line sg-terminal__line--meta"><span class="sg-terminal__muted">Rows checked: 12,480</span></div>
-        <div class="sg-terminal__line"><span class="sg-terminal__chip sg-terminal__chip--pass">PASS</span><span>Data contract satisfied</span></div>
-        <div class="sg-terminal__line"><span class="sg-terminal__prompt">$</span><span class="sg-terminal__command">sguard analyze incoming.csv</span></div>
-        <div class="sg-terminal__line"><span class="sg-terminal__chip sg-terminal__chip--warn">WARN</span><span>Potential PII signal · review column</span></div>
-        <div class="sg-terminal__line"><span class="sg-terminal__prompt">$</span><span class="sg-terminal__command">sguard drift baseline.csv incoming.csv</span></div>
-        <div class="sg-terminal__line"><span class="sg-terminal__chip sg-terminal__chip--drift">DRIFT 0.28</span><span>transaction_value · major</span></div>
-        <div class="sg-terminal__line"><span class="sg-terminal__prompt">$</span><span class="sg-terminal__command">sguard check incoming.csv --contract schema.json</span></div>
-        <div class="sg-terminal__line sg-terminal__line--meta"><span class="sg-terminal__muted">Rows checked: 12,480</span></div>
-        <div class="sg-terminal__line"><span class="sg-terminal__chip sg-terminal__chip--exit">EXIT 1</span><span>Null rate exceeds contract limit</span></div>
-        <div class="sg-terminal__line sg-terminal__line--meta"><span class="sg-terminal__muted">Process finished · non-zero exit status</span></div>
+      <div class="sg-product-panel__table">
+        <div class="sg-product-panel__table-head"><span>Column</span><span>Type</span><span>Null</span><span>Status</span></div>
+        <div class="sg-product-panel__row"><strong>order_id</strong><span>integer</span><span>0.0%</span><em>Complete</em></div>
+        <div class="sg-product-panel__row"><strong>customer</strong><span>string</span><span>1.2%</span><em>Review</em></div>
+        <div class="sg-product-panel__row"><strong>amount</strong><span>decimal</span><span>0.8%</span><em>Complete</em></div>
       </div>
-    </div>
-    <div class="sg-contract-card">
-      <div class="sg-contract-card__head">
-        <span class="sg-contract-card__label">schema.json</span>
-        <span class="sg-contract-card__version">CONTRACT v1</span>
+      <div class="sg-product-panel__foot">
+        <span>Illustrative profile values</span>
+        <span>JSON contract</span>
       </div>
-      <pre><code>{
-  <span class="sg-contract-card__keys">"version"</span>: <span class="sg-contract-card__number">1</span>,
-  <span class="sg-contract-card__keys">"source_rows"</span>: <span class="sg-contract-card__number">125000</span>,
-  <span class="sg-contract-card__keys">"columns"</span>: {
-    <span class="sg-contract-card__keys">"order_id"</span>: {
-      <span class="sg-contract-card__keys">"type"</span>: <span class="sg-contract-card__value">"integer"</span>,
-      <span class="sg-contract-card__keys">"max_null_percentage"</span>: <span class="sg-contract-card__number">0.0</span>
-    }
-  }
-}</code></pre>
-    </div>
+    </section>
   </div>
 </div>
 
-<p class="sg-section-kicker">A better boundary between data and production</p>
-<h2>Why SchemaGuard?</h2>
-<p class="sg-section-intro">Data checks should be understandable, reviewable, and close to the code that ships them. SchemaGuard gives Python teams a practical middle ground.</p>
-
-<div class="sg-compare" aria-label="Data validation approaches compared">
-  <article class="sg-compare-card">
-    <span class="sg-compare-card__label">01 / Ad-hoc scripts</span>
-    <h3>Easy to start. Hard to trust.</h3>
-    <p>One-off null checks and scattered transforms drift apart. Edge cases slip through, and silent type or missing-value changes can reach downstream jobs.</p>
-  </article>
-  <article class="sg-compare-card">
-    <span class="sg-compare-card__label">02 / Heavy suites</span>
-    <h3>Powerful, with more to operate.</h3>
-    <p>Large platforms can bring services, configuration surfaces, and operational overhead that are disproportionate to a focused Python pipeline.</p>
-  </article>
-  <article class="sg-compare-card sg-compare-card--featured">
-    <span class="sg-compare-card__label">03 / SchemaGuard</span>
-    <h3>Reliability that stays close to code.</h3>
-    <p>Optional DuckDB acceleration, reviewable Python code generation, and portable JSON contracts that can run locally or in your existing CI workflow.</p>
-  </article>
+<div class="sg-trust-strip" aria-label="Verified ecosystem compatibility">
+  <span class="sg-trust-strip__label">Built for</span>
+  <span>Python 3.10+</span>
+  <span>Pandas</span>
+  <span>Optional DuckDB</span>
+  <span>Optional Polars</span>
+  <span>JSON Contracts</span>
+  <span>CI Workflows</span>
 </div>
 
-<p class="sg-section-kicker">From raw source to a repeatable gate</p>
-<h2>The pipeline, at a glance</h2>
-<p class="sg-section-intro">One profile can inform a cleaning plan and a contract. A stable reference can be compared with a new batch to surface schema and population changes.</p>
+<p class="sg-section-kicker">What the engine helps you do — Six core capabilities</p>
+<h2>Everything you need to understand your data.</h2>
+<p class="sg-section-intro">Move from inspection to repeatable checks with outputs your team can review, version, and run in its existing Python environment.</p>
 
-<div class="sg-pipeline" role="group" aria-label="SchemaGuard data reliability pipeline" style="display: flex; flex-direction: column; gap: 0; padding: 1.5rem;">
-  <!-- ROW 1: 01 -> 02 -> 03 -->
-  <div class="sg-pipeline__top" style="display: flex; align-items: stretch; justify-content: space-between; gap: 0.75rem; width: 100%;">
-    <article class="sg-pipeline-node sg-pipeline-node--source" style="flex: 1; min-width: 0; margin: 0;">
-      <span class="sg-pipeline-node__step">01 / SOURCE</span>
-      <strong>Source</strong>
-      <small>CSV · Parquet · JSON · DataFrame</small>
-    </article>
-
-    <div style="display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 2.25rem; color: #64748b;" aria-hidden="true">
-      <svg viewBox="0 0 36 18" style="width: 32px; height: 16px; transform: none !important; overflow: visible;">
-        <path d="M2 9h28m-6-5 6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </div>
-
-    <article class="sg-pipeline-node sg-pipeline-node--sampler" style="flex: 1; min-width: 0; margin: 0;">
-      <span class="sg-pipeline-node__step">02 / SAMPLE</span>
-      <strong>Deterministic Sampler</strong>
-      <small>Repeatable, bounded sampling</small>
-    </article>
-
-    <div style="display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 2.25rem; color: #64748b;" aria-hidden="true">
-      <svg viewBox="0 0 36 18" style="width: 32px; height: 16px; transform: none !important; overflow: visible;">
-        <path d="M2 9h28m-6-5 6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </div>
-
-    <article class="sg-pipeline-node sg-pipeline-node--profile" style="flex: 1; min-width: 0; margin: 0;">
-      <span class="sg-pipeline-node__step">03 / PROFILE</span>
-      <strong>Schema &amp; Risk Profiler</strong>
-      <small>Types · nulls · PII signals · leakage</small>
-    </article>
-  </div>
-
-  <!-- WIRE 1: 03 / PROFILE (x=850) branches down to 04A (x=300) and 04B (x=700) -->
-  <div class="sg-pipeline__branch-wire" aria-hidden="true" style="width: 100%; height: 56px; display: block; line-height: 0;">
-    <svg viewBox="0 0 1000 56" preserveAspectRatio="none" style="width: 100%; height: 56px; display: block; overflow: visible;">
-      <path d="M850 0 V24 H300 V48 M850 24 H700 V48" fill="none" stroke="#94a3b8" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
-      <polygon points="300,54 294,45 306,45" fill="#94a3b8"/>
-      <polygon points="700,54 694,45 706,45" fill="#94a3b8"/>
-    </svg>
-  </div>
-
-  <!-- ROW 2: 04A (centered at 30%) & 04B (centered at 70%) -->
-  <div class="sg-pipeline__branches" style="display: flex; justify-content: center; gap: 4%; width: 100%; margin: 0;">
-    <article class="sg-pipeline-node sg-pipeline-node--clean" style="width: 36%; max-width: 360px; margin: 0;">
-      <span class="sg-pipeline-node__step">04A / CLEANING CODEGEN</span>
-      <strong>Cleaning Codegen</strong>
-      <small>Reviewable Pandas / Polars scripts</small>
-    </article>
-    <article class="sg-pipeline-node sg-pipeline-node--contract" style="width: 36%; max-width: 360px; margin: 0;">
-      <span class="sg-pipeline-node__step">04B / CONTRACT GATE</span>
-      <strong>JSON DataContract CI Gate</strong>
-      <small>Versionable rules · pass / fail exit status</small>
-    </article>
-  </div>
-
-  <!-- WIRE 2: 04A (x=300) & 04B (x=700) merge into 05 / DRIFT (x=500) -->
-  <div class="sg-pipeline__merge-wire" aria-hidden="true" style="width: 100%; height: 56px; display: block; line-height: 0;">
-    <svg viewBox="0 0 1000 56" preserveAspectRatio="none" style="width: 100%; height: 56px; display: block; overflow: visible;">
-      <path d="M300 0 V24 H500 V48 M700 0 V24 H500" fill="none" stroke="#94a3b8" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
-      <polygon points="500,54 494,45 506,45" fill="#94a3b8"/>
-    </svg>
-  </div>
-
-  <!-- ROW 3: 05 / DRIFT (centered at 50%) -->
-  <div class="sg-pipeline__result" style="display: flex; justify-content: center; width: 100%; margin: 0;">
-    <article class="sg-pipeline-node sg-pipeline-node--drift" style="width: 44%; max-width: 440px; margin: 0; text-align: center;">
-      <span class="sg-pipeline-node__step">05 / DRIFT</span>
-      <strong>PSI Drift Engine</strong>
-      <small>Schema changes · null-rate shifts · population drift</small>
-    </article>
-  </div>
-</div>
-
-
-<p class="sg-pipeline-caption">DuckDB is an optional file-scan fast path. Pandas provides the core DataFrame and fallback path; Polars is an optional cleaning-code target.</p>
-
-<p class="sg-section-kicker">Six practical stages</p>
-<h2>From first look to automated checks</h2>
-<p class="sg-section-intro">Each stage creates an artifact your team can inspect, test, version, or use in the next step.</p>
-
-<div class="sg-bento" aria-label="SchemaGuard six-stage workflow">
-  <article class="sg-bento-card sg-bento-card--span-2">
+<div class="sg-bento" aria-label="SchemaGuard capabilities">
+  <article class="sg-bento-card">
     <div class="sg-bento-card__top">
       <span class="sg-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 5.5h17M6 12h12m-9.5 6.5h7"/><circle cx="8" cy="5.5" r="1.5"/><circle cx="15.5" cy="12" r="1.5"/><circle cx="10" cy="18.5" r="1.5"/></svg></span>
       <span class="sg-step-number">01 / PROFILE</span>
     </div>
-    <h3>See what is actually in the data.</h3>
-    <p>Inspect schema, missingness, cardinality, numeric outliers, messy numeric text, duplicates, and heuristic PII or leakage signals.</p>
-    <a class="sg-card-link" href="guides/profiling/">Explore profiling guide</a>
+    <h3>Dataset profiling</h3>
+    <p>Inspect schema, missingness, cardinality, skew, outliers, duplicates, numeric text, and heuristic PII or leakage signals.</p>
+    <a class="sg-card-link" href="guides/profiling/">Profiling guide</a>
   </article>
 
   <article class="sg-bento-card">
     <div class="sg-bento-card__top">
       <span class="sg-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5.5h14M5 12h14M5 18.5h8"/><path d="m16 16.5 2 2 3.5-4"/></svg></span>
-      <span class="sg-step-number">02 / PLAN</span>
+      <span class="sg-step-number">02 / CLEAN</span>
     </div>
-    <h3>Make remediation explicit.</h3>
-    <p>Turn detected issues into ordered proposals tagged with risk, confidence, and a human-readable reason.</p>
-    <a class="sg-card-link" href="guides/cleaning/">Explore cleaning guide</a>
+    <h3>Reviewable cleaning plans</h3>
+    <p>Turn detected issues into ordered proposals with risk, confidence, and a human-readable reason for each step.</p>
+    <a class="sg-card-link" href="guides/cleaning/">Cleaning guide</a>
   </article>
 
   <article class="sg-bento-card">
@@ -197,107 +89,230 @@ hide:
       <span class="sg-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5M13.5 4l-3 16"/></svg></span>
       <span class="sg-step-number">03 / GENERATE</span>
     </div>
-    <h3>Keep the transformation reviewable.</h3>
-    <p>Generate standalone Pandas or Polars scripts, with sample-based parity checks before you save the artifact.</p>
-    <a class="sg-card-link" href="guides/cleaning/">Explore code generation</a>
-  </article>
-
-  <article class="sg-bento-card sg-bento-card--span-2">
-    <div class="sg-bento-card__top">
-      <span class="sg-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v5.5c0 4.8-2.8 7.8-8 9.5-5.2-1.7-8-4.7-8-9.5V6l8-3Z"/><path d="m8 12 2.5 2.5L16.5 9"/></svg></span>
-      <span class="sg-step-number">04 / CONTRACT</span>
-    </div>
-    <h3>Turn observed expectations into a gate.</h3>
-    <p>Save a JSON contract, review its null tolerances, bounds, and categories, then validate incoming batches with a non-zero exit code on failure.</p>
-    <a class="sg-card-link" href="guides/contracts/">Explore contracts guide</a>
-  </article>
-
-  <article class="sg-bento-card sg-bento-card--span-2">
-    <div class="sg-bento-card__top">
-      <span class="sg-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 18.5h17M5 15l4-4 3 2 6-7"/><path d="M15 6h3v3"/></svg></span>
-      <span class="sg-step-number">05 / DETECT DRIFT</span>
-    </div>
-    <h3>Compare against a known baseline.</h3>
-    <p>Find added or removed columns, inferred type changes, null-rate increases, and distribution movement through PSI.</p>
-    <a class="sg-card-link" href="guides/drift/">Explore drift guide</a>
+    <h3>Pandas and Polars codegen</h3>
+    <p>Generate standalone scripts with comments and optional sample-level parity validation for review before use.</p>
+    <a class="sg-card-link" href="guides/cleaning/">Code generation</a>
   </article>
 
   <article class="sg-bento-card">
     <div class="sg-bento-card__top">
-      <span class="sg-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 7-4 5 4 5M17 7l4 5-4 5M13.5 4l-3 16"/></svg></span>
+      <span class="sg-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v5.5c0 4.8-2.8 7.8-8 9.5-5.2-1.7-8-4.7-8-9.5V6l8-3Z"/><path d="m8 12 2.5 2.5L16.5 9"/></svg></span>
+      <span class="sg-step-number">04 / CONTRACT</span>
+    </div>
+    <h3>JSON data contracts</h3>
+    <p>Capture observed expectations in a versionable contract and validate later batches with explicit failures.</p>
+    <a class="sg-card-link" href="guides/contracts/">Contracts guide</a>
+  </article>
+
+  <article class="sg-bento-card">
+    <div class="sg-bento-card__top">
+      <span class="sg-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 18.5h17M5 15l4-4 3 2 6-7"/><path d="M15 6h3v3"/></svg></span>
+      <span class="sg-step-number">05 / DRIFT</span>
+    </div>
+    <h3>Schema and population drift</h3>
+    <p>Compare batches for added or removed columns, type changes, null-rate movement, and PSI distribution shifts.</p>
+    <a class="sg-card-link" href="guides/drift/">Drift guide</a>
+  </article>
+
+  <article class="sg-bento-card">
+    <div class="sg-bento-card__top">
+      <span class="sg-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/><path d="m15 17 2 2 4-4"/></svg></span>
       <span class="sg-step-number">06 / AUTOMATE</span>
     </div>
-    <h3>Put the check where code ships.</h3>
-    <p>Run the same contract locally, from Python, or as a CI step in the pipeline you already use.</p>
+    <h3>CLI and CI workflow</h3>
+    <p>Run analysis and contract checks from the terminal, Python code, or an existing continuous-integration job.</p>
     <a class="sg-card-link" href="getting-started/">Get started</a>
   </article>
 </div>
 
-<h2 id="quickstart">The 30-second quickstart</h2>
-<p class="sg-section-intro">Install the piece you need, then profile, clean, create a contract, and gate the next batch. The optional extras add acceleration and the terminal interface.</p>
+<p class="sg-section-kicker">How the pieces fit together</p>
+<h2>From input dataset to a repeatable quality gate</h2>
+<p class="sg-section-intro">A deterministic sample informs profiling. The profile can support a cleaning proposal and a JSON contract, while a stable reference can be compared with a new batch.</p>
 
-=== "pip"
+<div class="sg-pipeline" role="group" aria-label="SchemaGuard data reliability workflow">
+  <div class="sg-pipeline__top">
+    <article class="sg-pipeline-node sg-pipeline-node--source">
+      <span class="sg-pipeline-node__step">01 / INPUT</span>
+      <strong>Dataset</strong>
+      <small>CSV · Parquet · JSON · DataFrame</small>
+    </article>
+    <svg class="sg-pipeline__arrow" viewBox="0 0 56 18" aria-hidden="true"><path d="M2 9h47m-7-6 7 6-7 6"/></svg>
+    <article class="sg-pipeline-node sg-pipeline-node--sampler">
+      <span class="sg-pipeline-node__step">02 / SAMPLE</span>
+      <strong>Deterministic sampling</strong>
+      <small>Repeatable sample and source context</small>
+    </article>
+    <svg class="sg-pipeline__arrow" viewBox="0 0 56 18" aria-hidden="true"><path d="M2 9h47m-7-6 7 6-7 6"/></svg>
+    <article class="sg-pipeline-node sg-pipeline-node--profile">
+      <span class="sg-pipeline-node__step">03 / PROFILE</span>
+      <strong>Schema and quality signals</strong>
+      <small>Types · nulls · outliers · heuristic signals</small>
+    </article>
+  </div>
 
-    ```bash
-    python -m pip install "schemaguard-engine[fast,cli]"
-    ```
+  <div class="sg-pipeline__branch-wire" aria-hidden="true">
+    <svg viewBox="0 0 1000 72" preserveAspectRatio="none"><path d="M900 1V22H300V62M900 22H700V62"/><path d="M300 54l-5 7h10zM700 54l-5 7h10z" class="sg-pipeline__arrowhead"/></svg>
+  </div>
 
-=== "uv"
+  <div class="sg-pipeline__branches">
+    <article class="sg-pipeline-node sg-pipeline-node--clean">
+      <span class="sg-pipeline-node__step">04A / CLEANING</span>
+      <strong>Reviewable code generation</strong>
+      <small>Pandas or Polars script artifact</small>
+    </article>
+    <article class="sg-pipeline-node sg-pipeline-node--contract">
+      <span class="sg-pipeline-node__step">04B / CONTRACT</span>
+      <strong>JSON contract validation</strong>
+      <small>Versioned expectations · explicit failures</small>
+    </article>
+  </div>
 
-    ```bash
-    uv pip install "schemaguard-engine[fast,cli]"
-    ```
+  <div class="sg-pipeline__merge-wire" aria-hidden="true">
+    <svg viewBox="0 0 1000 62" preserveAspectRatio="none"><path d="M300 1V24H500V52M700 1V24H500"/><path d="M494 44l6 8 6-8"/></svg>
+  </div>
 
-=== "CLI"
+  <div class="sg-pipeline__result">
+    <article class="sg-pipeline-node sg-pipeline-node--drift">
+      <span class="sg-pipeline-node__step">05 / COMPARE</span>
+      <strong>Schema and PSI drift</strong>
+      <small>Compare an incoming batch with a known baseline</small>
+    </article>
+  </div>
+</div>
+<p class="sg-pipeline-caption">DuckDB is an optional file-scan path. Pandas provides the core DataFrame workflow; Polars is an optional target for generated cleaning scripts.</p>
 
-    ```bash
-    sguard analyze orders.csv --target churn
-    sguard clean orders.csv --engine pandas -o clean_orders.py
-    sguard contract orders.csv -o schema.json
-    sguard check next_batch.csv --contract schema.json
-    ```
+<p class="sg-section-kicker">A practical engineering approach</p>
+<h2>Keep data quality close to the code</h2>
+<p class="sg-section-intro">SchemaGuard focuses on inspectable outputs rather than opaque automation. The engine is designed to support engineering judgment, not replace it.</p>
 
-=== "Contributor"
+<div class="sg-compare" aria-label="SchemaGuard engineering principles">
+  <article class="sg-compare-card">
+    <span class="sg-compare-card__label">01 / PYTHON FIRST</span>
+    <h3>Fits an existing workflow</h3>
+    <p>Work with familiar Python APIs, Pandas data, optional DuckDB scans, and terminal commands without requiring a hosted control plane.</p>
+  </article>
+  <article class="sg-compare-card">
+    <span class="sg-compare-card__label">02 / REVIEWABLE</span>
+    <h3>Make decisions inspectable</h3>
+    <p>Cleaning steps include risk and rationale; inferred types and privacy signals remain heuristics that need context and human review.</p>
+  </article>
+  <article class="sg-compare-card sg-compare-card--featured">
+    <span class="sg-compare-card__label">03 / PORTABLE</span>
+    <h3>Version the expectations</h3>
+    <p>Keep JSON contracts alongside code and run the same checks locally or from the CI system your team already operates.</p>
+  </article>
+</div>
 
-    ```bash
-    git clone https://github.com/PRIYANSHUSINGH2003/SchemaGuard.git
-    cd SchemaGuard
-    python -m pip install -e ".[dev,fast,cli,docs]"
-    ruff check .
-    pytest
-    zensical build --clean
-    ```
+<p class="sg-section-kicker">Start with a real Python workflow</p>
+<h2 id="quickstart">Start with a few lines of Python.</h2>
+<p class="sg-section-intro">The following example uses the public API exported by the current package. It assumes the optional command-line and acceleration extras are not needed for this Python workflow.</p>
 
-<p class="sg-code-note">A single Python workflow · local files · review before production</p>
+```bash
+python -m pip install schemaguard-engine
+```
 
 ```python
 from schemaguard_engine import analyze, check, clean
 from schemaguard_engine.contract import DataContract
 
-# 1. Profile a trusted reference batch.
+# Profile a reference batch with repeatable sampling.
 report = analyze("orders.csv", n=5_000, random_state=42)
 print(report.overview)
 
-# 2. Generate a standalone cleaner to inspect and commit.
+# Generate a standalone cleaning script to review before running.
 artifact = clean("orders.csv", engine="pandas", validate=True)
 artifact.save("clean_orders.py")
 
-# 3. Persist the observed contract.
+# Save the observed contract for later validation.
 contract = report.contract()
 contract.save("contracts/orders-v1.json")
 
-# 4. Gate a later batch.
+# Check a subsequent batch against the reviewed contract.
 expected = DataContract.load("contracts/orders-v1.json")
 result = check("incoming_orders.csv", expected)
 if not result.ok:
     raise SystemExit("Contract failed: " + "; ".join(result.failures))
 ```
 
-!!! warning "Alpha status: make the final call with domain knowledge"
+<section class="sg-deep-dives" aria-label="SchemaGuard feature deep dives">
+  <article class="sg-deep-dive">
+    <div class="sg-deep-dive__copy">
+      <span class="sg-deep-dive__label">01 / PROFILING</span>
+      <h3>Understand the dataset before changing it.</h3>
+      <p>Inspect schema, missingness, cardinality, distributions, duplicates, and heuristic quality signals from a repeatable sample.</p>
+      <a class="sg-card-link" href="guides/profiling/">Explore profiling</a>
+    </div>
+    <div class="sg-profile-preview" aria-label="Illustrative column profile">
+      <div class="sg-profile-preview__head"><strong>Column profile</strong><span>Illustrative</span></div>
+      <div class="sg-profile-preview__row"><span>order_id</span><span>integer</span><strong>Complete</strong></div>
+      <div class="sg-profile-preview__row"><span>customer</span><span>string</span><strong>Review</strong></div>
+      <div class="sg-profile-preview__row"><span>amount</span><span>decimal</span><strong>Complete</strong></div>
+    </div>
+  </article>
 
-    SchemaGuard is an early-stage project (`0.1.x`). PII and target-leakage detection are heuristic screens, inferred contracts capture observed sample behavior rather than business intent, and generated cleaning operations must be reviewed before production use. Read the [known limitations](limitations/) before enforcing a new contract, and see [how to contribute](contributing/) to help improve the project.
+  <article class="sg-deep-dive sg-deep-dive--reverse">
+    <div class="sg-contract-preview" aria-label="Illustrative JSON contract preview">
+      <div class="sg-contract-preview__head"><strong>orders-v1.json</strong><span>Valid structure</span></div>
+      <pre><code>{
+  "version": 1,
+  "columns": {
+    "order_id": {
+      "type": "integer",
+      "max_null_percentage": 0.0
+    }
+  }
+}</code></pre>
+    </div>
+    <div class="sg-deep-dive__copy">
+      <span class="sg-deep-dive__label">02 / CONTRACTS</span>
+      <h3>Version expectations beside the code.</h3>
+      <p>Keep portable JSON contracts in source control and run explicit validation against incoming batches in local or CI workflows.</p>
+      <a class="sg-card-link" href="guides/contracts/">Explore contracts</a>
+    </div>
+  </article>
 
-<div class="sg-button-row">
-  <a class="sg-button sg-button--primary" href="getting-started/">Read the getting started guide <span aria-hidden="true">→</span></a>
-  <a class="sg-button sg-button--glass" href="api/">Explore the Python API</a>
+  <article class="sg-deep-dive">
+    <div class="sg-deep-dive__copy">
+      <span class="sg-deep-dive__label">03 / DRIFT</span>
+      <h3>Compare baseline behavior with incoming data.</h3>
+      <p>Review schema changes, null-rate movement, and population distribution shifts against an identified reference batch.</p>
+      <a class="sg-card-link" href="guides/drift/">Explore drift</a>
+    </div>
+    <div class="sg-drift-preview" aria-label="Illustrative drift comparison">
+      <div class="sg-drift-preview__head"><strong>Reference vs incoming</strong><span>Illustrative</span></div>
+      <div class="sg-drift-preview__row"><span>Added column</span><em>None</em></div>
+      <div class="sg-drift-preview__row"><span>Type changes</span><em>0</em></div>
+      <div class="sg-drift-preview__row"><span>Population shift</span><em>Review</em></div>
+    </div>
+  </article>
+</section>
+
+<p class="sg-section-kicker">Documentation directory</p>
+<h2>Explore the documentation.</h2>
+
+<div class="sg-doc-links" aria-label="Documentation shortcuts">
+  <a class="sg-doc-link" href="getting-started/"><span class="sg-doc-link__eyebrow">01 / START</span><strong>Getting started</strong><span>Install the package and run your first profile.</span></a>
+  <a class="sg-doc-link" href="guides/profiling/"><span class="sg-doc-link__eyebrow">02 / INSPECT</span><strong>Profiling</strong><span>Understand sample statistics and quality signals.</span></a>
+  <a class="sg-doc-link" href="guides/cleaning/"><span class="sg-doc-link__eyebrow">03 / REMEDIATE</span><strong>Cleaning</strong><span>Review plans and generated Python scripts.</span></a>
+  <a class="sg-doc-link" href="guides/contracts/"><span class="sg-doc-link__eyebrow">04 / ENFORCE</span><strong>Contracts</strong><span>Define and validate portable JSON expectations.</span></a>
+  <a class="sg-doc-link" href="guides/drift/"><span class="sg-doc-link__eyebrow">05 / MONITOR</span><strong>Drift</strong><span>Compare schema and population behavior.</span></a>
+  <a class="sg-doc-link" href="api/"><span class="sg-doc-link__eyebrow">06 / REFERENCE</span><strong>Python API</strong><span>See public functions and return objects.</span></a>
+  <a class="sg-doc-link" href="limitations/"><span class="sg-doc-link__eyebrow">07 / CONTEXT</span><strong>Limitations</strong><span>Understand sampling and heuristic boundaries.</span></a>
+  <a class="sg-doc-link" href="contributing/"><span class="sg-doc-link__eyebrow">08 / COMMUNITY</span><strong>Contributing</strong><span>Help improve tests, code, and documentation.</span></a>
 </div>
+
+!!! warning "Alpha software: review outputs before production use"
+
+    SchemaGuard is an early-stage project (`0.1.x`). PII and target-leakage detection are heuristic screens; inferred contracts describe observed sample behavior rather than business policy; and generated cleaning operations can change or remove data. Review the output and read the [known limitations](limitations/) before using results to gate production pipelines.
+
+<section class="sg-final-cta" aria-labelledby="sg-final-title">
+  <div>
+    <p class="sg-eyebrow">Python-first data reliability</p>
+    <h2 id="sg-final-title">Build more reliable data pipelines with SchemaGuard.</h2>
+    <p>Start with the guide, inspect the API, and keep the source code close at hand.</p>
+  </div>
+  <div class="sg-button-row">
+    <a class="sg-button sg-button--primary" href="getting-started/">Read the documentation <span aria-hidden="true">→</span></a>
+    <a class="sg-button sg-button--secondary" href="https://github.com/PRIYANSHUSINGH2003/SchemaGuard" target="_blank" rel="noopener noreferrer">Explore GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
