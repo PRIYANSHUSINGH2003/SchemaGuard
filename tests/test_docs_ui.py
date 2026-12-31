@@ -14,6 +14,11 @@ from urllib.parse import unquote, urlsplit
 
 import tinycss2
 
+try:
+    import tomllib
+except ModuleNotFoundError:
+    import tomli as tomllib
+
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 CSS_FILES = [DOCS / "assets/stylesheets/extra.css"]
@@ -168,8 +173,6 @@ def test_guide_pages_use_shared_step_and_callout_system() -> None:
 
 
 def test_theme_override_preserves_page_navigation_and_owner_credit() -> None:
-    import tomllib
-
     config = tomllib.loads((ROOT / "zensical.toml").read_text(encoding="utf-8"))
     assert config["project"]["theme"]["custom_dir"] == "overrides"
 
@@ -281,8 +284,6 @@ def test_homepage_has_responsive_capability_and_workflow_sections() -> None:
 
 
 def test_theme_assets_and_footer_routes_exist() -> None:
-    import tomllib
-
     config = tomllib.loads((ROOT / "zensical.toml").read_text(encoding="utf-8"))
     logo = DOCS / config["project"]["theme"]["logo"]
     assert logo.is_file()

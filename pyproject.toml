@@ -47,6 +47,7 @@ dev = [
   "build>=1",
   "twine>=5",
   "tinycss2>=1.2",
+  "tomli>=2.0; python_version < '3.11'",
 ]
 docs = ["zensical>=0.1.0"]
 
