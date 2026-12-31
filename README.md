@@ -1,5 +1,7 @@
 # SchemaGuard
 
+<img src="https://raw.githubusercontent.com/PRIYANSHUSINGH2003/SchemaGuard/main/docs/assets/images/schemaguard-mark.svg" alt="SchemaGuard logo" width="64" height="64">
+
 [![PyPI](https://img.shields.io/pypi/v/schemaguard-engine)](https://pypi.org/project/schemaguard-engine/)
 [![Python](https://img.shields.io/pypi/pyversions/schemaguard-engine)](https://pypi.org/project/schemaguard-engine/)
 [![Tests](https://github.com/PRIYANSHUSINGH2003/SchemaGuard/actions/workflows/tests.yml/badge.svg)](https://github.com/PRIYANSHUSINGH2003/SchemaGuard/actions/workflows/tests.yml)
@@ -14,7 +16,7 @@
 
 ## Why this package name?
 
-The PyPI distribution name `schemaguard` already belongs to another project. To avoid a distribution and Python import-namespace collision, this project publishes as **`schemaguard-engine`** and imports as **`schemaguard_engine`**. The product name remains SchemaGuard. Confirm the availability of `schemaguard-engine` in PyPI when creating the project; a search result is not a reservation.
+The distribution and import names differ intentionally: install **`schemaguard-engine`** and import **`schemaguard_engine`**. The shorter `schemaguard` distribution name is already in use by another PyPI project; the product name remains SchemaGuard.
 
 ## Architecture
 
