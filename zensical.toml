@@ -24,8 +24,6 @@ nav = [
     "maintainers/releasing.md",
     "maintainers/operations.md",
   ] },
-  { "GitHub" = "https://github.com/PRIYANSHUSINGH2003/SchemaGuard" },
-  { "PyPI" = "https://pypi.org/project/schemaguard-engine/" },
 ]
 extra_css = ["assets/stylesheets/extra.css"]
 
@@ -40,6 +38,7 @@ features = [
   "content.code.annotate",
   "content.tabs.link",
   "navigation.instant",
+  "navigation.tabs",
   "navigation.sections",
   "navigation.footer",
   "navigation.top",

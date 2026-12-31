@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Profile tabular data, generate auditable cleaning plans, enforce JSON contracts, and detect population drift in Python pipelines.">
+        <meta name="description" content="Data reliability for Python pipelines: profile tabular data, generate reviewable cleaning code, enforce JSON contracts, and detect schema and population drift.">
       
       
         <meta name="author" content="SchemaGuard contributors">
@@ -84,7 +84,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="cyan">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -102,9 +102,7 @@
     
       
 
-  
-
-<header class="md-header md-header--shadow" data-md-component="header">
+<header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="" title="SchemaGuard" class="md-header__button md-logo" aria-label="SchemaGuard" data-md-component="logo">
       
@@ -139,20 +137,20 @@
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="cyan"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
     
       <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
       </label>
     
   
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="cyan"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
     
       <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </label>
     
   
@@ -186,7 +184,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
   </div>
   <div class="md-source__repository">
-    PRIYANSHUSINGH2003/schemaguard
+    PRIYANSHUSINGH2003/SchemaGuard
   </div>
 </a>
       
@@ -200,6 +198,157 @@
       
         
           
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="" class="md-tabs__link">
+        
+  
+  Overview
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./getting-started/" class="md-tabs__link">
+        
+  
+  Get started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="./guides/profiling/" class="md-tabs__link">
+          
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./api/" class="md-tabs__link">
+        
+  
+  API reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./limitations/" class="md-tabs__link">
+        
+  
+  Limitations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./contributing/" class="md-tabs__link">
+        
+  
+  Contributing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="./maintainers/releasing/" class="md-tabs__link">
+          
+  
+  Maintainers
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
         
       
       <main class="md-main" data-md-component="main">
@@ -207,14 +356,18 @@
           
             
               
+                
+              
               <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
                 <div class="md-sidebar__scrollwrap">
                   <div class="md-sidebar__inner">
                     
 
 
+  
 
-<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="" title="SchemaGuard" class="md-nav__button md-logo" aria-label="SchemaGuard" data-md-component="logo">
       
@@ -231,7 +384,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
   </div>
   <div class="md-source__repository">
-    PRIYANSHUSINGH2003/schemaguard
+    PRIYANSHUSINGH2003/SchemaGuard
   </div>
 </a>
     </div>
@@ -252,23 +405,6 @@
       
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Overview
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
       <a href="" class="md-nav__link md-nav__link--active">
         
   
@@ -284,79 +420,6 @@
   
 
       </a>
-      
-        
-
-
-<nav class="md-nav md-nav--secondary" aria-label="On this page">
-  
-  
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      On this page
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#install" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Install
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#the-pipeline" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        The pipeline
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#a-quick-python-example" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        A quick Python example
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#documentation-map" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Documentation map
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#project-status" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Project status
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
       
     </li>
   
@@ -396,22 +459,32 @@
   
     
     
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
     
     
       
-        
+      
         
       
     
     
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
         
           
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
             
   
   
@@ -641,22 +714,28 @@
   
     
     
+      
+        
+      
+        
+      
+    
     
     
       
-        
+      
         
       
     
     
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
             
   
   
@@ -746,58 +825,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="https://github.com/PRIYANSHUSINGH2003/SchemaGuard" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  GitHub
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="https://pypi.org/project/schemaguard-engine/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  PyPI
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -806,17 +833,14 @@
             
             
               
-              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" hidden>
                 <div class="md-sidebar__scrollwrap">
                   
                     
                     
                     
-                    
-                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-                      <div class="md-sidebar-button__wrapper">
-                        <label class="md-sidebar-button" for="__toc"></label>
-                      </div>
                     
                   
                   <div class="md-sidebar__inner">
@@ -828,69 +852,6 @@
   
   
   
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      On this page
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#install" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Install
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#the-pipeline" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        The pipeline
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#a-quick-python-example" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        A quick Python example
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#documentation-map" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Documentation map
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#project-status" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Project status
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
 </nav>
                   </div>
                 </div>
@@ -899,6 +860,16 @@
           
           
             <div class="md-content" data-md-component="content">
+              
+                
+
+  
+
+
+
+  
+
+
               
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
@@ -928,82 +899,317 @@
   
 
 
-<div class="hero-panel">
-  <p class="hero-kicker">Data reliability · Python · CI/CD</p>
-  <h1>Trust the data contract.<br>Catch drift before production.</h1>
-  <p>SchemaGuard profiles tabular data, surfaces quality and privacy signals, generates reviewable cleaning code, and turns observed data into versionable contracts for CI pipelines.</p>
-  <div class="cta-row">
-    <a class="md-button md-button--primary" href="getting-started/">Get started</a>
-    <a class="md-button" href="https://github.com/PRIYANSHUSINGH2003/SchemaGuard">View source</a>
-    <a class="md-button" href="https://pypi.org/project/schemaguard-engine/">PyPI package</a>
+<div class="sg-hero" role="region" aria-labelledby="sg-home-title">
+  <div class="sg-hero__copy">
+    <span class="sg-pill"><span class="sg-pill__dot" aria-hidden="true"></span> v0.1.0 Alpha <span aria-hidden="true">·</span> Python 3.10+ <span aria-hidden="true">·</span> MIT</span>
+    <p class="sg-eyebrow">Data reliability engine for Python</p>
+    <h1 id="sg-home-title">Make Data Quality <span class="sg-gradient-text">Observable, Testable, and Reliable.</span></h1>
+    <p class="sg-hero__lede">Profile tabular datasets, generate reviewable cleaning code, validate portable JSON data contracts, and detect schema and population drift — from a Python-first workflow that fits the tools you already use.</p>
+    <div class="sg-button-row" aria-label="Primary actions">
+      <a class="sg-button sg-button--primary" href="getting-started/">Get Started <span aria-hidden="true">→</span></a>
+      <a class="sg-button sg-button--secondary" href="getting-started/">Documentation</a>
+      <a class="sg-button sg-button--text" href="https://github.com/PRIYANSHUSINGH2003/SchemaGuard" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="sg-hero__meta" aria-label="Project characteristics">
+      <span>Local-first execution</span>
+      <span>Reviewable artifacts</span>
+      <span>Python 3.10+</span>
+    </div>
+  </div>
+
+  <div class="sg-hero__showcase" aria-label="Illustrative SchemaGuard profiling interface">
+    <section class="sg-product-panel" aria-label="Illustrative data profile">
+      <header class="sg-product-panel__header">
+        <div>
+          <span class="sg-product-panel__kicker">PROFILE REPORT</span>
+          <strong>orders.csv</strong>
+        </div>
+        <span class="sg-product-panel__status"><i aria-hidden="true"></i> Example</span>
+      </header>
+      <div class="sg-product-panel__metrics" aria-label="Illustrative profile metadata">
+        <div><span>ROWS</span><strong>125,000</strong></div>
+        <div><span>COLUMNS</span><strong>18</strong></div>
+        <div><span>NULLS</span><strong>2.4%</strong></div>
+      </div>
+      <div class="sg-product-panel__table">
+        <div class="sg-product-panel__table-head"><span>Column</span><span>Type</span><span>Null</span><span>Status</span></div>
+        <div class="sg-product-panel__row"><strong>order_id</strong><span>integer</span><span>0.0%</span><em>Complete</em></div>
+        <div class="sg-product-panel__row"><strong>customer</strong><span>string</span><span>1.2%</span><em>Review</em></div>
+        <div class="sg-product-panel__row"><strong>amount</strong><span>decimal</span><span>0.8%</span><em>Complete</em></div>
+      </div>
+      <div class="sg-product-panel__foot">
+        <span>Illustrative profile values</span>
+        <span>JSON contract</span>
+      </div>
+    </section>
   </div>
 </div>
 
-<div class="feature-grid">
-  <div class="feature-card"><h3>01 · Profile</h3><p>Inspect schemas, null rates, cardinality, numeric outliers, messy currency columns, and heuristic PII signals.</p></div>
-  <div class="feature-card"><h3>02 · Plan</h3><p>Convert detected issues into ordered, risk-tagged cleaning proposals with human-readable reasons.</p></div>
-  <div class="feature-card"><h3>03 · Generate</h3><p>Create standalone Pandas or Polars cleaning scripts and validate their sample shape before saving.</p></div>
-  <div class="feature-card"><h3>04 · Contract</h3><p>Save observed schema expectations as JSON and use them as a batch-level CI gate.</p></div>
-  <div class="feature-card"><h3>05 · Detect drift</h3><p>Compare schema, null rates, and population distributions using Population Stability Index.</p></div>
-  <div class="feature-card"><h3>06 · Automate</h3><p>Run the same checks locally, from Python, or in an automated pipeline with a non-zero exit code.</p></div>
+<div class="sg-trust-strip" aria-label="Verified ecosystem compatibility">
+  <span class="sg-trust-strip__label">Built for</span>
+  <span>Python 3.10+</span>
+  <span>Pandas</span>
+  <span>Optional DuckDB</span>
+  <span>Optional Polars</span>
+  <span>JSON Contracts</span>
+  <span>CI Workflows</span>
 </div>
 
-<h2 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"schemaguard-engine[fast,cli]"</span>
+<p class="sg-section-kicker">What the engine helps you do — Six core capabilities</p>
+<h2>Everything you need to understand your data.</h2>
+<p class="sg-section-intro">Move from inspection to repeatable checks with outputs your team can review, version, and run in its existing Python environment.</p>
+
+<div class="sg-bento" aria-label="SchemaGuard capabilities">
+  <article class="sg-bento-card">
+    <div class="sg-bento-card__top">
+      <span class="sg-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 5.5h17M6 12h12m-9.5 6.5h7"/><circle cx="8" cy="5.5" r="1.5"/><circle cx="15.5" cy="12" r="1.5"/><circle cx="10" cy="18.5" r="1.5"/></svg></span>
+      <span class="sg-step-number">01 / PROFILE</span>
+    </div>
+    <h3>Dataset profiling</h3>
+    <p>Inspect schema, missingness, cardinality, skew, outliers, duplicates, numeric text, and heuristic PII or leakage signals.</p>
+    <a class="sg-card-link" href="guides/profiling/">Profiling guide</a>
+  </article>
+
+  <article class="sg-bento-card">
+    <div class="sg-bento-card__top">
+      <span class="sg-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5.5h14M5 12h14M5 18.5h8"/><path d="m16 16.5 2 2 3.5-4"/></svg></span>
+      <span class="sg-step-number">02 / CLEAN</span>
+    </div>
+    <h3>Reviewable cleaning plans</h3>
+    <p>Turn detected issues into ordered proposals with risk, confidence, and a human-readable reason for each step.</p>
+    <a class="sg-card-link" href="guides/cleaning/">Cleaning guide</a>
+  </article>
+
+  <article class="sg-bento-card">
+    <div class="sg-bento-card__top">
+      <span class="sg-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5M13.5 4l-3 16"/></svg></span>
+      <span class="sg-step-number">03 / GENERATE</span>
+    </div>
+    <h3>Pandas and Polars codegen</h3>
+    <p>Generate standalone scripts with comments and optional sample-level parity validation for review before use.</p>
+    <a class="sg-card-link" href="guides/cleaning/">Code generation</a>
+  </article>
+
+  <article class="sg-bento-card">
+    <div class="sg-bento-card__top">
+      <span class="sg-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v5.5c0 4.8-2.8 7.8-8 9.5-5.2-1.7-8-4.7-8-9.5V6l8-3Z"/><path d="m8 12 2.5 2.5L16.5 9"/></svg></span>
+      <span class="sg-step-number">04 / CONTRACT</span>
+    </div>
+    <h3>JSON data contracts</h3>
+    <p>Capture observed expectations in a versionable contract and validate later batches with explicit failures.</p>
+    <a class="sg-card-link" href="guides/contracts/">Contracts guide</a>
+  </article>
+
+  <article class="sg-bento-card">
+    <div class="sg-bento-card__top">
+      <span class="sg-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 18.5h17M5 15l4-4 3 2 6-7"/><path d="M15 6h3v3"/></svg></span>
+      <span class="sg-step-number">05 / DRIFT</span>
+    </div>
+    <h3>Schema and population drift</h3>
+    <p>Compare batches for added or removed columns, type changes, null-rate movement, and PSI distribution shifts.</p>
+    <a class="sg-card-link" href="guides/drift/">Drift guide</a>
+  </article>
+
+  <article class="sg-bento-card">
+    <div class="sg-bento-card__top">
+      <span class="sg-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/><path d="m15 17 2 2 4-4"/></svg></span>
+      <span class="sg-step-number">06 / AUTOMATE</span>
+    </div>
+    <h3>CLI and CI workflow</h3>
+    <p>Run analysis and contract checks from the terminal, Python code, or an existing continuous-integration job.</p>
+    <a class="sg-card-link" href="getting-started/">Get started</a>
+  </article>
+</div>
+
+<p class="sg-section-kicker">How the pieces fit together</p>
+<h2>From input dataset to a repeatable quality gate</h2>
+<p class="sg-section-intro">A deterministic sample informs profiling. The profile can support a cleaning proposal and a JSON contract, while a stable reference can be compared with a new batch.</p>
+
+<div class="sg-pipeline" role="group" aria-label="SchemaGuard data reliability workflow">
+  <div class="sg-pipeline__top">
+    <article class="sg-pipeline-node sg-pipeline-node--source">
+      <span class="sg-pipeline-node__step">01 / INPUT</span>
+      <strong>Dataset</strong>
+      <small>CSV · Parquet · JSON · DataFrame</small>
+    </article>
+    <svg class="sg-pipeline__arrow" viewBox="0 0 56 18" aria-hidden="true"><path d="M2 9h47m-7-6 7 6-7 6"/></svg>
+    <article class="sg-pipeline-node sg-pipeline-node--sampler">
+      <span class="sg-pipeline-node__step">02 / SAMPLE</span>
+      <strong>Deterministic sampling</strong>
+      <small>Repeatable sample and source context</small>
+    </article>
+    <svg class="sg-pipeline__arrow" viewBox="0 0 56 18" aria-hidden="true"><path d="M2 9h47m-7-6 7 6-7 6"/></svg>
+    <article class="sg-pipeline-node sg-pipeline-node--profile">
+      <span class="sg-pipeline-node__step">03 / PROFILE</span>
+      <strong>Schema and quality signals</strong>
+      <small>Types · nulls · outliers · heuristic signals</small>
+    </article>
+  </div>
+
+  <div class="sg-pipeline__branch-wire" aria-hidden="true">
+    <svg viewBox="0 0 1000 72" preserveAspectRatio="none"><path d="M900 1V22H300V62M900 22H700V62"/><path d="M300 54l-5 7h10zM700 54l-5 7h10z" class="sg-pipeline__arrowhead"/></svg>
+  </div>
+
+  <div class="sg-pipeline__branches">
+    <article class="sg-pipeline-node sg-pipeline-node--clean">
+      <span class="sg-pipeline-node__step">04A / CLEANING</span>
+      <strong>Reviewable code generation</strong>
+      <small>Pandas or Polars script artifact</small>
+    </article>
+    <article class="sg-pipeline-node sg-pipeline-node--contract">
+      <span class="sg-pipeline-node__step">04B / CONTRACT</span>
+      <strong>JSON contract validation</strong>
+      <small>Versioned expectations · explicit failures</small>
+    </article>
+  </div>
+
+  <div class="sg-pipeline__merge-wire" aria-hidden="true">
+    <svg viewBox="0 0 1000 62" preserveAspectRatio="none"><path d="M300 1V24H500V52M700 1V24H500"/><path d="M494 44l6 8 6-8"/></svg>
+  </div>
+
+  <div class="sg-pipeline__result">
+    <article class="sg-pipeline-node sg-pipeline-node--drift">
+      <span class="sg-pipeline-node__step">05 / COMPARE</span>
+      <strong>Schema and PSI drift</strong>
+      <small>Compare an incoming batch with a known baseline</small>
+    </article>
+  </div>
+</div>
+<p class="sg-pipeline-caption">DuckDB is an optional file-scan path. Pandas provides the core DataFrame workflow; Polars is an optional target for generated cleaning scripts.</p>
+
+<p class="sg-section-kicker">A practical engineering approach</p>
+<h2>Keep data quality close to the code</h2>
+<p class="sg-section-intro">SchemaGuard focuses on inspectable outputs rather than opaque automation. The engine is designed to support engineering judgment, not replace it.</p>
+
+<div class="sg-compare" aria-label="SchemaGuard engineering principles">
+  <article class="sg-compare-card">
+    <span class="sg-compare-card__label">01 / PYTHON FIRST</span>
+    <h3>Fits an existing workflow</h3>
+    <p>Work with familiar Python APIs, Pandas data, optional DuckDB scans, and terminal commands without requiring a hosted control plane.</p>
+  </article>
+  <article class="sg-compare-card">
+    <span class="sg-compare-card__label">02 / REVIEWABLE</span>
+    <h3>Make decisions inspectable</h3>
+    <p>Cleaning steps include risk and rationale; inferred types and privacy signals remain heuristics that need context and human review.</p>
+  </article>
+  <article class="sg-compare-card sg-compare-card--featured">
+    <span class="sg-compare-card__label">03 / PORTABLE</span>
+    <h3>Version the expectations</h3>
+    <p>Keep JSON contracts alongside code and run the same checks locally or from the CI system your team already operates.</p>
+  </article>
+</div>
+
+<p class="sg-section-kicker">Start with a real Python workflow</p>
+<h2 id="quickstart">Start with a few lines of Python.</h2>
+<p class="sg-section-intro">The following example uses the public API exported by the current package. It assumes the optional command-line and acceleration extras are not needed for this Python workflow.</p>
+
+<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>schemaguard-engine
 </span></code></pre></div>
-<blockquote>
-<p>The PyPI distribution is named <code>schemaguard-engine</code> to avoid colliding with an existing distribution named <code>schemaguard</code>. The import package is <code>schemaguard_engine</code>.</p>
-</blockquote>
-<h2 id="the-pipeline">The pipeline<a class="headerlink" href="#the-pipeline" title="Permanent link">&para;</a></h2>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a> CSV / Parquet / JSON / DataFrame
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>                │
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>                ▼
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>      Deterministic sampling
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>                │
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>                ▼
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>       Schema &amp; risk profile
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>          │             │
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>          ▼             ▼
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>     Cleaning plan   JSON contract
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>          │             │
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>          ▼             ▼
-</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>   Pandas / Polars   Contract CI gate
-</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>    code generator       │
-</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>          │             ▼
-</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>          ▼        Pass / fail report
-</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>     Clean output         
-</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>
-</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>    Reference population ──► Schema + PSI drift report
+<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">schemaguard_engine</span><span class="w"> </span><span class="kn">import</span> <span class="n">analyze</span><span class="p">,</span> <span class="n">check</span><span class="p">,</span> <span class="n">clean</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">schemaguard_engine.contract</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataContract</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># Profile a reference batch with repeatable sampling.</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">report</span> <span class="o">=</span> <span class="n">analyze</span><span class="p">(</span><span class="s2">"orders.csv"</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">5_000</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="o">.</span><span class="n">overview</span><span class="p">)</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="c1"># Generate a standalone cleaning script to review before running.</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="n">artifact</span> <span class="o">=</span> <span class="n">clean</span><span class="p">(</span><span class="s2">"orders.csv"</span><span class="p">,</span> <span class="n">engine</span><span class="o">=</span><span class="s2">"pandas"</span><span class="p">,</span> <span class="n">validate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="n">artifact</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"clean_orders.py"</span><span class="p">)</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="c1"># Save the observed contract for later validation.</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="n">contract</span> <span class="o">=</span> <span class="n">report</span><span class="o">.</span><span class="n">contract</span><span class="p">()</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="n">contract</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"contracts/orders-v1.json"</span><span class="p">)</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="c1"># Check a subsequent batch against the reviewed contract.</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="n">expected</span> <span class="o">=</span> <span class="n">DataContract</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"contracts/orders-v1.json"</span><span class="p">)</span>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="n">result</span> <span class="o">=</span> <span class="n">check</span><span class="p">(</span><span class="s2">"incoming_orders.csv"</span><span class="p">,</span> <span class="n">expected</span><span class="p">)</span>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="k">if</span> <span class="ow">not</span> <span class="n">result</span><span class="o">.</span><span class="n">ok</span><span class="p">:</span>
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>    <span class="k">raise</span> <span class="ne">SystemExit</span><span class="p">(</span><span class="s2">"Contract failed: "</span> <span class="o">+</span> <span class="s2">"; "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">failures</span><span class="p">))</span>
 </span></code></pre></div>
-<h2 id="a-quick-python-example">A quick Python example<a class="headerlink" href="#a-quick-python-example" title="Permanent link">&para;</a></h2>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">schemaguard_engine</span><span class="w"> </span><span class="kn">import</span> <span class="n">analyze</span><span class="p">,</span> <span class="n">check</span><span class="p">,</span> <span class="n">clean</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">report</span> <span class="o">=</span> <span class="n">analyze</span><span class="p">(</span><span class="s2">"incoming.csv"</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="s2">"churn"</span><span class="p">)</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="o">.</span><span class="n">to_json</span><span class="p">())</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="c1"># Generate a script to review and commit to source control.</span>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">cleaning</span> <span class="o">=</span> <span class="n">clean</span><span class="p">(</span><span class="s2">"incoming.csv"</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="s2">"churn"</span><span class="p">,</span> <span class="n">engine</span><span class="o">=</span><span class="s2">"pandas"</span><span class="p">)</span>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">cleaning</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"clean_incoming.py"</span><span class="p">)</span>
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
-</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="c1"># Turn the profile into a versioned contract.</span>
-</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="n">contract</span> <span class="o">=</span> <span class="n">report</span><span class="o">.</span><span class="n">contract</span><span class="p">()</span>
-</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="n">contract</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"contracts/events-v1.json"</span><span class="p">)</span>
-</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="n">result</span> <span class="o">=</span> <span class="n">check</span><span class="p">(</span><span class="s2">"next_batch.csv"</span><span class="p">,</span> <span class="n">contract</span><span class="p">)</span>
-</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="k">if</span> <span class="ow">not</span> <span class="n">result</span><span class="o">.</span><span class="n">ok</span><span class="p">:</span>
-</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="k">raise</span> <span class="ne">SystemExit</span><span class="p">(</span><span class="s2">"Data contract failed: "</span> <span class="o">+</span> <span class="s2">"; "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">failures</span><span class="p">))</span>
-</span></code></pre></div>
-<h2 id="documentation-map">Documentation map<a class="headerlink" href="#documentation-map" title="Permanent link">&para;</a></h2>
-<ul>
-<li><a href="getting-started/">Installation and first run</a></li>
-<li><a href="guides/profiling/">Profiling and interpreting signals</a></li>
-<li><a href="guides/cleaning/">Cleaning plans and generated code</a></li>
-<li><a href="guides/contracts/">Data contracts and CI checks</a></li>
-<li><a href="guides/drift/">Schema and distribution drift</a></li>
-<li><a href="api/">Python API reference</a></li>
-<li><a href="maintainers/releasing/">Release and PyPI publishing</a></li>
-</ul>
-<h2 id="project-status">Project status<a class="headerlink" href="#project-status" title="Permanent link">&para;</a></h2>
-<p>SchemaGuard is an early-stage project (<code>0.1.x</code>). Its PII and leakage detectors are heuristic screens, inferred contracts require human review, and cleaning recommendations must be reviewed before production use. See <a href="limitations/">known limitations</a>.</p>
+<section class="sg-deep-dives" aria-label="SchemaGuard feature deep dives">
+  <article class="sg-deep-dive">
+    <div class="sg-deep-dive__copy">
+      <span class="sg-deep-dive__label">01 / PROFILING</span>
+      <h3>Understand the dataset before changing it.</h3>
+      <p>Inspect schema, missingness, cardinality, distributions, duplicates, and heuristic quality signals from a repeatable sample.</p>
+      <a class="sg-card-link" href="guides/profiling/">Explore profiling</a>
+    </div>
+    <div class="sg-profile-preview" aria-label="Illustrative column profile">
+      <div class="sg-profile-preview__head"><strong>Column profile</strong><span>Illustrative</span></div>
+      <div class="sg-profile-preview__row"><span>order_id</span><span>integer</span><strong>Complete</strong></div>
+      <div class="sg-profile-preview__row"><span>customer</span><span>string</span><strong>Review</strong></div>
+      <div class="sg-profile-preview__row"><span>amount</span><span>decimal</span><strong>Complete</strong></div>
+    </div>
+  </article>
+
+  <article class="sg-deep-dive sg-deep-dive--reverse">
+    <div class="sg-contract-preview" aria-label="Illustrative JSON contract preview">
+      <div class="sg-contract-preview__head"><strong>orders-v1.json</strong><span>Valid structure</span></div>
+      <pre><code>{
+  "version": 1,
+  "columns": {
+    "order_id": {
+      "type": "integer",
+      "max_null_percentage": 0.0
+    }
+  }
+}</code></pre>
+    </div>
+    <div class="sg-deep-dive__copy">
+      <span class="sg-deep-dive__label">02 / CONTRACTS</span>
+      <h3>Version expectations beside the code.</h3>
+      <p>Keep portable JSON contracts in source control and run explicit validation against incoming batches in local or CI workflows.</p>
+      <a class="sg-card-link" href="guides/contracts/">Explore contracts</a>
+    </div>
+  </article>
+
+  <article class="sg-deep-dive">
+    <div class="sg-deep-dive__copy">
+      <span class="sg-deep-dive__label">03 / DRIFT</span>
+      <h3>Compare baseline behavior with incoming data.</h3>
+      <p>Review schema changes, null-rate movement, and population distribution shifts against an identified reference batch.</p>
+      <a class="sg-card-link" href="guides/drift/">Explore drift</a>
+    </div>
+    <div class="sg-drift-preview" aria-label="Illustrative drift comparison">
+      <div class="sg-drift-preview__head"><strong>Reference vs incoming</strong><span>Illustrative</span></div>
+      <div class="sg-drift-preview__row"><span>Added column</span><em>None</em></div>
+      <div class="sg-drift-preview__row"><span>Type changes</span><em>0</em></div>
+      <div class="sg-drift-preview__row"><span>Population shift</span><em>Review</em></div>
+    </div>
+  </article>
+</section>
+
+<p class="sg-section-kicker">Documentation directory</p>
+<h2>Explore the documentation.</h2>
+
+<div class="sg-doc-links" aria-label="Documentation shortcuts">
+  <a class="sg-doc-link" href="getting-started/"><span class="sg-doc-link__eyebrow">01 / START</span><strong>Getting started</strong><span>Install the package and run your first profile.</span></a>
+  <a class="sg-doc-link" href="guides/profiling/"><span class="sg-doc-link__eyebrow">02 / INSPECT</span><strong>Profiling</strong><span>Understand sample statistics and quality signals.</span></a>
+  <a class="sg-doc-link" href="guides/cleaning/"><span class="sg-doc-link__eyebrow">03 / REMEDIATE</span><strong>Cleaning</strong><span>Review plans and generated Python scripts.</span></a>
+  <a class="sg-doc-link" href="guides/contracts/"><span class="sg-doc-link__eyebrow">04 / ENFORCE</span><strong>Contracts</strong><span>Define and validate portable JSON expectations.</span></a>
+  <a class="sg-doc-link" href="guides/drift/"><span class="sg-doc-link__eyebrow">05 / MONITOR</span><strong>Drift</strong><span>Compare schema and population behavior.</span></a>
+  <a class="sg-doc-link" href="api/"><span class="sg-doc-link__eyebrow">06 / REFERENCE</span><strong>Python API</strong><span>See public functions and return objects.</span></a>
+  <a class="sg-doc-link" href="limitations/"><span class="sg-doc-link__eyebrow">07 / CONTEXT</span><strong>Limitations</strong><span>Understand sampling and heuristic boundaries.</span></a>
+  <a class="sg-doc-link" href="contributing/"><span class="sg-doc-link__eyebrow">08 / COMMUNITY</span><strong>Contributing</strong><span>Help improve tests, code, and documentation.</span></a>
+</div>
+
+<div class="admonition warning">
+<p class="admonition-title">Alpha software: review outputs before production use</p>
+<p>SchemaGuard is an early-stage project (<code>0.1.x</code>). PII and target-leakage detection are heuristic screens; inferred contracts describe observed sample behavior rather than business policy; and generated cleaning operations can change or remove data. Review the output and read the <a href="limitations/">known limitations</a> before using results to gate production pipelines.</p>
+</div>
+<section class="sg-final-cta" aria-labelledby="sg-final-title">
+  <div>
+    <p class="sg-eyebrow">Python-first data reliability</p>
+    <h2 id="sg-final-title">Build more reliable data pipelines with SchemaGuard.</h2>
+    <p>Start with the guide, inspect the API, and keep the source code close at hand.</p>
+  </div>
+  <div class="sg-button-row">
+    <a class="sg-button sg-button--primary" href="getting-started/">Read the documentation <span aria-hidden="true">→</span></a>
+    <a class="sg-button sg-button--secondary" href="https://github.com/PRIYANSHUSINGH2003/SchemaGuard" target="_blank" rel="noopener noreferrer">Explore GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+
+  
 
 
 
@@ -1013,8 +1219,13 @@
 
 
 
+  
+  
 
 
+
+
+  
 
 
 
@@ -1023,6 +1234,8 @@
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -1036,46 +1249,82 @@
       
         <footer class="md-footer">
   
-    
+    <nav class="md-footer__inner md-grid" aria-label="Page navigation">
       
-      <nav class="md-footer__inner md-grid" aria-label="Footer" >
-        
-        
-          
-          <a href="./getting-started/" class="md-footer__link md-footer__link--next" aria-label="Next: Get started">
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Next
-              </span>
-              <div class="md-ellipsis">
-                Get started
-              </div>
-            </div>
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </div>
-          </a>
-        
-      </nav>
-    
+
+      
+        <a
+          href="./getting-started/"
+          class="md-footer__link md-footer__link--next"
+          aria-label="Next: Get started"
+          rel="next"
+        >
+          <span class="md-footer__title">
+            <span class="md-ellipsis">
+              <span class="md-footer__direction">Next</span>
+              Get started
+            </span>
+          </span>
+          <span class="md-footer__button" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" focusable="false">
+              <path d="M4 12h16m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </a>
+      
+    </nav>
   
+
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
-      <div class="md-copyright">
-  
-    <div class="md-copyright__highlight">
-      Copyright © 2026 SchemaGuard contributors. Released under the MIT License.
-    </div>
-  
-  
-    Made with
-    <a href="https://zensical.org/" target="_blank" rel="noopener">
-      Zensical
-    </a>
-  
-</div>
-      
+      <div class="sg-footer">
+        <div class="sg-footer__grid">
+          <section class="sg-footer__brand" aria-label="SchemaGuard project information">
+            <a class="sg-footer__brand-link" href="https://priyanshusingh2003.github.io/SchemaGuard/" aria-label="SchemaGuard home">
+              <img
+                class="sg-footer__logo"
+                src="./assets/images/schemaguard-mark.svg"
+                alt=""
+                width="38"
+                height="38"
+                loading="lazy"
+              >
+              <span>SchemaGuard Engine</span>
+            </a>
+            <p class="sg-footer__description">
+              Python-first data profiling, reviewable cleaning code, portable contracts, and schema and population drift checks.
+            </p>
+          </section>
+
+          <nav class="sg-footer__column" aria-label="Documentation">
+            <h2>Documentation</h2>
+            <ul class="sg-footer__links">
+              <li><a href="./getting-started/">Getting started</a></li>
+              <li><a href="./guides/profiling/">Profiling</a></li>
+              <li><a href="./guides/cleaning/">Cleaning</a></li>
+              <li><a href="./guides/contracts/">Contracts</a></li>
+              <li><a href="./guides/drift/">Drift</a></li>
+            </ul>
+          </nav>
+
+          <nav class="sg-footer__column" aria-label="Project and reference">
+            <h2>Project</h2>
+            <ul class="sg-footer__links">
+              <li><a href="./api/">Python API</a></li>
+              <li><a href="./limitations/">Limitations</a></li>
+              <li><a href="./contributing/">Contributing</a></li>
+              <li><a href="https://github.com/PRIYANSHUSINGH2003/SchemaGuard" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><a href="https://pypi.org/project/schemaguard-engine/" target="_blank" rel="noopener noreferrer">PyPI</a></li>
+              <li><a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">MIT License</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="sg-footer__bottom">
+          <p class="sg-footer__legal">SchemaGuard v0.1.0 Alpha · Python 3.10+ · MIT License</p>
+          <p class="sg-footer__credit">© 2026 <a href="https://github.com/PRIYANSHUSINGH2003" target="_blank" rel="noopener noreferrer">Priyanshu Singh</a>. Built with Zensical for Python developers.</p>
+        </div>
+      </div>
     </div>
   </div>
 </footer>
@@ -1093,7 +1342,7 @@
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":".","features":["content.action.view","navigation.instant","navigation.sections","navigation.footer","navigation.top","content.code.copy","content.action.edit","search.suggest","search.highlight"],"redirect":null,"search":"./assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":".","features":["content.action.view","content.action.edit","content.code.copy","content.code.annotate","content.tabs.link","navigation.instant","navigation.tabs","navigation.sections","navigation.footer","navigation.top","navigation.path","navigation.indexes","search.suggest","search.highlight"],"redirect":null,"search":"./assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
       <script src="./assets/javascripts/bundle.40ef154a.min.js"></script>
