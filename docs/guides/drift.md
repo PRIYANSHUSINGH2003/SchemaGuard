@@ -23,6 +23,8 @@ print(report.to_dict())
 | `0.10–0.25` | Moderate drift |
 | `>= 0.25` | Major drift |
 
+Identifier-like columns are excluded from PSI because nearly every value may be unique. For an all-null numeric batch, nulls are treated as a distinct category so the distribution shift remains visible alongside the null-rate warning.
+
 <div class="sg-guide-callout sg-guide-callout--caution">
   <p class="sg-guide-callout__label">PSI is a screening signal</p>
   <p>PSI depends on binning, population size, and data distribution. It is not a universal alert threshold. Calibrate bins and alert levels to the column's business meaning and expected seasonality.</p>

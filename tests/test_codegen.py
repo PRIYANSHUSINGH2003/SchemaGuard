@@ -174,3 +174,43 @@ def test_generated_pandas_script_supports_python_date_fill_literals() -> None:
 
     assert generated.validation["passed"] is True
     assert "date.fromisoformat" in generated.code
+
+def test_generated_polars_script_reads_regular_json_arrays(tmp_path) -> None:
+    pytest.importorskip("polars")
+    generated = clean(pd.DataFrame({"value": [1, 2]}), engine="polars", validate=False)
+    source = tmp_path / "values.json"
+    source.write_text('[{"value": 1}, {"value": 2}]', encoding="utf-8")
+    namespace = {"__name__": "generated_test"}
+    exec(generated.code, namespace)
+
+    output = namespace["scan_source"](source).collect().to_dict(as_series=False)
+
+    assert output == {"value": [1, 2]}
+
+def test_default_generated_output_works_without_a_parquet_engine(
+    tmp_path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = tmp_path / "input.csv"
+    pd.DataFrame({"value": [1, 2, 3]}).to_csv(source, index=False)
+    generated = clean(pd.DataFrame({"value": [1, 2, 3]}), validate=False)
+    namespace = {"__name__": "generated_test"}
+    exec(generated.code, namespace)
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr("sys.argv", ["generated_cleaner.py", str(source)])
+
+    namespace["main"]()
+
+    output = pd.read_csv(tmp_path / "cleaned.csv")
+    assert output["value"].tolist() == [1, 2, 3]
+    assert "DEFAULT_OUTPUT = 'cleaned.csv'" in generated.code
+
+def test_generated_scripts_keep_only_the_input_basename(tmp_path) -> None:
+    private_dir = tmp_path / "local-user-directory"
+    private_dir.mkdir()
+    source = private_dir / "orders.csv"
+    pd.DataFrame({"value": [1, 2, 3]}).to_csv(source, index=False)
+
+    generated = clean(source, validate=False)
+
+    assert "DEFAULT_INPUT = 'orders.csv'" in generated.code
+    assert str(private_dir) not in generated.code

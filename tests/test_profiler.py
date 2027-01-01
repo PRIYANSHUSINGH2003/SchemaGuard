@@ -3,6 +3,8 @@ from __future__ import annotations
 import pandas as pd
 import pytest
 
+from schemaguard_engine.contract import check
+from schemaguard_engine.planner import create_plan
 from schemaguard_engine.profiler import analyze
 
 
@@ -124,3 +126,48 @@ def test_rejects_complex_numeric_columns() -> None:
 
     with pytest.raises(TypeError, match="Complex-valued column"):
         analyze(frame)
+
+def test_numeric_and_datetime_values_are_not_misclassified_as_phone_numbers() -> None:
+    frame = pd.DataFrame(
+        {
+            "revenue": [-5_000_000_000 + index * 1_000_000 for index in range(100)],
+            "created_at": pd.date_range("2026-01-01 10:11:12", periods=100, freq="h"),
+            "phone": list(range(9_876_543_210, 9_876_543_310)),
+        }
+    )
+
+    report = analyze(frame)
+
+    assert "pii" not in report.columns["revenue"]
+    assert "pii" not in report.columns["created_at"]
+    assert report.columns["phone"]["pii"] == ["phone number"]
+    contract = report.contract()
+    assert "numeric_bounds" in contract.columns["revenue"]
+    incoming = frame.copy()
+    incoming.loc[0:1, "revenue"] = -6_000_000_000
+    result = check(incoming, contract)
+    assert any("lower bound" in failure for failure in result.failures)
+
+def test_unique_text_feature_does_not_create_spurious_target_leakage() -> None:
+    frame = pd.DataFrame(
+        {
+            "name": [f"person-{index}" for index in range(100)],
+            "target": [index % 2 for index in range(100)],
+        }
+    )
+
+    report = analyze(frame, target="target")
+
+    assert report.columns["name"]["target_predictive_score"] < 0.80
+    assert not any("Likely target leakage" in warning for warning in report.warnings)
+    assert all(step.operation != "drop_leakage" for step in create_plan(report))
+
+def test_text_multiclass_target_gets_a_predictive_score() -> None:
+    labels = ["low", "medium", "high"] * 40
+    frame = pd.DataFrame({"signal": labels, "target": labels})
+
+    report = analyze(frame, target="target")
+
+    assert report.columns["signal"]["target_predictive_score"] >= 0.80
+    assert report.columns["signal"]["target_score_metric"] == "brier_skill"
+    assert any("Likely target leakage" in warning for warning in report.warnings)

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "schemaguard-engine"
-version = "0.1.0a1"
+version = "0.1.0a2"
 description = "A data reliability, profiling, and CI contract engine for Python data pipelines."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -52,8 +52,8 @@ dev = [
 docs = ["zensical>=0.1.0"]
 
 [project.scripts]
-schemaguard-engine = "schemaguard_engine.cli:app"
-sguard = "schemaguard_engine.cli:app"
+schemaguard-engine = "schemaguard_engine.cli_entry:app"
+sguard = "schemaguard_engine.cli_entry:app"
 
 [project.urls]
 Homepage = "https://priyanshusingh2003.github.io/SchemaGuard/"

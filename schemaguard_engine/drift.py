@@ -55,8 +55,10 @@ def _as_report(value: Any) -> ProfileReport:
 def _psi_numeric(reference: pd.Series, current: pd.Series) -> float:
     ref = pd.to_numeric(reference, errors="coerce").dropna().astype(float)
     cur = pd.to_numeric(current, errors="coerce").dropna().astype(float)
-    if ref.empty or cur.empty:
+    if ref.empty and cur.empty:
         return 0.0
+    if ref.empty or cur.empty:
+        return _psi_categorical(reference, current)
     if ref.nunique() <= 10:
         return _psi_categorical(reference, current)
     quantiles = np.unique(ref.quantile(np.linspace(0, 1, 11)).to_numpy(dtype=float))
@@ -149,6 +151,9 @@ def compare(reference: Any, current: Any) -> DriftReport:
             warnings.append(f"Null-rate spike in {name!r}: +{delta:.2f} percentage points.")
 
         if name not in ref_sample.columns or name not in cur_sample.columns:
+            continue
+        if ref_type == "id" or cur_type == "id":
+            warnings.append(f"Skipped population PSI for identifier-like column {name!r}.")
             continue
         if ref_type in {"integer", "float"} and cur_type in {"integer", "float"}:
             value = _psi_numeric(ref_sample[name], cur_sample[name])

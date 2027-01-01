@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import subprocess
+import sys
+
 import pandas as pd
 from typer.testing import CliRunner
 
@@ -120,3 +123,55 @@ def test_cli_check_rejects_missing_contract_file(tmp_path) -> None:
 
     assert result.exit_code != 0
     assert "Contract file does not exist" in result.output
+
+
+def test_cli_reports_invalid_target_and_engine_without_tracebacks(tmp_path) -> None:
+    source = tmp_path / "data.csv"
+    pd.DataFrame({"value": [1, 2, 3]}).to_csv(source, index=False)
+
+    bad_target = runner.invoke(app, ["analyze", str(source), "--target", "missing"])
+    bad_engine = runner.invoke(app, ["clean", str(source), "--engine", "invalid"])
+
+    assert bad_target.exit_code == 2
+    assert "Error: target column 'missing' was not found" in bad_target.output
+    assert "Traceback" not in bad_target.output
+    assert bad_engine.exit_code == 2
+    assert "engine must be either" in bad_engine.output
+    assert "Traceback" not in bad_engine.output
+
+
+def test_sample_cli_escapes_rich_markup_from_csv_values(tmp_path) -> None:
+    source = tmp_path / "markup.csv"
+    source.write_text("text\n[red]hello[/red]\n[/bad]\n", encoding="utf-8")
+
+    result = runner.invoke(app, ["sample", str(source)])
+
+    assert result.exit_code == 0
+    assert "[red]hello[/red]" in result.output
+    assert "[/bad]" in result.output
+
+
+def test_console_script_explains_missing_optional_cli_dependencies() -> None:
+    code = """
+import importlib.abc
+import sys
+
+class BlockOptionalCli(importlib.abc.MetaPathFinder):
+    def find_spec(self, fullname, path=None, target=None):
+        if fullname == "typer" or fullname == "rich" or fullname.startswith("rich."):
+            raise ModuleNotFoundError("blocked optional CLI dependency", name=fullname)
+
+sys.meta_path.insert(0, BlockOptionalCli())
+from schemaguard_engine.cli_entry import app
+app()
+"""
+    result = subprocess.run(
+        [sys.executable, "-c", code],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+    assert result.returncode == 2
+    assert "schemaguard-engine[cli]" in result.stderr
+    assert "Traceback" not in result.stderr

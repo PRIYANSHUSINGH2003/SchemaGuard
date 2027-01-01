@@ -7,7 +7,7 @@ The examples below describe the public API exported from `schemaguard_engine`.
 | Function | Signature | Returns |
 |---|---|---|
 | `analyze` | `analyze(source, target=None, n=5000, random_state=42)` | `ProfileReport` |
-| `clean` | `clean(source, target=None, engine="pandas", output="cleaned.parquet", validate=True)` | `GeneratedCode` |
+| `clean` | `clean(source, target=None, engine="pandas", output="cleaned.csv", validate=True)` | `GeneratedCode` |
 | `check` | `check(source, contract)` | `CheckResult` |
 | `compare` | `compare(reference, current)` | `DriftReport` |
 | `sample_source` | `sample_source(source, n=5000, random_state=42)` | `(DataFrame, true_row_count)` |

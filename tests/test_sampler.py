@@ -6,6 +6,7 @@ import pandas as pd
 import pytest
 
 from schemaguard_engine import sampler
+from schemaguard_engine.profiler import analyze
 from schemaguard_engine.sampler import sample_source
 
 
@@ -68,6 +69,45 @@ def test_csv_fallback_handles_header_only_file(tmp_path, monkeypatch: pytest.Mon
     assert row_count == 0
     assert sampled.empty
     assert list(sampled.columns) == ["row_id", "category"]
+
+
+def test_csv_fallback_preserves_na_like_text_values(tmp_path, monkeypatch: pytest.MonkeyPatch) -> None:
+    source = tmp_path / "sentinels.csv"
+    source.write_text('label\nNA\nNone\n""\n', encoding="utf-8")
+    monkeypatch.setattr(sampler, "_get_duckdb", lambda: None)
+
+    sampled, row_count = sample_source(source, n=10)
+
+    assert sampled["label"].iloc[:2].tolist() == ["NA", "None"]
+    assert sampled["label"].isna().sum() == 1
+    assert row_count == 3
+
+
+@pytest.mark.parametrize("random_state", [-1, 2**32])
+def test_random_state_rejects_out_of_range_seeds(random_state: int) -> None:
+    with pytest.raises(ValueError, match="random_state must be between"):
+        sample_source(make_frame(), n=3, random_state=random_state)
+
+
+def test_nested_json_objects_are_profileable_with_each_reader(
+    tmp_path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = tmp_path / "nested.json"
+    source.write_text('{"a": {"0": 1}}', encoding="utf-8")
+    duckdb_loader = sampler._get_duckdb
+
+    monkeypatch.setattr(sampler, "_get_duckdb", lambda: None)
+    pandas_sample, pandas_count = sample_source(source, n=10)
+    assert pandas_sample.loc[0, "a"] == '{"0":1}'
+    assert pandas_count == 1
+    assert "a" in analyze(source).columns
+
+    if importlib.util.find_spec("duckdb") is not None:
+        monkeypatch.setattr(sampler, "_get_duckdb", duckdb_loader)
+        duckdb_sample, duckdb_count = sample_source(source, n=10)
+        pd.testing.assert_frame_equal(duckdb_sample, pandas_sample)
+        assert duckdb_count == pandas_count
+        assert "a" in analyze(source).columns
 
 
 def test_parquet_pandas_fallback_is_deterministic_and_counts_all_rows(

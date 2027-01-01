@@ -12,6 +12,8 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from schemaguard_engine.sampler import _read_csv
+
 
 @dataclass(slots=True)
 class CheckResult:
@@ -287,7 +289,7 @@ CONTRACT = json.loads(__CONTRACT_JSON__)
 
 def read_frame(path):
     suffix = Path(path).suffix.lower()
-    if suffix == ".csv": return pd.read_csv(path)
+    if suffix == ".csv": return pd.read_csv(path, keep_default_na=False, na_values=[""])
     if suffix == ".parquet": return pd.read_parquet(path)
     if suffix == ".json":
         try: return pd.read_json(path, lines=True)
@@ -324,9 +326,7 @@ def type_matches(series, spec):
     if expected == "boolean": return pd.api.types.is_bool_dtype(series.dtype)
     if expected == "datetime":
         if pd.api.types.is_datetime64_any_dtype(series.dtype): return True
-        if family == "string":
-            return denominator == 0 or pd.to_datetime(series[non_null], errors="coerce", format="mixed").notna().sum() / denominator >= 0.95
-        return False
+        return denominator == 0 or pd.to_datetime(series[non_null], errors="coerce", format="mixed").notna().sum() / denominator >= 0.95
     if expected in {"categorical", "free_text"} and family == "string": return is_string
     if expected == "id":
         if family == "numeric": return is_real_numeric
@@ -482,10 +482,7 @@ def _pandas_type_matches(series: pd.Series, spec: dict[str, Any]) -> bool:
     if semantic == "boolean":
         return pd.api.types.is_bool_dtype(series.dtype)
     if semantic == "datetime":
-        return (
-            pd.api.types.is_datetime64_any_dtype(series.dtype)
-            or (family == "string" and _datetime_parse_rate(series) >= 0.95)
-        )
+        return pd.api.types.is_datetime64_any_dtype(series.dtype) or _datetime_parse_rate(series) >= 0.95
     if semantic in {"categorical", "free_text"} and family == "string":
         return _is_pandas_string_dtype(series)
     if semantic == "id":
@@ -799,7 +796,7 @@ def check(source: Any, contract: DataContract) -> CheckResult:
     if duckdb is not None:
         return _duckdb_check(path, contract, duckdb)
     if path.suffix.lower() == ".csv":
-        frame = pd.read_csv(path)
+        frame = _read_csv(path)
     elif path.suffix.lower() == ".parquet":
         frame = pd.read_parquet(path)
     elif path.suffix.lower() == ".json":

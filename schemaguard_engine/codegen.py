@@ -80,7 +80,7 @@ def _execute_generated_transform(
     sample: pd.DataFrame,
     engine: str,
     *,
-    timeout_seconds: int = 30,
+    timeout_seconds: int = 60,
 ) -> pd.DataFrame:
     """Run the generated transform in a short-lived child Python process."""
     validation_sample = sample.copy(deep=True).reset_index(drop=True)
@@ -172,9 +172,11 @@ with open(output_path, "w", encoding="utf-8") as output_file:
             "DYLD_LIBRARY_PATH",
         )
         child_env = {key: os.environ[key] for key in allowed_environment if key in os.environ}
+        python_paths = [path for path in sys.path if path]
+        if python_paths:
+            child_env["PYTHONPATH"] = os.pathsep.join(python_paths)
         command = [
             sys.executable,
-            "-I",
             "-c",
             wrapper,
             str(script_path),
@@ -387,7 +389,7 @@ def _pandas_script(
         "def read_source(path):",
         "    suffix = Path(path).suffix.lower()",
         "    if suffix == '.csv':",
-        "        return pd.read_csv(path)",
+        "        return pd.read_csv(path, keep_default_na=False, na_values=[''])",
         "    if suffix == '.parquet':",
         "        return pd.read_parquet(path)",
         "    if suffix == '.json':",
@@ -498,6 +500,14 @@ def _polars_script(
         "    if suffix == '.parquet':",
         "        return pl.scan_parquet(path)",
         "    if suffix == '.json':",
+        "        with Path(path).open('r', encoding='utf-8-sig') as source_file:",
+        "            first_character = ''",
+        "            while character := source_file.read(1):",
+        "                if not character.isspace():",
+        "                    first_character = character",
+        "                    break",
+        "        if first_character == '[':",
+        "            return pl.read_json(path).lazy()",
         "        try:",
         "            return pl.scan_ndjson(path)",
         "        except Exception:",
@@ -536,7 +546,7 @@ def clean(
     source: Any,
     target: str | None = None,
     engine: str = "pandas",
-    output: str = "cleaned.parquet",
+    output: str = "cleaned.csv",
     validate: bool = True,
 ) -> GeneratedCode:
     """Generate and optionally parity-validate a standalone cleaning script."""
@@ -555,7 +565,7 @@ def clean(
     sample = report.sample
     plan = create_plan(report)
     fill_values = _fill_values(sample, report, plan)
-    source_default = str(Path(source).expanduser().resolve()) if isinstance(source, str | os.PathLike) else None
+    source_default = Path(source).name if isinstance(source, str | os.PathLike) else None
 
     if engine == "pandas":
         code = _pandas_script(source_default, output, plan, fill_values)

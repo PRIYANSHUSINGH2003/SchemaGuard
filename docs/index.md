@@ -5,7 +5,7 @@ hide:
 
 <div class="sg-hero" role="region" aria-labelledby="sg-home-title">
   <div class="sg-hero__copy">
-    <span class="sg-pill"><span class="sg-pill__dot" aria-hidden="true"></span> v0.1.0 Alpha <span aria-hidden="true">·</span> Python 3.10+ <span aria-hidden="true">·</span> MIT</span>
+    <span class="sg-pill"><span class="sg-pill__dot" aria-hidden="true"></span> v0.1.0a2 Alpha <span aria-hidden="true">·</span> Python 3.10+ <span aria-hidden="true">·</span> MIT</span>
     <p class="sg-eyebrow">Data reliability engine for Python</p>
     <h1 id="sg-home-title">Make Data Quality <span class="sg-gradient-text">Observable, Testable, and Reliable.</span></h1>
     <p class="sg-hero__lede">Profile tabular datasets, generate reviewable cleaning code, validate portable JSON data contracts, and detect schema and population drift — from a Python-first workflow that fits the tools you already use.</p>
@@ -163,7 +163,7 @@ hide:
     <article class="sg-pipeline-node sg-pipeline-node--contract">
       <span class="sg-pipeline-node__step">04B / CONTRACT</span>
       <strong>JSON contract validation</strong>
-      <small>Versioned expectations · explicit failures</small>
+      <small>Enforce versioned rules with clear validation failures</small>
     </article>
   </div>
 
@@ -174,8 +174,8 @@ hide:
   <div class="sg-pipeline__result">
     <article class="sg-pipeline-node sg-pipeline-node--drift">
       <span class="sg-pipeline-node__step">05 / COMPARE</span>
-      <strong>Schema and PSI drift</strong>
-      <small>Compare an incoming batch with a known baseline</small>
+      <strong>Schema and population drift</strong>
+      <small>Compare a new batch with a trusted baseline</small>
     </article>
   </div>
 </div>

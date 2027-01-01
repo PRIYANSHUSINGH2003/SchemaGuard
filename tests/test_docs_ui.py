@@ -185,12 +185,17 @@ def test_theme_override_preserves_page_navigation_and_owner_credit() -> None:
     assert 'class="md-footer__link md-footer__link--next"' in footer
     assert "md-footer-meta md-typeset" in footer
     assert "Priyanshu Singh" in footer
-    assert "SchemaGuard v0.1.0 Alpha" in footer
+    assert "SchemaGuard v0.1.0a2 Alpha" in footer
     assert "Built with" in footer and "Zensical" in footer
 
 
 def test_homepage_uses_one_responsive_layout_system() -> None:
     css = (ROOT / "docs" / "assets" / "stylesheets" / "extra.css").read_text(encoding="utf-8")
+    assert "@media screen and (min-width: 1220px)" in css
+    assert re.search(
+        r"@media screen and \(min-width: 1220px\)\s*\{\s*/\*[^*]*\*/\s*\.md-grid\s*\{\s*max-width:\s*88rem;",
+        css,
+    )
     assert "@media screen and (max-width: 1023px)" in css
     assert "@media screen and (max-width: 760px)" in css
     assert "@media screen and (max-width: 360px)" in css
@@ -207,6 +212,16 @@ def test_homepage_uses_one_responsive_layout_system() -> None:
         css,
         flags=re.S,
     )
+
+
+def test_mobile_layout_adds_gutters_and_reflows_the_profile_preview() -> None:
+    css = (ROOT / "docs" / "assets" / "stylesheets" / "extra.css").read_text(encoding="utf-8")
+    assert "@media screen and (max-width: 760px)" in css
+    assert "padding-inline: clamp(0.75rem, 3.8vw, 1rem)" in css
+    assert "@media screen and (max-width: 430px)" in css
+    assert ".sg-product-panel__table-head" in css
+    assert ".sg-product-panel__row span:nth-of-type(1)::before" in css
+    assert ".sg-product-panel__row span:nth-of-type(2)::before" in css
 
 
 def test_homepage_keeps_the_branded_footer_visible() -> None:
@@ -241,7 +256,6 @@ def test_zensical_shell_and_native_drawer_are_not_overridden() -> None:
     # Native layout and checkbox-driven drawer/search are owned by Zensical.
     forbidden = (
         r"(?m)^\s*\.md-main__inner\s*\{",
-        r"(?m)^\s*\.md-grid\s*\{",
         r"\.md-sidebar(?:--primary|--secondary)?\s*\{[^}]*position\s*:\s*fixed",
         r"html\s*,\s*body\s*\{[^}]*overflow-x\s*:\s*clip",
     )
