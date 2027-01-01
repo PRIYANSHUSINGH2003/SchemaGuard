@@ -3,6 +3,8 @@ from __future__ import annotations
 import pandas as pd
 import pytest
 
+from schemaguard_engine.contract import check
+from schemaguard_engine.planner import create_plan
 from schemaguard_engine.profiler import analyze
 
 
