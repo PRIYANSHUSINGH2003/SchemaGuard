@@ -6,7 +6,7 @@ from schemaguard_engine.drift import DriftReport, compare
 from schemaguard_engine.profiler import ProfileReport, analyze
 from schemaguard_engine.sampler import sample_source
 
-__version__ = "0.1.0a1"
+__version__ = "0.1.0a2"
 
 __all__ = [
     "CheckResult",

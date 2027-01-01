@@ -44,14 +44,14 @@ from schemaguard_engine import clean
 artifact = clean(
     "orders.csv",
     engine="pandas",  # or "polars" when installed
-    output="orders_clean.parquet",
+    output="orders_clean.csv",
     validate=True,
 )
 artifact.save("clean_orders.py")
 print(artifact.validation)
 ```
 
-Generated code is intentionally reviewable. Inspect the plan, comments, source path, output path, and any destructive operations before running it against production data.
+Generated code is intentionally reviewable. Inspect the plan, comments, source filename, output path, and any destructive operations before running it against production data.
 
 ## Enforce a contract
 

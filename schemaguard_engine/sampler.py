@@ -9,6 +9,7 @@ into memory in the fallback path.
 
 from __future__ import annotations
 
+import json
 import os
 from collections.abc import Iterable, Iterator
 from numbers import Integral
@@ -44,7 +45,24 @@ def _validate_random_state(random_state: int | None) -> int | None:
         return None
     if isinstance(random_state, bool) or not isinstance(random_state, Integral):
         raise TypeError("random_state must be an integer or None")
+    if not 0 <= random_state <= 2**32 - 1:
+        raise ValueError("random_state must be between 0 and 2**32 - 1")
     return int(random_state)
+
+
+def _normalize_nested_json_values(frame: pd.DataFrame) -> pd.DataFrame:
+    """Represent nested JSON cells as stable JSON strings in tabular samples."""
+    normalized = frame.copy()
+    for column in normalized.columns:
+        if pd.api.types.is_object_dtype(normalized[column].dtype):
+            normalized[column] = normalized[column].map(
+                lambda value: json.dumps(
+                    value, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+                )
+                if isinstance(value, (dict, list))
+                else value
+            )
+    return normalized
 
 
 def _resolve_source_path(source: str | os.PathLike[str]) -> Path:
@@ -136,11 +154,11 @@ def _reservoir_from_chunks(
 
 
 def _sample_csv(path: Path, n: int, random_state: int | None) -> tuple[pd.DataFrame, int]:
-    reader = pd.read_csv(path, chunksize=_CHUNK_SIZE)
+    reader = _read_csv(path, chunksize=_CHUNK_SIZE)
     sampled, row_count = _reservoir_from_chunks(reader, n, random_state)
     if len(sampled.columns) == 0:
         # pandas yields no chunks for a header-only CSV; inspect only the header.
-        empty_frame = pd.read_csv(path, nrows=0)
+        empty_frame = _read_csv(path, nrows=0)
         sampled = pd.DataFrame(columns=empty_frame.columns)
     return sampled, row_count
 
@@ -151,6 +169,11 @@ def _first_non_whitespace_character(path: Path) -> str:
             if not character.isspace():
                 return character
     return ""
+
+
+def _read_csv(path: Path, **kwargs: Any) -> Any:
+    """Read CSV text consistently with DuckDB's empty-field null handling."""
+    return pd.read_csv(path, keep_default_na=False, na_values=[""], **kwargs)
 
 
 def _sample_json(path: Path, n: int, random_state: int | None) -> tuple[pd.DataFrame, int]:
@@ -214,7 +237,8 @@ def sample_source(
 
     Args:
         source: A pandas DataFrame or a local ``.csv``, ``.parquet``, or
-            ``.json`` file path. JSON Lines files are supported as well.
+            ``.json`` file path. JSON Lines files are supported; nested JSON
+            objects and arrays are represented as compact JSON text in samples.
         n: Maximum number of rows to return. Values larger than the source
             size return all rows. Zero returns an empty frame with its schema.
         random_state: Seed used for repeatable sampling. Pass ``None`` to opt
@@ -243,5 +267,9 @@ def sample_source(
     path = _resolve_source_path(source)
     duckdb = _get_duckdb()
     if duckdb is not None:
-        return _sample_with_duckdb(duckdb, path, n, random_state)
-    return _sample_with_pandas(path, n, random_state)
+        sampled, row_count = _sample_with_duckdb(duckdb, path, n, random_state)
+    else:
+        sampled, row_count = _sample_with_pandas(path, n, random_state)
+    if path.suffix.lower() == ".json":
+        sampled = _normalize_nested_json_values(sampled)
+    return sampled, row_count

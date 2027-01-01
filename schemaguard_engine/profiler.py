@@ -22,6 +22,7 @@ _PHONE_RE = re.compile(r"(?<!\w)(?:\+?\d[\d\s().-]{8,}\d)(?!\w)")
 _IP_RE = re.compile(r"(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?![\w.])")
 _IPV6_RE = re.compile(r"(?i)(?<![\w:])(?:[0-9a-f]{0,4}:){2,}[0-9a-f:]{0,4}(?![\w:])")
 _CURRENCY_RE = re.compile(r"[₹$€,%\s]")
+_MIN_CATEGORY_OBSERVATIONS = 5
 
 _SAFE_OBJECT_SCALAR_TYPES = {
     str,
@@ -120,9 +121,15 @@ def _luhn_valid(value: str) -> bool:
     return total % 10 == 0
 
 
-def _pii_kinds(series: pd.Series) -> list[str]:
+def _pii_kinds(series: pd.Series, semantic_type: str, column_name: str) -> list[str]:
     kinds: set[str] = set()
     non_null = series.dropna()
+    normalized_name = re.sub(r"[^a-z0-9]+", "_", column_name.lower()).strip("_")
+    named_phone = any(
+        token in {"phone", "mobile", "telephone", "tel"}
+        for token in normalized_name.split("_")
+    )
+    allow_phone_detection = semantic_type not in {"integer", "float", "datetime"} or named_phone
     for raw in non_null.head(10_000).astype(str):
         value = raw.strip()
         if not value:
@@ -137,9 +144,9 @@ def _pii_kinds(series: pd.Series) -> list[str]:
                 continue
             kinds.add("IP address")
             break
-        if _luhn_valid(value):
+        if semantic_type != "datetime" and _luhn_valid(value):
             kinds.add("payment-card number (Luhn-valid)")
-        elif _PHONE_RE.search(value):
+        elif allow_phone_detection and _PHONE_RE.search(value):
             digits = re.sub(r"\D", "", value)
             # Exclude short identifiers and unusually long digit strings.
             if 10 <= len(digits) <= 15:
@@ -225,14 +232,57 @@ def _predictive_score(feature: pd.Series, target: pd.Series) -> float | None:
             predictions = pd.Series(bins, index=aligned.index).map(groups).astype(float).to_numpy()
         else:
             codes = x.astype(str)
-            means = pd.Series(y_numeric, index=aligned.index).groupby(codes).mean()
-            predictions = codes.map(means).astype(float).to_numpy()
+            grouped = pd.DataFrame({"category": codes.to_numpy(), "target": y_numeric})
+            statistics = grouped.groupby("category")["target"].agg(["mean", "size"])
+            supported_means = statistics.loc[
+                statistics["size"] >= _MIN_CATEGORY_OBSERVATIONS, "mean"
+            ]
+            predictions = codes.map(supported_means).fillna(baseline_probability).to_numpy(dtype=float)
         model_loss = float(np.mean((y_numeric - predictions) ** 2))
         return float(np.clip(1.0 - model_loss / baseline_loss, -1.0, 1.0))
 
     y_numeric_series = pd.to_numeric(y, errors="coerce")
     if y_numeric_series.notna().mean() < 0.95:
-        return None
+        target_codes = y.astype("category").cat.codes.to_numpy()
+        class_count = int(y.nunique())
+        one_hot = np.eye(class_count, dtype=float)[target_codes]
+        baseline_probabilities = one_hot.mean(axis=0)
+        baseline_loss = float(np.mean(np.sum((one_hot - baseline_probabilities) ** 2, axis=1)))
+        if baseline_loss <= 0:
+            return None
+
+        x = aligned["feature"]
+        if pd.api.types.is_numeric_dtype(x.dtype):
+            unique_values = int(x.nunique())
+            if unique_values <= 1:
+                group_keys = pd.Series("all", index=aligned.index)
+            else:
+                bins = pd.qcut(
+                    pd.to_numeric(x, errors="coerce").rank(method="first"),
+                    q=min(10, unique_values),
+                    duplicates="drop",
+                )
+                group_keys = pd.Series(bins.astype(str), index=aligned.index)
+        else:
+            group_keys = x.astype(str)
+
+        class_columns = [f"class_{index}" for index in range(class_count)]
+        grouped = pd.DataFrame(one_hot, columns=class_columns)
+        grouped["group"] = group_keys.to_numpy()
+        group_sizes = grouped.groupby("group", sort=False).size()
+        group_means = grouped.groupby("group", sort=False)[class_columns].mean()
+        supported_means = group_means.loc[
+            group_sizes >= _MIN_CATEGORY_OBSERVATIONS
+        ]
+        predictions = np.tile(baseline_probabilities, (len(y), 1))
+        for class_index, column in enumerate(class_columns):
+            predictions[:, class_index] = (
+                group_keys.map(supported_means[column])
+                .fillna(baseline_probabilities[class_index])
+                .to_numpy(dtype=float)
+            )
+        model_loss = float(np.mean(np.sum((one_hot - predictions) ** 2, axis=1)))
+        return float(np.clip(1.0 - model_loss / baseline_loss, -1.0, 1.0))
     y_numeric = y_numeric_series.to_numpy(dtype=float)
     total = float(np.sum((y_numeric - np.mean(y_numeric)) ** 2))
     if total <= 0:
@@ -244,8 +294,13 @@ def _predictive_score(feature: pd.Series, target: pd.Series) -> float | None:
             return 0.0
         correlation = float(np.corrcoef(x_numeric, y_numeric)[0, 1])
         return float(np.clip(correlation * correlation, 0.0, 1.0))
-    group_means = pd.Series(y_numeric, index=aligned.index).groupby(x.astype(str)).mean()
-    predictions = x.astype(str).map(group_means).to_numpy(dtype=float)
+    categories = x.astype(str)
+    grouped = pd.DataFrame({"category": categories.to_numpy(), "target": y_numeric})
+    statistics = grouped.groupby("category")["target"].agg(["mean", "size"])
+    supported_means = statistics.loc[
+        statistics["size"] >= _MIN_CATEGORY_OBSERVATIONS, "mean"
+    ]
+    predictions = categories.map(supported_means).fillna(float(np.mean(y_numeric))).to_numpy(dtype=float)
     return float(np.clip(1.0 - np.sum((y_numeric - predictions) ** 2) / total, -1.0, 1.0))
 
 
@@ -363,7 +418,7 @@ def analyze(
             "iqr_outlier_percentage": outlier_pct,
             "numeric_text": numeric_text,
         }
-        pii_kinds = _pii_kinds(series)
+        pii_kinds = _pii_kinds(series, semantic_type, str(column_name))
         if pii_kinds:
             column_info["pii"] = pii_kinds
             warnings.append(
@@ -384,7 +439,10 @@ def analyze(
             if score is not None:
                 columns[str(feature_name)]["target_predictive_score"] = score
                 columns[str(feature_name)]["target_score_metric"] = (
-                    "brier_skill" if target_values.nunique(dropna=True) == 2 else "r2"
+                    "brier_skill"
+                    if target_values.nunique(dropna=True) == 2
+                    or pd.to_numeric(target_values.dropna(), errors="coerce").notna().mean() < 0.95
+                    else "r2"
                 )
                 if score >= 0.80:
                     warnings.append(

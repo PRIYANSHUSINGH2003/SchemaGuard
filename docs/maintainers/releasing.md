@@ -26,7 +26,7 @@ python -m build
 python -m twine check dist/*
 ```
 
-Commit and push the version update, create a GitHub Release with a matching tag (for example `v0.1.0`), and publish it. `.github/workflows/publish.yml` builds the distributions and publishes them to PyPI via the configured Trusted Publisher.
+Commit and push the version update, create a GitHub Release with a matching tag (for example `v0.1.0a2`), and publish it. `.github/workflows/publish.yml` builds the distributions and publishes them to PyPI via the configured Trusted Publisher.
 
 ## TestPyPI first
 

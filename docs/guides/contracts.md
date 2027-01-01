@@ -109,6 +109,8 @@ if not result.ok:
 
 `CheckResult` contains `ok`, `failures`, and `rows_checked`. It is a batch-level result: the current API does not return a row-level quarantine mask.
 
+For CSV inputs, blank fields are treated as null consistently whether the optional DuckDB reader is installed or the Pandas fallback is used. Text values such as `NA` and `None` remain literal strings, not missing-value markers.
+
 <h2 class="sg-step-heading"><span class="sg-step-badge">04</span> Enforce the contract in GitHub Actions</h2>
 
 Commit the reviewed contract to the repository. Run the same CLI gate in a workflow so a violating batch fails the job with a non-zero exit status.

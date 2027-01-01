@@ -3,10 +3,14 @@
 # Typer declares CLI options through function defaults; these calls are intentional.
 # ruff: noqa: B008
 
+from collections.abc import Callable
+from functools import wraps
 from pathlib import Path
+from typing import ParamSpec, TypeVar
 
 import typer
 from rich.console import Console
+from rich.markup import escape
 from rich.table import Table
 
 from schemaguard_engine import analyze, check, clean, compare, sample_source
@@ -18,6 +22,20 @@ app = typer.Typer(
     no_args_is_help=True,
 )
 console = Console()
+P = ParamSpec("P")
+R = TypeVar("R")
+
+
+def _handle_user_errors(function: Callable[P, R]) -> Callable[P, R]:
+    @wraps(function)
+    def wrapped(*args: P.args, **kwargs: P.kwargs) -> R:
+        try:
+            return function(*args, **kwargs)
+        except (FileNotFoundError, ImportError, KeyError, TypeError, ValueError) as exc:
+            console.print(f"Error: {exc}", style="red", markup=False)
+            raise typer.Exit(code=2) from None
+
+    return wrapped
 
 
 def _source_file(source: Path) -> Path:
@@ -27,6 +45,7 @@ def _source_file(source: Path) -> Path:
 
 
 @app.command("analyze")
+@_handle_user_errors
 def analyze_command(
     source: Path = typer.Argument(..., help="CSV, Parquet, or JSON data file."),
     target: str | None = typer.Option(None, "--target", help="Optional supervised target column."),
@@ -62,6 +81,7 @@ def analyze_command(
 
 
 @app.command("clean")
+@_handle_user_errors
 def clean_command(
     source: Path = typer.Argument(..., help="CSV, Parquet, or JSON data file."),
     engine: str = typer.Option("pandas", "--engine", case_sensitive=False, help="pandas or polars."),
@@ -79,6 +99,7 @@ def clean_command(
 
 
 @app.command("contract")
+@_handle_user_errors
 def contract_command(
     source: Path = typer.Argument(..., help="CSV, Parquet, or JSON data file."),
     output: Path = typer.Option(Path("schema.json"), "-o", "--output", help="Contract JSON path."),
@@ -91,6 +112,7 @@ def contract_command(
 
 
 @app.command("check")
+@_handle_user_errors
 def check_command(
     source: Path = typer.Argument(..., help="New CSV, Parquet, or JSON dataset."),
     contract_path: Path = typer.Option(..., "--contract", help="Contract JSON created by SchemaGuard."),
@@ -110,6 +132,7 @@ def check_command(
 
 
 @app.command("sample")
+@_handle_user_errors
 def sample_command(
     source: Path = typer.Argument(..., help="CSV, Parquet, or JSON data file."),
     n: int = typer.Option(10, min=0, help="Maximum sample rows."),
@@ -120,13 +143,14 @@ def sample_command(
     console.print(f"Source rows: [bold]{total_rows:,}[/bold] | Sampled: [bold]{len(sample):,}[/bold]")
     table = Table(show_header=True, header_style="bold cyan")
     for column in sample.columns:
-        table.add_column(str(column))
+        table.add_column(escape(str(column)))
     for values in sample.itertuples(index=False, name=None):
-        table.add_row(*(str(value) for value in values))
+        table.add_row(*(escape(str(value)) for value in values))
     console.print(table)
 
 
 @app.command("drift")
+@_handle_user_errors
 def drift_command(
     reference: Path = typer.Argument(..., help="Reference CSV, Parquet, or JSON source."),
     current: Path = typer.Argument(..., help="Current CSV, Parquet, or JSON source."),
